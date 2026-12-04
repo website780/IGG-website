@@ -1,0 +1,14 @@
+# dependencies and build output (the Next.js site has its own .gitignore too)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# local settings and secrets
+.claude/
+.env*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

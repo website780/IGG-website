@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IGG Technology — Enterprise IT, elevated by intelligence</title>
+  <meta name="description" content="IGG Technology engineers every layer of the modern enterprise: managed IT and network, cybersecurity, cloud, data and AI, elevated by the IGG Intelligence Layer." />
+  <meta name="theme-color" content="#05061a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span class="loader__core"></span>
+      <span class="loader__ring"></span>
+    </div>
+    <div class="loader__text"><span id="loaderPct">00</span> · Preparing the floor</div>
+  </div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__logo" href="/" aria-label="IGG Technology home">
+        <img class="nav__logo-light" src="https://iggtechnology.com/supabase/storage/v1/object/public/media/brand/2026/09/b9b4eb24-igg-technology-llc-white.png" alt="IGG Technology" width="120" height="47" />
+        <img class="nav__logo-dark" src="https://iggtechnology.com/supabase/storage/v1/object/public/media/brand/2026/09/06520a01-igg-technology-llc-no-bg.png" alt="" width="120" height="47" />
+      </a>
+      <nav class="nav__menu" aria-label="Primary">
+        <div class="nav__item has-drop">
+          <button type="button">What we do <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
+          <div class="drop">
+            <a href="/services"><strong>Services</strong><span>Managed IT, cybersecurity, cloud, AI &amp; data</span></a>
+            <a href="/intelligence-layer"><strong>Intelligence Layer</strong><span>The proprietary AI overlay above every service</span></a>
+            <a href="/ai-products"><strong>AI Products</strong><span>IGG Labs.ai: governed enterprise AI</span></a>
+          </div>
+        </div>
+        <a class="nav__item" href="/case-studies">Case studies</a>
+        <div class="nav__item has-drop">
+          <button type="button">Partners <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
+          <div class="drop">
+            <a href="/oem-partners"><strong>OEM partners</strong><span>30 partnerships, one accountable partner</span></a>
+            <a href="/client-logos"><strong>Our clientele</strong><span>Enterprises across the GCC</span></a>
+          </div>
+        </div>
+        <div class="nav__item has-drop">
+          <button type="button">Company <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
+          <div class="drop">
+            <a href="/about"><strong>About IGG</strong><span>Purpose, values and the EPIC philosophy</span></a>
+            <a href="/about#leadership"><strong>Leadership</strong><span>Built by practitioners</span></a>
+            <a href="/about#certifications"><strong>Certifications</strong><span>ISO/IEC 27001:2022</span></a>
+            <a href="/insights"><strong>Insights</strong><span>Field notes from our engineers</span></a>
+            <a href="/careers"><strong>Careers</strong><span>Build the systems enterprises run on</span></a>
+          </div>
+        </div>
+      </nav>
+      <a class="btn btn--gold btn--sm nav__cta" href="/contact">Talk to us</a>
+      <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="/services">Services</a>
+      <a href="/intelligence-layer">Intelligence Layer</a>
+      <a href="/ai-products">AI Products</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="/oem-partners">OEM partners</a>
+      <a href="/client-logos">Our clientele</a>
+      <a href="/about">About IGG</a>
+      <a href="/careers">Careers</a>
+      <a class="btn btn--gold" href="/contact">Talk to us</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== INCEPTION STORY (pinned 3D) ===================== -->
+    <section class="story" id="story" aria-label="How IGG builds an enterprise, from a blank floor to a running, intelligent estate">
+      <div class="story__sticky">
+        <canvas class="story__canvas" id="webgl" aria-hidden="true"></canvas>
+        <div class="story__fallback" aria-hidden="true"></div>
+        <div class="story__scrim" aria-hidden="true"></div>
+        <div class="story__labels" id="labels" aria-hidden="true"></div>
+
+        <div class="hero" data-in="0" data-out="0.045">
+          <p class="eyebrow"><span class="dot"></span>Enterprise IT, elevated by intelligence</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Engineering every layer</span></span>
+            <span class="line"><span>of the modern <em>enterprise.</em></span></span>
+          </h1>
+          <p class="hero__lede">From infrastructure and cloud to cybersecurity, data and AI, bringing every technology capability together.</p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="/contact">Start a conversation</a>
+            <a class="btn btn--ghost" href="#story" data-goto="0.15">Watch it come online</a>
+          </div>
+        </div>
+
+        <div class="scrollcue" data-in="0" data-out="0.03">
+          <span>Scroll to build</span><i></i>
+        </div>
+
+        <article class="chapter" data-in="0.085" data-out="0.215">
+          <p class="chapter__kicker"><b>01</b> Ground truth <span>Weeks 1–2</span></p>
+          <h2>Every enterprise starts with ground truth.</h2>
+          <p>Where a stack exists, our engineers read configs, diagrams and incident history and name the seams. Where the page is blank, they pin down the constraints before anyone draws a box.</p>
+          <p class="chapter__meta"><span>In the room</span>Principal + layer specialist</p>
+        </article>
+
+        <article class="chapter" data-in="0.255" data-out="0.375">
+          <p class="chapter__kicker"><b>02</b> Blueprint <span>Weeks 3–6</span></p>
+          <h2>One blueprint your team, our engineers and your auditor can all read.</h2>
+          <p>Target architecture, layer by layer, with security and governance drawn in rather than appended. Every decision records the rejected alternative.</p>
+          <p class="chapter__meta"><span>In the room</span>Architect + governance lead</p>
+        </article>
+
+        <article class="chapter" data-in="0.425" data-out="0.595">
+          <p class="chapter__kicker"><b>03</b> Build <span>Phased</span></p>
+          <h2>Built in slices that each stand up alone.</h2>
+          <p>Endpoints, network and infrastructure arrive as working slices. Your engineers sit in the same repos and standups, so handover is continuous, not an event.</p>
+          <p class="chapter__meta"><span>In the room</span>Delivery squad + your engineers</p>
+        </article>
+
+        <article class="chapter" data-in="0.635" data-out="0.755">
+          <p class="chapter__kicker"><b>04</b> Run <span>Ongoing or exit</span></p>
+          <h2>Then it runs. Every layer, around the clock.</h2>
+          <p>Managed operation with named engineers on the rota, or a clean exit with documentation complete enough to take cold. Both are priced side by side.</p>
+          <div class="chapter__stats">
+            <div><strong>24x7</strong><span>Monitored coverage</span></div>
+            <div><strong>&lt; 15 min</strong><span>Mean time to detect</span></div>
+          </div>
+        </article>
+
+        <article class="chapter" data-in="0.785" data-out="0.87">
+          <p class="chapter__kicker"><b>05</b> Secure <span>Across all seven layers</span></p>
+          <h2>Secured and governed as one system.</h2>
+          <p>Cybersecurity and data governance are not layers. They run through every tier, from the endpoint to the AI, under ISO/IEC 27001:2022 certified controls.</p>
+        </article>
+
+        <article class="chapter chapter--final" data-in="0.905" data-out="1.5">
+          <p class="chapter__kicker"><b>06</b> Elevate <span>IGG Intelligence Layer</span></p>
+          <h2>We don't replace your systems. We make them smarter.</h2>
+          <p>A proprietary AI layer above every service we deliver: self-healing infrastructure, predictive security posture and optimised cloud intelligence.</p>
+          <a class="link-arrow" href="/intelligence-layer">Explore the Intelligence Layer</a>
+        </article>
+
+        <nav class="rail" id="rail" aria-label="Story chapters">
+          <div class="rail__track"><div class="rail__fill" id="railFill"></div></div>
+          <ol>
+            <li><button type="button" data-goto="0.15"><b>01</b><span>Ground truth</span></button></li>
+            <li><button type="button" data-goto="0.31"><b>02</b><span>Blueprint</span></button></li>
+            <li><button type="button" data-goto="0.52"><b>03</b><span>Build</span></button></li>
+            <li><button type="button" data-goto="0.69"><b>04</b><span>Run</span></button></li>
+            <li><button type="button" data-goto="0.83"><b>05</b><span>Secure</span></button></li>
+            <li><button type="button" data-goto="0.99"><b>06</b><span>Elevate</span></button></li>
+          </ol>
+        </nav>
+
+        <div class="hud" aria-hidden="true">
+          <span class="hud__brand">IGG / Inception</span>
+          <span class="hud__chapter" id="hudChapter">00 · Seed</span>
+          <span class="hud__pct" id="hudPct">000%</span>
+        </div>
+
+        <a class="skip" href="#after-story">Skip intro <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></a>
+      </div>
+    </section>
+
+    <!-- ===================== PARTNERS ===================== -->
+    <section class="partners" id="after-story">
+      <div class="wrap partners__head reveal">
+        <p class="eyebrow eyebrow--muted">OEM partner ecosystem</p>
+        <p class="partners__copy">Certified across <strong>30 OEM partnerships</strong> in infrastructure, cloud, cybersecurity, data protection and enterprise platforms. Vendor-neutral advice, single-point accountability.</p>
+      </div>
+      <div class="marquee" aria-label="OEM partners">
+        <div class="marquee__row">
+          <div class="marquee__track">
+            <span>Microsoft</span><span>Amazon Web Services</span><span>Google Cloud</span><span>Microsoft Azure</span><span>Dell</span><span>HPE</span><span>Lenovo</span><span>Cisco</span><span>HPE Aruba Networking</span><span>Nutanix</span><span>VMware by Broadcom</span><span>NetApp</span><span>Red Hat</span><span>Oracle</span><span>Databricks</span>
+          </div>
+        </div>
+        <div class="marquee__row marquee__row--rev">
+          <div class="marquee__track">
+            <span>Palo Alto Networks</span><span>CrowdStrike</span><span>Fortinet</span><span>SentinelOne</span><span>CyberArk</span><span>Zscaler</span><span>Tenable</span><span>Qualys</span><span>Veeam</span><span>Rubrik</span><span>ServiceNow</span><span>SAP</span><span>Salesforce</span><span>GitHub</span><span>ITSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="services section--light" data-theme="light">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow--dark"><span class="dot"></span>Core services</p>
+          <h2>Four pillars.<br />One intelligence layer.</h2>
+          <p>Every service IGG delivers is powered by our proprietary AI Intelligence Layer, turning routine operations into a strategic advantage for your enterprise.</p>
+        </div>
+        <div class="pillars">
+          <a class="pillar reveal" href="/services#managed-it">
+            <div class="pillar__top"><span class="pillar__num">01</span>
+              <svg class="pillar__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="18" rx="2" /><path d="M14 32h12M20 26v6" /><circle cx="12" cy="17" r="1.6" /><path d="M17 17h11" /></svg>
+            </div>
+            <h3>Managed IT &amp; Network</h3>
+            <ul><li>Network monitoring &amp; management</li><li>Infrastructure &amp; endpoint management</li><li>24/7 service desk &amp; support</li><li>Patch &amp; change management</li></ul>
+            <span class="pillar__more">Explore</span>
+          </a>
+          <a class="pillar reveal" href="/services#cybersecurity">
+            <div class="pillar__top"><span class="pillar__num">02</span>
+              <svg class="pillar__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5.5 13.5-12 16-6.5-2.5-12-8-12-16v-9z" /><path d="M15 20l4 4 7-8" /></svg>
+            </div>
+            <h3>Cybersecurity</h3>
+            <ul><li>Threat detection &amp; response</li><li>SOC-as-a-Service</li><li>Vulnerability management</li><li>Identity &amp; access, compliance &amp; risk</li></ul>
+            <span class="pillar__more">Explore</span>
+          </a>
+          <a class="pillar reveal" href="/services#cloud">
+            <div class="pillar__top"><span class="pillar__num">03</span>
+              <svg class="pillar__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 29h17a7 7 0 0 0 0-14 9 9 0 0 0-17-2A7.5 7.5 0 0 0 12 29z" /><path d="M20 20v8M16.5 23.5L20 20l3.5 3.5" /></svg>
+            </div>
+            <h3>Cloud Services</h3>
+            <ul><li>Cloud migration &amp; modernisation</li><li>Cost optimisation &amp; FinOps</li><li>Cloud security &amp; governance</li><li>Managed multi-cloud operations</li></ul>
+            <span class="pillar__more">Explore</span>
+          </a>
+          <a class="pillar reveal" href="/services#ai-data">
+            <div class="pillar__top"><span class="pillar__num">04</span>
+              <svg class="pillar__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3.5" /><circle cx="9" cy="11" r="2.5" /><circle cx="31" cy="11" r="2.5" /><circle cx="9" cy="29" r="2.5" /><circle cx="31" cy="29" r="2.5" /><path d="M11 12.5l6 5.5M29 12.5l-6 5.5M11 27.5l6-5.5M29 27.5l-6-5.5" /></svg>
+            </div>
+            <h3>AI &amp; Data Engineering</h3>
+            <ul><li>AI strategy &amp; adoption roadmaps</li><li>Responsible AI &amp; model governance</li><li>AI-ready data platforms</li><li>Data quality, lineage &amp; stewardship</li></ul>
+            <span class="pillar__more">Explore</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TECHNOLOGY STACK ===================== -->
+    <section class="stack section--paper" data-theme="light" id="stack">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark"><span class="dot"></span>Technology stack</p>
+            <h2>Seven layers. Two disciplines that run through all of them.</h2>
+          </div>
+          <p>From the endpoint to the AI intelligence layer, every tier is secured and governed as one system. Select a layer to see what IGG runs there.</p>
+        </div>
+        <div class="stack__grid reveal">
+          <div class="stack__tower">
+            <span class="stack__discipline stack__discipline--l">Cyber security</span>
+            <ol class="stack__layers" id="stackLayers"></ol>
+            <span class="stack__discipline stack__discipline--r">Data governance</span>
+          </div>
+          <div class="stack__detail" id="stackDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTELLIGENCE LAYER ===================== -->
+    <section class="intel" id="intel">
+      <div class="intel__glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span>The IGG difference</p>
+          <h2>The intelligence layer no standard IT provider offers.</h2>
+          <p>Where other vendors stop at delivery, IGG adds a proprietary AI overlay, turning standard IT operations into a proactive, insight-driven engine aligned to business outcomes.</p>
+        </div>
+        <div class="intel__grid">
+          <div class="tiers reveal">
+            <div class="tier"><span>01</span><div><h4>Business outcomes</h4><p>KRA-aligned results · CXO reporting · strategic decisions</p></div></div>
+            <div class="tier tier--hot"><span>02</span><div><h4>IGG AI Intelligence Layer</h4><p>Insights · Automation · Predictive analytics · Proactive detection · Executive reporting</p></div></div>
+            <div class="tier"><span>03</span><div><h4>Base IT services</h4><p>Managed IT · Cybersecurity · Cloud services · AI &amp; data governance</p></div></div>
+          </div>
+          <div class="outcomes">
+            <div class="outcome reveal"><h4>Self-healing infrastructure</h4><p>AI detects, diagnoses and resolves issues autonomously, before users are ever impacted.</p></div>
+            <div class="outcome reveal"><h4>Predictive security posture</h4><p>Threats are neutralised before they become incidents, with compliance maintained continuously.</p></div>
+            <div class="outcome reveal"><h4>Optimised cloud intelligence</h4><p>Real-time cost, performance and risk management, aligned to your business KPIs.</p></div>
+          </div>
+        </div>
+        <div class="intel__foot reveal">
+          <p>No rip-and-replace. No disruption.</p>
+          <a class="link-arrow" href="/intelligence-layer">Explore the Intelligence Layer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CASE STUDIES ===================== -->
+    <section class="cases section--light" data-theme="light">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark"><span class="dot"></span>Case studies</p>
+            <h2>Outcomes our clients can point to.</h2>
+          </div>
+          <div>
+            <p>Anonymised where required, measured always. How IGG engagements changed the numbers that matter.</p>
+            <a class="link-arrow link-arrow--dark" href="/case-studies">All case studies</a>
+          </div>
+        </div>
+        <div class="cases__grid">
+          <a class="case reveal" href="/case-studies/gcc-digital-bank-soc">
+            <p class="case__sector">Financial services · UAE</p>
+            <h3>Standing up a 24x7 SOC for a GCC digital bank</h3>
+            <p class="case__sum">From no security operations function to a certified 24x7 SOC with predictive threat detection in under four months.</p>
+            <dl class="case__metrics">
+              <div><dt>&lt; 15 min</dt><dd>Mean time to detect</dd></div>
+              <div><dt>24x7</dt><dd>Monitored coverage</dd></div>
+              <div><dt>0</dt><dd>Missed critical alerts since go-live</dd></div>
+            </dl>
+            <span class="case__more">Read the case study</span>
+          </a>
+          <a class="case reveal" href="/case-studies/case-study-mu327j0w">
+            <p class="case__sector">Banking · UAE</p>
+            <h3>Turning regulatory expectations into trusted data</h3>
+            <p class="case__sum">A CBUAE-aligned data governance framework spanning ownership, quality, lineage, classification and regulatory controls.</p>
+            <dl class="case__metrics">
+              <div><dt>100%</dt><dd>Critical data domains under governance</dd></div>
+              <div><dt>40+</dt><dd>Governance controls established</dd></div>
+              <div><dt>E2E</dt><dd>Designed, implemented, operationalised</dd></div>
+            </dl>
+            <span class="case__more">Read the case study</span>
+          </a>
+          <a class="case reveal" href="/case-studies/multi-cloud-finops">
+            <p class="case__sector">Professional services · UAE</p>
+            <h3>Cutting multi-cloud spend while raising security posture</h3>
+            <p class="case__sum">A governed landing-zone redesign across Azure and AWS, with FinOps built into operations.</p>
+            <dl class="case__metrics">
+              <div><dt>31%</dt><dd>Cloud spend reduced</dd></div>
+              <div><dt>100%</dt><dd>Workloads under policy</dd></div>
+              <div><dt>Monthly</dt><dd>CXO scorecards</dd></div>
+            </dl>
+            <span class="case__more">Read the case study</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRUST ===================== -->
+    <section class="trust section--paper" data-theme="light">
+      <div class="wrap">
+        <div class="trust__grid">
+          <div class="trust__lead reveal">
+            <p class="eyebrow eyebrow--dark"><span class="dot"></span>Built by practitioners</p>
+            <h2>Leaders who have sat on your side of the table.</h2>
+            <p>Our leadership has run IT, security and infrastructure for multi-billion-dollar enterprises, scaling startups to global operations across 16+ locations.</p>
+            <ul class="trust__alumni">
+              <li>Fractal</li><li>DirectI</li><li>NTT</li><li>SymphonyAI</li><li>Newfold</li><li>Mettler Toledo</li><li>Inspira</li><li>Armstrong Dematic</li>
+            </ul>
+            <a class="link-arrow link-arrow--dark" href="/about#leadership">Meet the leadership</a>
+          </div>
+          <div class="trust__stats">
+            <div class="stat reveal"><strong data-count="16" data-suffix="+">16+</strong><span>Global locations served by our leadership</span></div>
+            <div class="stat reveal"><strong data-count="30">30</strong><span>OEM partnerships across the stack</span></div>
+            <div class="stat reveal"><strong>24x7</strong><span>SOC and NOC coverage</span></div>
+            <div class="stat stat--iso reveal"><strong>ISO/IEC 27001</strong><span>2022 certified information security management</span></div>
+          </div>
+        </div>
+        <div class="clients reveal">
+          <p class="clients__label">Trusted by enterprises across industries</p>
+          <ul>
+            <li>Ruya Bank</li><li>FII Institute</li><li>Alraedah Finance</li><li>Fractal</li><li>Pemo</li><li>Tabadulat</li><li>AGT NextGen</li><li>Centre Systems Group</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="cta">
+      <div class="cta__grid" aria-hidden="true"></div>
+      <div class="wrap cta__inner reveal">
+        <p class="eyebrow"><span class="dot"></span>Start a conversation</p>
+        <h2>Have a challenge worth solving?</h2>
+        <p>No rip-and-replace. No disruption. IGG integrates into your environment and immediately begins enhancing what you already have.</p>
+        <div class="cta__actions">
+          <a class="btn btn--gold btn--lg" href="/contact">Talk to us</a>
+          <div class="cta__contact">
+            <a href="mailto:consult@iggtechnology.com">consult@iggtechnology.com</a>
+            <a href="tel:+971505592250">+97 15055 92250</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="https://iggtechnology.com/supabase/storage/v1/object/public/media/brand/2026/09/b9b4eb24-igg-technology-llc-white.png" alt="IGG Technology" width="140" height="55" />
+          <p>Engineering every layer of the modern enterprise.</p>
+          <address>IGG Technology L.L.C<br />Office No. C1802-88, Business Bay<br />Dubai, United Arab Emirates</address>
+        </div>
+        <div class="footer__cols">
+          <div><h5>What we do</h5><a href="/services">Services</a><a href="/intelligence-layer">Intelligence Layer</a><a href="/ai-products">AI Products</a><a href="/case-studies">Case studies</a></div>
+          <div><h5>Partners</h5><a href="/oem-partners">OEM partners</a><a href="/client-logos">Our clientele</a></div>
+          <div><h5>Company</h5><a href="/about">About IGG</a><a href="/about#leadership">Leadership</a><a href="/about#certifications">Certifications</a><a href="/insights">Insights</a><a href="/careers">Careers</a></div>
+          <div><h5>Contact</h5><a href="mailto:consult@iggtechnology.com">consult@iggtechnology.com</a><a href="tel:+971505592250">+97 15055 92250</a><a href="https://www.linkedin.com/showcase/igg-technology-llc/" rel="noopener">LinkedIn</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 IGG Technology L.L.C. All rights reserved.</span>
+        <a href="/privacy-policy">Privacy policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

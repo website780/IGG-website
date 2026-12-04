@@ -1,0 +1,2 @@
+# keep Unix line endings in the repo and in the working copy on every machine
+* text=auto eol=lf
