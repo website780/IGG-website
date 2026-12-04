@@ -1,4 +1,4 @@
-# IGG Technology: homepage redesign (prototype for approval)
+# IGG Technology: homepage redesign
 
 > **The Next.js version is in [`igg-next/`](igg-next/README.md).** This static prototype is kept for side-by-side comparison and can be deleted once the port is signed off.
 
