@@ -151,7 +151,7 @@ export const PARTNERS: {
         { name: 'Fortinet', logo: 'fortinet.svg', ar: 8.72, s: 0.85 },
         { name: 'CrowdStrike', logo: 'crowdstrike.svg', ar: 5.64 },
         { name: 'SentinelOne', logo: 'sentinelone.svg', ar: 5.91, s: 1.2 },
-        { name: 'Zscaler', logo: 'zscaler.png', ar: 4.63 },
+        { name: 'Zscaler', logo: 'zscaler.webp', ar: 4.63 },
         { name: 'CyberArk', logo: 'cyberark.svg', ar: 5, s: 1.15 },
         { name: 'Tenable', logo: 'tenable.svg', ar: 4.57, s: 0.9 },
         { name: 'Qualys', logo: 'qualys.svg', ar: 3.19 },
@@ -175,7 +175,7 @@ export const PARTNERS: {
         { name: 'Salesforce', logo: 'salesforce.svg', ar: 1.43, s: 1.35 },
         { name: 'Oracle', logo: 'oracle.svg', ar: 7.69 },
         { name: 'GitHub', logo: 'github.svg', ar: 3.69, s: 0.85 },
-        { name: 'ITSS', logo: 'itss.png', ar: 2.89 },
+        { name: 'ITSS', logo: 'itss.webp', ar: 2.89 },
       ],
     },
   ],
@@ -306,7 +306,7 @@ export const HALL: { eyebrow: string; title: string; chapters: HallChapter[] } =
  * Three reasons, then a board of proof: client names, five proof tiles (one per case study, then the
  * OEM partners and the certification, so no two tiles open the same page), two photo tiles that link
  * to services, and the certification along the bottom. Figures come from the old site's own pages.
- * The photos are free Unsplash images (Unsplash licence), loaded from Unsplash for now:
+ * The photos are free Unsplash images (Unsplash licence), with copies in /public/photos:
  *   technician: unsplash.com/photos/technician-working-on-server-equipment-with-tools-ufT32_VFS-I
  *   analyst:    unsplash.com/photos/woman-using-black-laptop-computer-near-turned-on-flat-screen-computer-monitor-5ZnS3wK6sUg
  */
@@ -316,7 +316,6 @@ export type WhyStat = { area: string; text: string; source: string; href: string
 /** pos: CSS object-position, to keep the subject in frame when the tile crops the photo */
 export type WhyPhoto = { area: string; label: string; text: string; href: string; image: string; alt: string; pos?: string };
 
-const unsplash = (id: string) => `https://images.unsplash.com/${id}?w=900&q=75&auto=format&fit=crop`;
 
 export const WHY: {
   title: string;
@@ -356,12 +355,12 @@ export const WHY: {
     {
       area: 'p1', label: 'Managed IT and network services', href: '/services#managed-it',
       text: 'Network monitoring, endpoint management, a 24/7 service desk and disciplined patch and change control.',
-      image: unsplash('photo-1785682117028-6fcf2c0b515b'), alt: 'A technician in a hi-vis vest working on server equipment',
+      image: '/photos/why-technician.webp', alt: 'A technician in a hi-vis vest working on server equipment',
     },
     {
       area: 'p2', label: 'Cybersecurity and 24x7 SOC', href: '/services#cybersecurity',
       text: 'Threat detection and response from our SOC, with vulnerability, identity and compliance management.',
-      image: unsplash('photo-1531493731235-b5c309dca387'), alt: 'An analyst working at her screens', pos: '30% center',
+      image: '/photos/why-analyst.webp', alt: 'An analyst working at her screens', pos: '30% center',
     },
   ],
   foot: 'Trusted by banks, financial institutions and enterprises across the GCC to run, secure and modernise their IT',
@@ -411,7 +410,7 @@ export const CASES = [
  * The short About section. The heading and the lead are the client's own wording from their About page
  * ("Built by practitioners. Designed for enterprise." and the leadership introduction), joined into one
  * sentence each. The companies are where the leadership team worked before IGG, from the same page.
- * The photo is a free Unsplash photo, hotlinked, until IGG has a photo of its own:
+ * The photo is a free Unsplash photo (a copy is in /public/photos) until IGG has a photo of its own:
  *   an open-plan office in Dubai (fitted out by Hammer Interior), by Hammer Group  https://unsplash.com/photos/bEBLQQPhqi8
  * It is another company's office, so the alt text describes it without calling it IGG's.
  */
@@ -423,9 +422,8 @@ export const ABOUT: { title: string; lead: string; copy: string; link: { href: s
   lead: "Our leadership team has operated on the buyer's side of enterprise IT, scaling startups into multi-billion-dollar enterprises and serving clients across 16+ global locations.",
   copy: 'Before IGG, our leaders worked at Fractal, DirectI, NTT, SymphonyAI, Newfold, Mettler Toledo, Inspira and Armstrong Dematic.',
   link: { href: '/about', label: 'About IGG' },
-  // a larger size than the other photos, since this one runs the full width of the page
   photo: {
-    image: 'https://images.unsplash.com/photo-1706074793638-da28b90ea8ae?w=2000&q=75&auto=format&fit=crop',
+    image: '/photos/home-office-dubai.webp',
     alt: 'A modern open-plan office with a long shared meeting table',
   },
 };

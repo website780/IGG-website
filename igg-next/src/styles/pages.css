@@ -50,7 +50,7 @@
 /* the Business Bay photo sits half on the hero's warm light, half on the white page below */
 .phero--about { border-bottom: 0; }
 .about-photo { padding-bottom: clamp(40px, 5vw, 64px); background: linear-gradient(var(--white) 50%, #fff 50%); }
-.about-photo__frame { aspect-ratio: 12 / 5; overflow: hidden; border-radius: 16px; background: #e9ebf3; }
+.about-photo__frame { position: relative; aspect-ratio: 12 / 5; overflow: hidden; border-radius: 16px; background: #e9ebf3; }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; }
 
 .purpose__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(40px, 6vw, 96px); align-items: start; }

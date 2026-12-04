@@ -35,8 +35,7 @@ export default function AboutPage() {
       <div className="about-photo">
         <div className="wrap">
           <div className="about-photo__frame reveal">
-            {/* eslint-disable-next-line @next/next/no-img-element -- remote stock photo, sized by CSS */}
-            <img src={ABOUT_PAGE.photo.image} alt={ABOUT_PAGE.photo.alt} decoding="async" />
+            <Image src={ABOUT_PAGE.photo.image} alt={ABOUT_PAGE.photo.alt} fill sizes="(max-width: 1400px) 100vw, 1400px" preload />
           </div>
         </div>
       </div>

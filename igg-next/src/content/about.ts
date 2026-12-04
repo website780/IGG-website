@@ -1,17 +1,17 @@
 // About page copy, from IGG's old About page. Headings joined into single sentences; the leadership
-// lines reworded from "Former X & Y" into plain sentences. Photos are still served from the old site.
+// lines reworded from "Former X & Y" into plain sentences. The portraits are the old site's, now served from /public/team.
 
-const PHOTO = (f: string) => `https://iggtechnology.com/supabase/storage/v1/object/public/media/uploads/2026/09/${f}`;
+const PHOTO = (f: string) => `/team/${f}`;
 
 export const ABOUT_PAGE = {
   title: 'Turning enterprise complexity into strategic clarity',
   lede: 'We founded IGG to solve a real industry challenge: transforming fragmented technology into one coherent, accessible ecosystem that drives ambitious businesses forward.',
   /*
    * Business Bay, Dubai, where IGG's office is. Free Unsplash photo by Nelemson Guevarra:
-   * https://unsplash.com/photos/an-aerial-view-of-a-city-with-tall-buildings-cxtmm36ItkQ
+   * https://unsplash.com/photos/an-aerial-view-of-a-city-with-tall-buildings-cxtmm36ItkQ (a copy is in /public/photos)
    */
   photo: {
-    image: 'https://images.unsplash.com/photo-1721804222969-e15023a77eef?w=2200&q=75&auto=format&fit=crop',
+    image: '/photos/about-dubai-skyline.webp',
     alt: 'Business Bay in Dubai from the air, towers along the canal',
   },
 };
@@ -50,25 +50,25 @@ export const LEADERSHIP: { id: string; title: string; copy: string; team: Leader
   title: 'Built by practitioners, designed for enterprise',
   copy: "Our leadership team has operated on the buyer's side of enterprise IT, scaling startups to multi-billion-dollar enterprises and serving clients across 16+ global locations.",
   team: [
-    { name: 'Yusuf Laxmidhar', role: 'Co-founder and Managing Director', past: 'Formerly Global Sales Leader, Distribution', focus: ['Business development', 'Global sales'], photo: PHOTO('359cebff-yusuf-bhai.png') },
-    { name: 'Aliasgar Rajkotwala', role: 'Co-founder and CEO', past: 'Formerly CISO and CIO at Fractal and DirectI Group', focus: ['Cybersecurity', 'AI'], photo: PHOTO('b2594f48-ali.png') },
-    { name: 'Abizer Bharmal', role: 'Chief Operations Officer', past: 'Formerly at Inspira and NTT', focus: ['Private cloud', 'On-premise', 'Infrastructure'], photo: PHOTO('9ae8ed82-abizer.png') },
+    { name: 'Yusuf Laxmidhar', role: 'Co-founder and Managing Director', past: 'Formerly Global Sales Leader, Distribution', focus: ['Business development', 'Global sales'], photo: PHOTO('yusuf-laxmidhar.webp') },
+    { name: 'Aliasgar Rajkotwala', role: 'Co-founder and CEO', past: 'Formerly CISO and CIO at Fractal and DirectI Group', focus: ['Cybersecurity', 'AI'], photo: PHOTO('aliasgar-rajkotwala.webp') },
+    { name: 'Abizer Bharmal', role: 'Chief Operations Officer', past: 'Formerly at Inspira and NTT', focus: ['Private cloud', 'On-premise', 'Infrastructure'], photo: PHOTO('abizer-bharmal.webp') },
     // named "Gorbachev Anthony" on the old About page and "Anthony Gorbachev" on its case studies: confirm with IGG
-    { name: 'Gorbachev Anthony', role: 'Chief Technology Officer', past: 'Formerly at DirectI and Newfold Group', focus: ['Network', 'Cloud', 'Cybersecurity'], photo: PHOTO('3dc375ef-whatsapp-image-2026-09-16-at-02.31.21.jpeg') },
-    { name: 'Moiz Ghadiali', role: 'Chief Innovation Officer', past: 'Formerly at Mettler Toledo and Armstrong Dematic', focus: ['OT', 'Innovation', 'Digital transformation'], photo: PHOTO('2855073b-moiz.png') },
-    { name: 'Viral Shah', role: 'Chief Platform Officer', past: 'Formerly at SymphonyAI and Fractal', photo: PHOTO('7a141bb2-viral-shah.png') },
+    { name: 'Gorbachev Anthony', role: 'Chief Technology Officer', past: 'Formerly at DirectI and Newfold Group', focus: ['Network', 'Cloud', 'Cybersecurity'], photo: PHOTO('gorbachev-anthony.webp') },
+    { name: 'Moiz Ghadiali', role: 'Chief Innovation Officer', past: 'Formerly at Mettler Toledo and Armstrong Dematic', focus: ['OT', 'Innovation', 'Digital transformation'], photo: PHOTO('moiz-ghadiali.webp') },
+    { name: 'Viral Shah', role: 'Chief Platform Officer', past: 'Formerly at SymphonyAI and Fractal', photo: PHOTO('viral-shah.webp') },
   ],
   advisoryTitle: 'Advisory board',
   advisory: [
     {
       name: 'Naushad Shaikh', role: 'Chief Financial Officer, Advisory', past: '',
       bio: '25 years in strategic finance across technology, FMCG and media. Raised $600M+ in equity and $100M+ in debt, and led 15+ cross-border M&A transactions.',
-      photo: PHOTO('464d73a9-naushad.png'),
+      photo: PHOTO('naushad.webp'),
     },
     {
       name: 'Amit Pandey', role: 'Chief Data Officer, Advisory', past: '',
       bio: 'Data science and AI leader in deep learning, generative AI, computer vision and NLP, with expertise across data engineering, cloud and emerging technologies.',
-      photo: PHOTO('94f476e2-amit-pandey.png'),
+      photo: PHOTO('amit-pandey.webp'),
     },
   ],
 };

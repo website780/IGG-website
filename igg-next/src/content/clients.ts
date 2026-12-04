@@ -1,8 +1,7 @@
-// Our clientele page. The logos are still served from the current site; copy them into /public before launch.
+// Our clientele page. The logos are the old site's, now served from /public/clients.
 // The lede is IGG's own line from the homepage ("Trusted by banks, financial institutions and enterprises...").
 
-const OLD = 'https://iggtechnology.com';
-const UPLOADS = `${OLD}/supabase/storage/v1/object/public/media/uploads/2026/09`;
+const LOGO = (f: string) => `/clients/${f}`;
 
 export const CLIENTS_PAGE = {
   title: 'Trusted by enterprises across industries',
@@ -11,14 +10,14 @@ export const CLIENTS_PAGE = {
 };
 
 export const CLIENT_LOGOS = [
-  { name: 'Ruya Bank', logo: `${OLD}/clients/ruya-bank.png` },
-  { name: 'FII Institute', logo: `${OLD}/clients/fii-institute.png` },
-  { name: 'Alraedah Finance', logo: `${OLD}/clients/alraedah-finance.png` },
-  { name: 'Fractal', logo: `${UPLOADS}/964fe428-xxl_fracal_detail.jpg` },
-  { name: 'Pemo', logo: `${OLD}/clients/pemo.png` },
-  { name: 'Tabadulat', logo: `${UPLOADS}/6180f448-tabadulat-logo.jpg` },
-  { name: 'AGT NextGen', logo: `${OLD}/clients/agt-nextgen.png` },
-  { name: 'Centre Systems Group', logo: `${OLD}/clients/centre-systems-group.png` },
+  { name: 'Ruya Bank', logo: LOGO('ruya-bank.webp') },
+  { name: 'FII Institute', logo: LOGO('fii-institute.webp') },
+  { name: 'Alraedah Finance', logo: LOGO('alraedah-finance.webp') },
+  { name: 'Fractal', logo: LOGO('fractal.webp') },
+  { name: 'Pemo', logo: LOGO('pemo.webp') },
+  { name: 'Tabadulat', logo: LOGO('tabadulat.webp') },
+  { name: 'AGT NextGen', logo: LOGO('agt-nextgen.webp') },
+  { name: 'Centre Systems Group', logo: LOGO('centre-systems-group.webp') },
 ];
 
 export const CLIENTS_WORK = {

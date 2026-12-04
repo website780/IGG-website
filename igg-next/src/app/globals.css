@@ -867,7 +867,7 @@ section { position: relative; }
 .about__text p + p { margin-top: 16px; }
 .about__text .about__lead { font-size: 19px; font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; color: var(--dark-text); }
 /* one photo across the full width; it gets taller in proportion on narrower screens */
-.about__photo { margin-top: clamp(36px, 4vw, 56px); aspect-ratio: 4 / 1; overflow: hidden; background: var(--tint); }
+.about__photo { position: relative; margin-top: clamp(36px, 4vw, 56px); aspect-ratio: 4 / 1; overflow: hidden; background: var(--tint); }
 .about__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- CTA: heading, line and button on the left, two direct ways to reach IGG on the right

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import LineLink from '@/components/ui/LineLink';
 import { ABOUT } from '@/content/home';
 
@@ -22,12 +23,11 @@ export default function AboutIgg() {
         </div>
 
         <div className="about__photo reveal">
-          {/* eslint-disable-next-line @next/next/no-img-element -- remote stock photo, sized by CSS */}
-          <img
+          <Image
             src={ABOUT.photo.image}
             alt={ABOUT.photo.alt}
-            loading="lazy"
-            decoding="async"
+            fill
+            sizes="(max-width: 1400px) 100vw, 1400px"
             style={ABOUT.photo.pos ? { objectPosition: ABOUT.photo.pos } : undefined}
           />
         </div>

@@ -1,9 +1,9 @@
 // Site-wide content shared by every page: navigation, contact details, footer.
 
 export const LOGO = {
-  // Still served from the current site. Copy both into /public before launch.
-  white: 'https://iggtechnology.com/supabase/storage/v1/object/public/media/brand/2026/09/b9b4eb24-igg-technology-llc-white.png',
-  color: 'https://iggtechnology.com/supabase/storage/v1/object/public/media/brand/2026/09/06520a01-igg-technology-llc-no-bg.png',
+  // the logo artwork from the old site, now served from /public/brand
+  white: '/brand/igg-logo-white.webp',
+  color: '/brand/igg-logo-color.webp',
   // intrinsic aspect ratio of the artwork (width / height)
   ratio: 120 / 47,
 };
