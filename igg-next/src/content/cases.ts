@@ -16,6 +16,8 @@ export type CaseStudy = {
   industry: string;
   region: string;
   title: string;
+  /** the hero photo (free under the Unsplash licence) */
+  hero: { src: string; alt: string; pos?: string };
   summary: string;
   author: { name: string; role: string };
   /** ISO date */
@@ -30,6 +32,7 @@ export type CaseStudy = {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'gcc-digital-bank-soc',
+    hero: { src: '/photos/hero-case-soc.webp', alt: 'Three colleagues in a meeting by a bright window' }, // Vitaly Gariev: https://unsplash.com/photos/KDWgcgMFFVI
     client: 'A GCC digital bank',
     industry: 'Financial services',
     region: 'UAE',
@@ -62,7 +65,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'case-study-mu327j0w',
-    client: 'A Dubai based digital bank',
+    hero: { src: '/photos/hero-case-governance.webp', alt: 'A senior manager going through papers at his desk', pos: 'center 18%' }, // Vitaly Gariev: https://unsplash.com/photos/Z6ogoeso9BI
+    client: 'A Dubai-based digital bank',
     industry: 'Banking',
     region: 'UAE',
     title: 'Turning regulatory expectations into trusted data',
@@ -122,6 +126,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'multi-cloud-finops',
+    hero: { src: '/photos/hero-case-finops.webp', alt: 'A woman presenting a graph to colleagues' }, // Vitaly Gariev: https://unsplash.com/photos/LzBMjkvZfh8
     client: 'A professional services group',
     industry: 'Professional services',
     region: 'UAE',
@@ -156,8 +161,11 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const caseBySlug = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug);
 
 export const CASES_PAGE = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/eb5nX6G1sk0 */
+  hero: { src: '/photos/hero-case-studies.webp', alt: 'A man taking colleagues through results on a large screen', pos: '62% 8%' },
   title: 'Outcomes our clients can point to',
-  lede: 'How IGG engagements changed the numbers that matter: anonymised where required, measured always.',
+  lede: 'The numbers our engagements changed, anonymised where required and measured always.',
+  description: 'How IGG engagements changed the numbers that matter: anonymised where required, measured always.',
   listTitle: 'Every engagement, with the numbers',
 };
 

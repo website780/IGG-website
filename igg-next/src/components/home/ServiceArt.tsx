@@ -25,8 +25,8 @@ function Managed() {
             <svg className="mw__chart" viewBox="0 0 300 90" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="mw-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#4654c8" stopOpacity="0.22" />
-                  <stop offset="1" stopColor="#4654c8" stopOpacity="0" />
+                  <stop offset="0" style={{ stopColor: 'var(--art-glow)' }} stopOpacity="0.22" />
+                  <stop offset="1" style={{ stopColor: 'var(--art-glow)' }} stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={`${line} L300 90 L0 90 Z`} fill="url(#mw-fill)" />

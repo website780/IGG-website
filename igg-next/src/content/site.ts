@@ -1,16 +1,16 @@
 // Site-wide content shared by every page: navigation, contact details, footer.
 
 export const LOGO = {
-  // the logo artwork from the old site, now served from /public/brand
-  white: '/brand/igg-logo-white.webp',
-  color: '/brand/igg-logo-color.webp',
+  // the client's logo (December 2026): as supplied for light grounds, and with the wordmark in white for dark ones
+  onDark: '/brand/igg-logo-on-dark.webp',
+  color: '/brand/igg-logo.webp',
   // intrinsic aspect ratio of the artwork (width / height)
-  ratio: 120 / 47,
+  ratio: 1200 / 846,
 };
 
 export const CONTACT = {
   email: 'consult@iggtechnology.com',
-  phone: '+97 15055 92250',
+  phone: '+971 50 559 2250',
   phoneHref: 'tel:+971505592250',
   linkedin: 'https://www.linkedin.com/showcase/igg-technology-llc/',
   address: ['IGG Technology L.L.C', 'Office No. C1802-88, Business Bay', 'Dubai, United Arab Emirates'],
@@ -39,7 +39,7 @@ export const NAV: (NavGroup | { label: string; href: string })[] = [
     label: 'Partners',
     links: [
       { href: '/oem-partners', title: 'OEM partners', text: '30 partnerships, one accountable partner' },
-      { href: '/client-logos', title: 'Our clientele', text: 'Enterprises across the GCC' },
+      { href: '/clientele', title: 'Our clientele', text: 'Enterprises across the GCC' },
     ],
   },
   {
@@ -60,8 +60,9 @@ export const MOBILE_NAV = [
   { href: '/ai-products', label: 'AI Products' },
   { href: '/case-studies', label: 'Case studies' },
   { href: '/oem-partners', label: 'OEM partners' },
-  { href: '/client-logos', label: 'Our clientele' },
+  { href: '/clientele', label: 'Our clientele' },
   { href: '/about', label: 'About IGG' },
+  { href: '/insights', label: 'Insights' },
   { href: '/careers', label: 'Careers' },
 ];
 
@@ -79,7 +80,7 @@ export const FOOTER_COLS = [
     title: 'Partners and clients',
     links: [
       { href: '/oem-partners', label: 'OEM partners' },
-      { href: '/client-logos', label: 'Our clientele' },
+      { href: '/clientele', label: 'Our clientele' },
     ],
   },
   {

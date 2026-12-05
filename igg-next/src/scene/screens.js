@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { MONO, SANS } from './fonts.js';
+import { brandImage, isReady, MARK, LOGO_ON_DARK } from './brandImages.js';
 
 // Live dashboard UIs drawn to canvas and used as emissive maps on the monitors.
 const W = 1280, H = 720;
 const C = {
-  bg0: '#05160f', bg1: '#0a2219', panel: 'rgba(255,255,255,0.035)', line: 'rgba(255,255,255,0.08)',
-  text: '#eaf1ec', muted: '#8fab9d', gold: '#f0b34a', cyan: '#9fe3c8', green: '#4fe3a1', red: '#ff6b6b', amber: '#ffb547',
+  bg0: '#1b0d26', bg1: '#2a143b', panel: 'rgba(255,255,255,0.035)', line: 'rgba(255,255,255,0.08)',
+  text: '#f1eef2', muted: '#aaa1b0', gold: '#ab61ef', cyan: '#ded0e8', green: '#4fe3a1', red: '#ff6b6b', amber: '#ffb547',
 };
 
 function rr(x, px, py, w, h, r) {
@@ -18,35 +19,13 @@ function rr(x, px, py, w, h, r) {
   x.closePath();
 }
 
+// the IGG mark (the logo's lattice), centred on cx, cy and s across; drawn once the logo file has loaded
+const markImg = brandImage(MARK);
+const logoImg = brandImage(LOGO_ON_DARK);
 function logoMark(x, cx, cy, s, alpha = 1) {
-  // abstract IGG node mark: gold core + orbiting navy/white nodes
-  const nodes = [];
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + 0.3;
-    nodes.push([cx + Math.cos(a) * s * 0.42, cy + Math.sin(a) * s * 0.42, s * 0.07]);
-  }
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2 + 0.9;
-    nodes.push([cx + Math.cos(a) * s * 0.85, cy + Math.sin(a) * s * 0.85, s * 0.12]);
-  }
+  if (!isReady(markImg)) return;
   x.globalAlpha = alpha;
-  x.strokeStyle = C.gold;
-  x.lineWidth = Math.max(1, s * 0.02);
-  for (let i = 0; i < 6; i++) {
-    const n = nodes[i];
-    x.beginPath(); x.moveTo(cx, cy); x.lineTo(n[0], n[1]); x.stroke();
-    const o = nodes[6 + (i % 5)];
-    x.beginPath(); x.moveTo(n[0], n[1]); x.quadraticCurveTo((n[0] + o[0]) / 2 + 6, (n[1] + o[1]) / 2 - 6, o[0], o[1]); x.stroke();
-  }
-  nodes.forEach(([nx, ny, r]) => {
-    x.fillStyle = '#1d5843';
-    x.beginPath(); x.arc(nx, ny, r, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = C.gold; x.lineWidth = Math.max(1, r * 0.25); x.stroke();
-  });
-  const g = x.createRadialGradient(cx, cy, 0, cx, cy, s * 0.16);
-  g.addColorStop(0, '#fff3cf'); g.addColorStop(0.4, C.gold); g.addColorStop(1, 'rgba(240,179,74,0)');
-  x.fillStyle = g;
-  x.beginPath(); x.arc(cx, cy, s * 0.16, 0, Math.PI * 2); x.fill();
+  x.drawImage(markImg, cx - s / 2, cy - s / 2, s, s);
   x.globalAlpha = 1;
 }
 
@@ -58,7 +37,7 @@ function frame(x, title, t) {
   // top bar
   x.fillStyle = 'rgba(255,255,255,0.03)';
   x.fillRect(0, 0, W, 64);
-  logoMark(x, 40, 32, 34);
+  logoMark(x, 40, 32, 44);
   x.fillStyle = C.text;
   x.font = `600 22px ${SANS}`;
   x.fillText('IGG', 72, 40);
@@ -136,16 +115,16 @@ function drawNOC(x, t) {
   const nodes = [[1030, 250, 16], [900, 180, 10], [1160, 180, 10], [900, 330, 10], [1160, 330, 10], [1030, 140, 8], [1030, 370, 8]];
   for (let i = 1; i < nodes.length; i++) {
     const a = nodes[0], b = nodes[i];
-    x.strokeStyle = 'rgba(159,227,200,0.35)'; x.lineWidth = 2;
+    x.strokeStyle = 'rgba(222,208,232,0.35)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
     const f = (t * 0.6 + i * 0.17) % 1;
     x.fillStyle = C.gold;
     x.beginPath(); x.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 4, 0, Math.PI * 2); x.fill();
   }
   nodes.forEach(([nx, ny, r], i) => {
-    x.fillStyle = i === 0 ? C.gold : '#1f6049';
+    x.fillStyle = i === 0 ? C.gold : '#6a4685';
     x.beginPath(); x.arc(nx, ny, r, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = i === 0 ? '#fff1c9' : C.cyan; x.lineWidth = 2; x.stroke();
+    x.strokeStyle = i === 0 ? '#e1c6fa' : C.cyan; x.lineWidth = 2; x.stroke();
   });
 
   kpi(x, 32, 440, 290, 140, 'Availability', '99.99%', C.green);
@@ -184,7 +163,7 @@ function drawSOC(x, t) {
   const bars = 36;
   for (let i = 0; i < bars; i++) {
     const h = 30 + (0.5 + 0.5 * Math.sin(i * 0.7 + t * 1.2)) * 150 + (i % 5) * 8;
-    x.fillStyle = i === bars - 1 ? C.gold : 'rgba(159,227,200,0.55)';
+    x.fillStyle = i === bars - 1 ? C.gold : 'rgba(222,208,232,0.55)';
     x.fillRect(456 + i * 21.5, 390 - h, 14, h);
   }
 
@@ -211,15 +190,19 @@ function drawSOC(x, t) {
 }
 
 function drawBoot(x, t, k) {
-  x.fillStyle = '#04140f';
+  x.fillStyle = '#190b22';
   x.fillRect(0, 0, W, H);
   const g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 520);
-  g.addColorStop(0, 'rgba(30,100,72,0.55)'); g.addColorStop(1, 'rgba(4,20,15,0)');
+  g.addColorStop(0, 'rgba(110,72,140,0.55)'); g.addColorStop(1, 'rgba(25,11,34,0)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  logoMark(x, W / 2, H / 2 - 40, 150, Math.min(1, k * 2));
-  x.fillStyle = C.text; x.textAlign = 'center';
-  x.font = `700 34px ${SANS}`;
-  x.fillText('IGG TECHNOLOGY', W / 2, H / 2 + 120);
+  // the full logo (lattice and wordmark), fading in as the boot starts
+  if (isReady(logoImg)) {
+    const lh = 250, lw = lh * (logoImg.naturalWidth / logoImg.naturalHeight);
+    x.globalAlpha = Math.min(1, k * 2);
+    x.drawImage(logoImg, W / 2 - lw / 2, H / 2 - 150, lw, lh);
+    x.globalAlpha = 1;
+  }
+  x.textAlign = 'center';
   x.fillStyle = C.muted; x.font = `500 16px ${MONO}`;
   x.fillText('INITIALISING INTELLIGENCE LAYER', W / 2, H / 2 + 156);
   x.textAlign = 'left';
@@ -258,7 +241,7 @@ export class Screen {
       this.kind === 'noc' ? drawNOC(x, time) : drawSOC(x, time);
       // fade-in overlay from boot to dashboard
       const f = 1 - Math.min(1, (boot - 0.55) / 0.2);
-      if (f > 0) { x.fillStyle = `rgba(4,20,15,${f})`; x.fillRect(0, 0, W, H); }
+      if (f > 0) { x.fillStyle = `rgba(25,11,34,${f})`; x.fillRect(0, 0, W, H); }
     }
     this.texture.needsUpdate = true;
   }

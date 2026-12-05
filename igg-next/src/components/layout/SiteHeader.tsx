@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MOBILE_NAV, NAV } from '@/content/site';
+import { HEADER_HIDES_AFTER } from '@/lib/scroll';
 import { addTicker } from '@/lib/ticker';
 import Logo from './Logo';
 
@@ -31,8 +32,11 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false); // phone menu
   const [scrolled, setScrolled] = useState(false);
-  // every inner page opens on a light hero, so the header starts light there (no white logo flash before the first frame)
-  const [light, setLight] = useState(pathname !== '/');
+  // the homepage opens on its dark 3D story, so the header starts light-on-dark there and turns light over light sections
+  const [light, setLight] = useState(false);
+  // every other page opens with a solid white bar above its hero photo; once it scrolls, the bar turns to the
+  // homepage's see-through glass, dark over dark sections and light over light ones
+  const whiteTop = pathname !== '/' && !scrolled;
   const [hidden, setHidden] = useState(false);
 
   // desktop menus: which one is open, which one the panel last showed, and whether it is moving between two
@@ -103,7 +107,7 @@ export default function SiteHeader() {
       // on the homepage the header stays transparent over the 3D story
       const story = document.getElementById('story');
       const solidAt = story ? story.offsetHeight - window.innerHeight * 0.5 : 40;
-      const hideAfter = story ? story.offsetHeight : 240;
+      const hideAfter = story ? story.offsetHeight : HEADER_HIDES_AFTER;
       setScrolled(y > solidAt);
 
       let isLight = false;
@@ -115,7 +119,10 @@ export default function SiteHeader() {
 
       const past = y > hideAfter;
       const busy = openRef.current || activeRef.current !== null;
-      if (past && y > lastY + 4 && !busy) setHidden(true);
+      // an instant jump (arriving on a #section link, or back/forward) is not someone scrolling down: the page
+      // has just placed the section below the header as it stands, so the header stays as it is
+      const jump = Math.abs(y - lastY) > 400;
+      if (past && y > lastY + 4 && !busy && !jump) setHidden(true);
       else if (y < lastY - 4 || !past) setHidden(false);
       lastY = y;
     }, 5);
@@ -155,7 +162,7 @@ export default function SiteHeader() {
     };
   }, [active, closeMenu]);
 
-  const cls = ['nav', scrolled && 'is-scrolled', light && 'is-light', hidden && 'is-hidden', open && 'is-open']
+  const cls = ['nav', whiteTop && 'is-solid', scrolled && 'is-scrolled', (whiteTop || light) && 'is-light', hidden && 'is-hidden', open && 'is-open']
     .filter(Boolean)
     .join(' ');
   const menuCls = ['nav__menu', active !== null && 'is-open', switching && 'is-switching'].filter(Boolean).join(' ');
@@ -165,8 +172,8 @@ export default function SiteHeader() {
     <header className={cls} id="nav">
       <div className="nav__inner" ref={innerRef}>
         <Link className="nav__logo" href="/" aria-label="IGG Technology home">
-          <Logo className="nav__logo-light" variant="white" height={47} preload />
-          <Logo className="nav__logo-dark" variant="color" height={47} decorative />
+          <Logo className="nav__logo-light" variant="on-dark" height={52} preload />
+          <Logo className="nav__logo-dark" variant="color" height={52} decorative />
         </Link>
 
         <nav
@@ -254,7 +261,8 @@ export default function SiteHeader() {
           <span></span><span></span>
         </button>
       </div>
-      <div className="nav__mobile" id="mobileMenu">
+      {/* data-lenis-prevent: a wheel over the menu scrolls the menu (on a short screen), not the page behind it */}
+      <div className="nav__mobile" id="mobileMenu" data-lenis-prevent>
         {MOBILE_NAV.map((l) => (
           <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
         ))}

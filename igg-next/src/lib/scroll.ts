@@ -7,6 +7,9 @@ let lenis: Lenis | null = null;
 export const setLenis = (l: Lenis | null) => { lenis = l; };
 export const getLenis = () => lenis;
 
+/** px scrolled before the header slides away on the way down (inner pages; the homepage waits for its story) */
+export const HEADER_HIDES_AFTER = 240;
+
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

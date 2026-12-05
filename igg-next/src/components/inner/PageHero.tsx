@@ -1,51 +1,58 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 /*
- * The light band every inner page opens with. It is marked light so the header switches to dark text over it.
- * The title and lede sit on the left; `aside` takes the right column for something the page actually has
- * to show (an index of its sections, headline figures, a product window), never decoration.
- * `children` render full width under the grid (a facts row, a figures strip).
+ * The photo every inner page opens with, after Kyndryl's inner pages: a full-width photograph under the
+ * see-through header, darkened from the left so the white title, one short line and the actions read over it.
+ * `children` sit in a dark glass strip along the photo's foot (a figures row, a facts row, an article's date).
+ * `short` is for detail pages (a case study, a role, an article), whose titles are full sentences.
  */
 export type Crumb = { label: string; href?: string };
+/** pos: a CSS object-position, to keep a photo's subject in the crop */
+export type HeroImage = { src: string; alt: string; pos?: string };
 
 type Props = {
   title: string;
   lede?: React.ReactNode;
   crumbs?: Crumb[];
   actions?: React.ReactNode;
-  aside?: React.ReactNode;
+  image: HeroImage;
   children?: React.ReactNode;
-  /** short: less height, for detail and legal pages */
   short?: boolean;
   className?: string;
 };
 
-export default function PageHero({ title, lede, crumbs, actions, aside, children, short, className }: Props) {
-  const cls = ['phero', short && 'phero--short', aside && 'phero--aside', className].filter(Boolean).join(' ');
+export default function PageHero({ title, lede, crumbs, actions, image, children, short, className }: Props) {
+  const cls = ['phero', short && 'phero--short', children && 'phero--strip', className].filter(Boolean).join(' ');
+
   return (
-    <section className={cls} data-theme="light">
-      <div className="wrap">
-        <div className="phero__grid">
-          <div className="phero__main">
-            {crumbs && (
-              <nav className="crumbs" aria-label="Breadcrumb">
-                <ol>
-                  {crumbs.map((c, i) => (
-                    <li key={c.label}>
-                      {c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-            <h1 className="phero__title">{title}</h1>
-            {lede && <p className="phero__lede">{lede}</p>}
-            {actions && <div className="phero__actions">{actions}</div>}
-          </div>
-          {aside && <div className="phero__aside">{aside}</div>}
-        </div>
-        {children}
+    <section className={cls}>
+      <div className="phero__media">
+        <Image src={image.src} alt={image.alt} fill sizes="100vw" quality={85} preload style={image.pos ? { objectPosition: image.pos } : undefined} />
       </div>
+      <div className="wrap phero__body">
+        <div className="phero__main">
+          {crumbs && (
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <ol>
+                {crumbs.map((c, i) => (
+                  <li key={c.label}>
+                    {c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <h1 className="phero__title">{title}</h1>
+          {lede && <p className="phero__lede">{lede}</p>}
+          {actions && <div className="phero__actions">{actions}</div>}
+        </div>
+      </div>
+      {children && (
+        <div className="phero__strip">
+          <div className="wrap">{children}</div>
+        </div>
+      )}
     </section>
   );
 }

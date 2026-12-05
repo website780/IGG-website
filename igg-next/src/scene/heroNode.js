@@ -14,7 +14,7 @@ import {
  * the bloom then spreads into a large white blob.)
  *
  * Front to rear: 12 NVMe sleds, backplane, fan wall, two CPUs with fin-stack heatsinks and
- * 16 DIMMs, the IGG accelerator (gold heat spreader), VRMs, NIC, riser card and two PSUs.
+ * 16 DIMMs, the IGG accelerator (nickel heat spreader), VRMs, NIC, riser card and two PSUs.
  */
 
 const W = 0.44, H = 0.088, D = 0.72;
@@ -52,7 +52,7 @@ function instanced(geo, mat, list, { cast = true, receive = true } = {}) {
   return im;
 }
 
-/* ---------- dissolve (gold burn from the accelerator outwards) ---------- */
+/* ---------- dissolve (purple burn from the accelerator outwards) ---------- */
 
 const DISSOLVE_HEAD = /* glsl */ `
 uniform float uDissolve; uniform vec3 uDOrigin; uniform float uDLen; uniform vec3 uDEdgeColor;
@@ -111,15 +111,15 @@ function heroMaterials(renderer) {
     chassis: P({ color: '#a2a6af', metalness: 1, roughness: 0.74, roughnessMap: brushed, bumpMap: brushed, bumpScale: 0.35, envMapIntensity: 0.85 }),
     chassisInner: S({ color: '#3b3e46', metalness: 0.9, roughness: 0.5, roughnessMap: brushed, envMapIntensity: 0.8 }),
     anod: S({ color: '#1c1e24', metalness: 0.75, roughness: 0.42, envMapIntensity: 0.8 }),
-    pcbEdge: S({ color: '#0b1812', roughness: 0.6, metalness: 0.1 }),
+    pcbEdge: S({ color: '#1c1124', roughness: 0.6, metalness: 0.1 }),
     copper: P({ color: '#c97d4b', metalness: 1, roughness: 0.24, envMapIntensity: 1.1 }),
     fin: P({ color: '#c9ccd3', metalness: 1, roughness: 0.44, envMapIntensity: 1.0 }),
     plastic: S({ color: '#0f1014', roughness: 0.5, metalness: 0.0, envMapIntensity: 0.6 }),
     fan: S({ color: '#111216', roughness: 0.42, metalness: 0.0, envMapIntensity: 0.7, side: THREE.DoubleSide }),
     latch: S({ color: '#d9d6cc', roughness: 0.45, metalness: 0.0 }),
-    gold: P({ color: '#dca64f', metalness: 1, roughness: 0.34, envMapIntensity: 1.1 }),
+    gold: P({ color: '#9d6cdb', metalness: 1, roughness: 0.34, envMapIntensity: 1.1 }),
     ihs: P({ map: ihs.map, bumpMap: ihs.bump, bumpScale: 0.9, metalness: 1, roughness: 0.2, envMapIntensity: 1.25 }),
-    substrate: P({ color: '#11301f', roughness: 0.32, metalness: 0.1 }),
+    substrate: P({ color: '#342440', roughness: 0.32, metalness: 0.1 }),
     chip: P({ color: '#101115', roughness: 0.28, metalness: 0.25 }),
     choke: S({ color: '#4d5058', roughness: 0.5, metalness: 0.6 }),
     capTop: S({ color: '#c4c7ce', roughness: 0.3, metalness: 1 }),
@@ -130,7 +130,7 @@ function heroMaterials(renderer) {
     dimm: S({ map: dimmTexture(aniso), roughness: 0.35, metalness: 0.7, envMapIntensity: 0.9 }),
     sledFront: S({ map: sledTexture(aniso), roughness: 0.45, metalness: 0.6 }),
     braid: S({ color: '#0e0f12', roughness: 0.6, bumpMap: braidTexture(aniso), bumpScale: 0.6 }),
-    braidGreen: S({ color: '#1d5843', roughness: 0.55, bumpMap: braidTexture(aniso), bumpScale: 0.6 }),
+    braidGreen: S({ color: '#604178', roughness: 0.55, bumpMap: braidTexture(aniso), bumpScale: 0.6 }),
     led: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   };
   // the PSU lid is long along z: turn the grille so its holes stay round
@@ -195,7 +195,7 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
     part(rb(W, H, 0.003, 0.0012), M.chassisInner, 0, H / 2, -D / 2 + 0.0015),
     part(rb(W, 0.004, 0.012, 0.0012), M.chassis, 0, 0.002, D / 2 - 0.006),
   );
-  // rack ears with gold pull handles
+  // rack ears with purple pull handles
   [-1, 1].forEach((sd) => {
     add(part(rb(0.012, 0.084, 0.022, 0.002), M.anod, sd * (W / 2 + 0.004), 0.044, D / 2 - 0.011));
     const handle = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
@@ -285,7 +285,7 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
   }
   add(instanced(new THREE.BoxGeometry(0.003, 0.0012, 0.0016), M.silver, smd, { cast: false }));
   const glowMat = new THREE.MeshBasicMaterial({
-    map: glowTexture(), color: new THREE.Color(2.2, 1.4, 0.55), transparent: true, opacity: 0.9,
+    map: glowTexture(), color: new THREE.Color(1.804, 0.82, 3.28), transparent: true, opacity: 0.9,
     blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
   });
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.14), glowMat);
@@ -390,12 +390,12 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
   const ledDefs = [];
   sleds.forEach((s, i) => {
     ledDefs.push({ x: s.x - 0.007, y: 0.07, z: 0.3537, c: [0.25, 2.6, 1.1], blink: 3 + (i % 5) * 1.3, ph: i * 0.7 });
-    ledDefs.push({ x: s.x + 0.007, y: 0.07, z: 0.3537, c: [2.0, 2.4, 2.1], blink: 0, ph: 0 });
+    ledDefs.push({ x: s.x + 0.007, y: 0.07, z: 0.3537, c: [2.3, 2.27, 2.36], blink: 0, ph: 0 });
   });
   fanXs.forEach((x) => ledDefs.push({ x: x + 0.022, y: 0.0668, z: 0.162, c: [0.3, 2.4, 1.0], blink: 0, ph: 0 }));
-  [[0.087, -0.3455], [0.108, -0.3455]].forEach(([x, z], i) => ledDefs.push({ x, y: BY + 0.025, z, c: [2.8, 1.8, 0.4], blink: 6 + i * 2, ph: i }));
-  for (let i = 0; i < 6; i++) ledDefs.push({ x: 0.17 - i * 0.006, y: BY + 0.0008, z: -0.03, c: [2.0, 2.4, 2.1], blink: i === 0 ? 1.1 : 0, ph: 0 });
-  ledDefs.push({ x: -0.035, y: BY + 0.0025, z: -0.286, c: [3.0, 1.9, 0.5], blink: 1.0, ph: 0 });
+  [[0.087, -0.3455], [0.108, -0.3455]].forEach(([x, z], i) => ledDefs.push({ x, y: BY + 0.025, z, c: [1.8, 0.85, 3.3], blink: 6 + i * 2, ph: i }));
+  for (let i = 0; i < 6; i++) ledDefs.push({ x: 0.17 - i * 0.006, y: BY + 0.0008, z: -0.03, c: [2.3, 2.27, 2.36], blink: i === 0 ? 1.1 : 0, ph: 0 });
+  ledDefs.push({ x: -0.035, y: BY + 0.0025, z: -0.286, c: [1.9, 0.9, 3.5], blink: 1.0, ph: 0 });
   // LED colours are HDR (several times white) so they clear the hero bloom threshold
   ledDefs.forEach((d) => (d.c = d.c.map((v) => v * 1.9)));
   const leds = instanced(new THREE.BoxGeometry(0.0034, 0.0016, 0.0012), M.led, ledDefs.map((d) => ({ x: d.x, y: d.y, z: d.z })), { cast: false, receive: false });
@@ -408,7 +408,7 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
     uDissolve: { value: 0 },
     uDOrigin: { value: new THREE.Vector3() },
     uDLen: { value: 0.62 },
-    uDEdgeColor: { value: new THREE.Color(3.4, 1.9, 0.6) },
+    uDEdgeColor: { value: new THREE.Color(2.541, 1.155, 4.621) },
   };
   const casters = [];
   node.traverse((o) => {
@@ -437,7 +437,7 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
 
     // key: high and behind the node, so its beam crosses the dark background and the metal
     // throws its highlights towards the camera (a backlit product shot)
-    const key = new THREE.SpotLight('#ffe3bd', 0, 7, 0.22, 0.6, 1.4);
+    const key = new THREE.SpotLight('#e1c6fa', 0, 7, 0.22, 0.6, 1.4);
     key.position.copy(focus).add(v3(0.45, 2.3, -1.25));
     key.target.position.copy(focus);
     key.castShadow = true;
@@ -449,11 +449,11 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
     key.shadow.radius = 2;
 
     // cool soft fill from the front left so the faces towards the viewer still read
-    const rim = new THREE.SpotLight('#86b09c', 0, 7, 0.4, 0.9, 1.2);
+    const rim = new THREE.SpotLight('#aea2b7', 0, 7, 0.4, 0.9, 1.2);
     rim.position.copy(focus).add(v3(-1.3, 0.8, 1.5));
     rim.target.position.copy(focus);
 
-    const coreLight = new THREE.PointLight('#ffb44a', 0, 0.7, 2);
+    const coreLight = new THREE.PointLight('#ab61ef', 0, 0.7, 2);
     coreLight.position.copy(acc).add(v3(0, 0.06, 0));
     scene.add(key, key.target, rim, rim.target, coreLight);
 
@@ -462,7 +462,7 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
     const len = key.position.y / -dir.y;
     const rBottom = Math.tan(key.angle) * len * 0.92;
     const coneMat = new THREE.ShaderMaterial({
-      uniforms: { uIntensity: { value: 0 }, uColor: { value: new THREE.Color('#ffd9a8') }, uTime: { value: 0 } },
+      uniforms: { uIntensity: { value: 0 }, uColor: { value: new THREE.Color('#e1c6fa') }, uTime: { value: 0 } },
       vertexShader: /* glsl */ `
         varying vec3 vN; varying vec3 vV; varying float vH; varying float vWy;
         void main(){
@@ -527,7 +527,7 @@ export function createHeroNode(renderer, { mobile = false } = {}) {
         void main(){
           float d = length(gl_PointCoord - 0.5);
           float a = smoothstep(0.5, 0.0, d) * vA * uOpacity;
-          gl_FragColor = vec4(vec3(1.0, 0.86, 0.62) * a * 1.6, a);
+          gl_FragColor = vec4(vec3(0.899, 0.714, 1.152) * a * 1.6, a);
         }`,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     });

@@ -40,9 +40,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <PageHero
         short
         title={a.title}
+        image={a.hero}
         lede={a.dek}
         crumbs={[{ label: 'Insights', href: '/insights' }, { label: a.topics[0] }]}
-        className="phero--article"
       >
         <p className="article__meta">
           <time dateTime={a.date}>{formatDate(a.date)}</time>
@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {others.map((o) => (
                 <li key={o.slug} className="reveal">
                   <Link className="icard more-cases__card" href={`/insights/${o.slug}`}>
-                    <span className="meta">{formatDate(o.date)}, {o.topics.join(', ').toLowerCase()}</span>
+                    <span className="meta">{formatDate(o.date)}, {o.topics.join(', ')}</span>
                     <h3>{o.title}</h3>
                     <p className="more-cases__dek">{o.dek}</p>
                     <span className="more">Read the article<Arrow /></span>

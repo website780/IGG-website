@@ -11,8 +11,11 @@ const pick = (names: string[]): Partner[] =>
   });
 
 export const PARTNERS_PAGE = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/9TF9pMrCFMo */
+  hero: { src: '/photos/hero-oem-partners.webp', alt: 'Two women shaking hands across a desk' },
   title: 'Best-of-breed technology, one accountable partner',
-  lede: 'IGG holds partnerships and certifications across the leading OEMs in infrastructure, cloud, cybersecurity, data protection and enterprise platforms, so you get vendor-neutral advice and single-point accountability.',
+  lede: 'Certified across the leading OEMs, with vendor-neutral advice and one accountable team.',
+  description: 'IGG holds partnerships and certifications across the leading OEMs in infrastructure, cloud, cybersecurity, data protection and enterprise platforms, so you get vendor-neutral advice and single-point accountability.',
 };
 
 export type Ecosystem = { id: string; nav: string; title: string; text: string; items: Partner[] };

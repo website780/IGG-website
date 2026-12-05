@@ -3,8 +3,11 @@
 import { CONTACT } from './site';
 
 export const CONTACT_PAGE = {
-  title: "Let's align your IT operations with business outcomes",
-  lede: 'Tell us about your environment. A member of our leadership team will respond within one business day.',
+  /* hero photo by bruce mars, free under the Unsplash licence: https://unsplash.com/photos/8YG31Xn4dSw */
+  hero: { src: '/photos/hero-contact-call.webp', alt: 'A man smiling as he takes a call at his desk', pos: '58% 0%' },
+  title: "Let's align your IT with business outcomes",
+  lede: 'A member of our leadership team replies within one business day.',
+  description: 'Tell us about your environment. A member of our leadership team will respond within one business day.',
   stepsTitle: 'What happens after you send it',
   steps: [
     { title: 'A leader replies within one business day', text: 'Someone from our leadership team reads what you send and answers it themselves.' },

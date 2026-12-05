@@ -7,7 +7,7 @@ export function createFloor() {
   const group = new THREE.Group();
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(120, 120),
-    new THREE.MeshStandardMaterial({ color: '#0a1c15', roughness: 0.58, metalness: 0.15, envMapIntensity: 0.22 })
+    new THREE.MeshStandardMaterial({ color: '#22112f', roughness: 0.58, metalness: 0.15, envMapIntensity: 0.22 })
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
@@ -20,8 +20,8 @@ export function createFloor() {
       uScan: { value: 0 },
       uRing: { value: 0 },
       uCenter: { value: new THREE.Vector2(-0.9, -0.2) },
-      uColor: { value: new THREE.Color('#2f966f') },
-      uGold: { value: new THREE.Color('#ffb84a') },
+      uColor: { value: new THREE.Color('#9b76b8') },
+      uGold: { value: new THREE.Color('#ab61ef') },
       uTime: { value: 0 },
     },
     vertexShader: /* glsl */ `
@@ -117,7 +117,7 @@ export function createFootprints() {
   for (let i = 0; i < path.length - 1; i++) dash(new THREE.Vector3(path[i][0], 0.004, path[i][1]), new THREE.Vector3(path[i + 1][0], 0.004, path[i + 1][1]), 0.05, 0.08);
 
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
-  const mat = new THREE.LineBasicMaterial({ color: new THREE.Color(2.2, 1.45, 0.45), transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false });
+  const mat = new THREE.LineBasicMaterial({ color: new THREE.Color(1.838, 0.836, 3.342), transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false });
   const lines = new THREE.LineSegments(geo, mat);
   lines.userData.noBlueprint = true;
   lines.userData.count = pts.length;
@@ -169,10 +169,10 @@ export function createOrb() {
   const group = new THREE.Group();
   const core = new THREE.Mesh(
     new THREE.SphereGeometry(0.13, 64, 32),
-    new THREE.MeshStandardMaterial({ color: '#ffcf7a', emissive: '#ffb547', emissiveIntensity: 3.2, roughness: 0.3, metalness: 0.2 })
+    new THREE.MeshStandardMaterial({ color: '#e1c6fa', emissive: '#ab61ef', emissiveIntensity: 3.2, roughness: 0.3, metalness: 0.2 })
   );
   const shellMat = new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color('#ffb547') }, uAlpha: { value: 1 } },
+    uniforms: { uColor: { value: new THREE.Color('#ab61ef') }, uAlpha: { value: 1 } },
     vertexShader: fresnelVert,
     fragmentShader: /* glsl */ `
       uniform vec3 uColor; uniform float uAlpha;
@@ -189,12 +189,12 @@ export function createOrb() {
 
   // orbiting node rings (echo of the IGG mark)
   const rings = new THREE.Group();
-  const nodeMat = new THREE.MeshStandardMaterial({ color: '#1f6a4e', emissive: '#1d6a4c', emissiveIntensity: 0.6, roughness: 0.25, metalness: 0.4 });
-  const rimMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.6, 0.5), toneMapped: false });
+  const nodeMat = new THREE.MeshStandardMaterial({ color: '#754c96', emissive: '#764a98', emissiveIntensity: 0.6, roughness: 0.25, metalness: 0.4 });
+  const rimMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.022, 0.919, 3.676), toneMapped: false });
   [[0.52, 6, 0.035, 0.3], [0.82, 5, 0.055, -0.5]].forEach(([r, n, s, tilt], ri) => {
     const ring = new THREE.Group();
     ring.rotation.x = Math.PI / 2 + tilt;
-    const line = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0022, 8, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, 0.4), transparent: true, opacity: 0.55, toneMapped: false }));
+    const line = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0022, 8, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.382, 0.628, 2.513), transparent: true, opacity: 0.55, toneMapped: false }));
     ring.add(line);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + ri;
@@ -209,7 +209,7 @@ export function createOrb() {
   });
   group.add(rings);
 
-  const light = new THREE.PointLight('#ffb547', 6, 7, 2);
+  const light = new THREE.PointLight('#ab61ef', 6, 7, 2);
   group.add(light);
   group.traverse((o) => (o.userData.noBlueprint = true));
   return { group, core, shell, shellMat, rings, light };
@@ -224,8 +224,8 @@ export function createShield(center, radius = 4.6) {
       uOpacity: { value: 0 },
       uTime: { value: 0 },
       uRadius: { value: radius },
-      uColor: { value: new THREE.Color('#38a37d') },
-      uGold: { value: new THREE.Color('#ffb84a') },
+      uColor: { value: new THREE.Color('#a585bd') },
+      uGold: { value: new THREE.Color('#ab61ef') },
     },
     vertexShader: /* glsl */ `
       varying vec3 vN; varying vec3 vV; varying vec3 vLocal;
@@ -284,7 +284,7 @@ export function createShield(center, radius = 4.6) {
   dome.userData.noBlueprint = true;
   dome.visible = false;
   // ground ring of the dome
-  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 1.75, 1.1), transparent: true, opacity: 0, toneMapped: false, blending: THREE.AdditiveBlending, depthWrite: false });
+  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.539, 1.412, 1.658), transparent: true, opacity: 0, toneMapped: false, blending: THREE.AdditiveBlending, depthWrite: false });
   const ring = new THREE.Mesh(new THREE.RingGeometry(radius - 0.012, radius + 0.012, 256), ringMat);
   ring.rotation.x = -Math.PI / 2;
   ring.position.set(center.x, 0.006, center.z);
@@ -298,7 +298,7 @@ export function createIntelligenceLayer(center) {
   group.position.copy(center);
 
   const discMat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 }, uGold: { value: new THREE.Color('#ffb84a') }, uGreen: { value: new THREE.Color('#2a8763') } },
+    uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 }, uGold: { value: new THREE.Color('#ab61ef') }, uGreen: { value: new THREE.Color('#9067b0') } },
     vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
     fragmentShader: /* glsl */ `
       uniform float uTime, uOpacity; uniform vec3 uGold, uGreen; varying vec2 vP;
@@ -330,10 +330,10 @@ export function createIntelligenceLayer(center) {
   for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.3; nodes.push(new THREE.Vector3(Math.cos(a) * 0.75, 0.02, Math.sin(a) * 0.75)); }
   for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.9; nodes.push(new THREE.Vector3(Math.cos(a) * 1.5, -0.02, Math.sin(a) * 1.5)); }
   const nodeGeo = new THREE.SphereGeometry(1, 32, 16);
-  const nodeMat = new THREE.MeshStandardMaterial({ color: '#1b5e45', emissive: '#1a5e43', emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.5 });
+  const nodeMat = new THREE.MeshStandardMaterial({ color: '#684385', emissive: '#694286', emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.5 });
   // rims and ring are kept above a pixel wide and only moderately over 1.0: thin, very hot
   // geometry aliases and makes the bloom pump frame to frame
-  const rimMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.75, 1.15, 0.36), toneMapped: false, transparent: true, opacity: 1 });
+  const rimMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.46, 0.663, 2.654), toneMapped: false, transparent: true, opacity: 1 });
   const nodeMeshes = [];
   nodes.forEach((p, i) => {
     if (i === 0) return;
@@ -364,14 +364,14 @@ export function createIntelligenceLayer(center) {
   const linkGeo = mergeGeometries(linkGeos);
   linkGeos.forEach((g) => g.dispose());
   // kept under the bloom threshold so small shifts don't pump the glow
-  const linkMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.68, 0.22), transparent: true, opacity: 0.75, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending });
+  const linkMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.855, 0.389, 1.554), transparent: true, opacity: 0.75, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending });
   const links = new THREE.Mesh(linkGeo, linkMat);
   links.userData.count = linkGeo.index.count;
   linkGeo.setDrawRange(0, 0);
   group.add(links);
 
   // outer bright ring
-  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.2, 0.38), toneMapped: false, transparent: true, opacity: 0 });
+  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.517, 0.689, 2.758), toneMapped: false, transparent: true, opacity: 0 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.012, 8, 256), ringMat);
   ring.rotation.x = Math.PI / 2;
   group.add(ring);
@@ -414,7 +414,7 @@ export function createDust(count = 520) {
       void main(){
         float d = length(gl_PointCoord - 0.5);
         float a = smoothstep(0.5, 0.0, d) * vA * uOpacity;
-        gl_FragColor = vec4(vec3(1.0, 0.85, 0.6) * a, a);
+        gl_FragColor = vec4(vec3(0.89, 0.707, 1.141) * a, a);
       }
     `,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,

@@ -7,7 +7,7 @@ import { CASE_STUDIES, CASES_CTA, CASES_PAGE } from '@/content/cases';
 
 export const metadata: Metadata = {
   title: 'Case studies',
-  description: CASES_PAGE.lede,
+  description: CASES_PAGE.description,
 };
 
 /*
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   return (
     <>
-      <PageHero title={CASES_PAGE.title} lede={CASES_PAGE.lede}>
+      <PageHero title={CASES_PAGE.title} lede={CASES_PAGE.lede} image={CASES_PAGE.hero}>
         <div className="figs" style={{ '--n': CASE_STUDIES.length } as React.CSSProperties}>
           {CASE_STUDIES.map((c) => (
             <Link key={c.slug} href={`/case-studies/${c.slug}`}>

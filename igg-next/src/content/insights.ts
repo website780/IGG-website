@@ -10,6 +10,8 @@ export type Block =
 export type Article = {
   slug: string;
   title: string;
+  /** the hero photo (free under the Unsplash licence) */
+  hero: { src: string; alt: string; pos?: string };
   dek: string;
   /** ISO date */
   date: string;
@@ -21,6 +23,7 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: 'why-an-intelligence-layer-beats-another-dashboard',
+    hero: { src: '/photos/hero-article-dashboard.webp', alt: 'Someone working at a desk beside a screen of charts', pos: 'center 6%' }, // Vitaly Gariev: https://unsplash.com/photos/1nVQJc4YLKM
     title: 'Why an intelligence layer beats another dashboard',
     dek: 'Most enterprises are not short of monitoring. They are short of decisions. Here is how an AI overlay changes the operating model.',
     date: '2026-09-03',
@@ -46,6 +49,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'zero-trust-without-the-rip-and-replace',
+    hero: { src: '/photos/hero-article-zero-trust.webp', alt: 'Three colleagues talking as they walk outside an office building', pos: 'center 15%' }, // Vitaly Gariev: https://unsplash.com/photos/71tQekZUJvM
     title: 'Zero Trust without the rip-and-replace',
     dek: 'You do not need a new stack to adopt Zero Trust. You need a sequence. This is the one we use with enterprise clients.',
     date: '2026-08-16',
@@ -73,6 +77,9 @@ export const ARTICLES: Article[] = [
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 
 export const INSIGHTS_PAGE = {
+  /* hero photo by Mina Rad, free under the Unsplash licence (right side trimmed): https://unsplash.com/photos/rdOe4qhSVsA */
+  hero: { src: '/photos/hero-insights.webp', alt: 'A woman reading at her desk in an open-plan office', pos: 'center 56%' },
   title: 'Field notes from our engineers',
-  lede: 'How we think about running, securing and modernising enterprise IT, written by the people who do it every day.',
+  lede: 'How we run, secure and modernise enterprise IT, written by the people who do it.',
+  description: 'How we think about running, securing and modernising enterprise IT, written by the people who do it every day.',
 };

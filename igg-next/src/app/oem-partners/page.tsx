@@ -7,7 +7,7 @@ import { BANKING, ECOSYSTEMS, logoSize, PARTNER_FIGURES, PARTNERS_CTA, PARTNERS_
 
 export const metadata: Metadata = {
   title: 'OEM partners',
-  description: PARTNERS_PAGE.lede,
+  description: PARTNERS_PAGE.description,
 };
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -30,7 +30,7 @@ function Logo({ p }: { p: Partner }) {
 export default function OemPartnersPage() {
   return (
     <>
-      <PageHero title={PARTNERS_PAGE.title} lede={PARTNERS_PAGE.lede}>
+      <PageHero title={PARTNERS_PAGE.title} lede={PARTNERS_PAGE.lede} image={PARTNERS_PAGE.hero}>
         <div className="figs" style={{ '--n': PARTNER_FIGURES.length } as Vars}>
           {PARTNER_FIGURES.map((f) => (
             <div key={f.label}><b>{f.value}</b><span>{f.label}</span></div>

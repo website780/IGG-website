@@ -4,8 +4,11 @@
 const LOGO = (f: string) => `/clients/${f}`;
 
 export const CLIENTS_PAGE = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/bUrSlxPXxfo */
+  hero: { src: '/photos/hero-clientele.webp', alt: 'Two consultants smiling as they talk a client through a proposal', pos: 'center 12%' },
   title: 'Trusted by enterprises across industries',
-  lede: 'Banks, financial institutions and enterprises across the GCC run, secure and modernise their IT with IGG.',
+  lede: 'Banks and enterprises across the GCC run, secure and modernise their IT with IGG.',
+  description: 'Banks, financial institutions and enterprises across the GCC run, secure and modernise their IT with IGG.',
   logosTitle: 'Some of the organisations we work with',
 };
 

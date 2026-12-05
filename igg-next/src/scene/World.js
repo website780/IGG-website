@@ -57,15 +57,15 @@ export class World {
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.setClearColor('#04140f');
+    renderer.setClearColor('#190b22');
     this.dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75);
     renderer.setPixelRatio(this.dpr);
     this.renderer = renderer;
 
     const scene = new THREE.Scene();
-    // deep green ground (was navy); everything cool in the scene is tuned to it
-    scene.background = new THREE.Color('#04140f');
-    scene.fog = new THREE.FogExp2('#04140f', 0.052);
+    // near-black purple ground (the logo palette, December 2026); everything cool in the scene is tuned to it
+    scene.background = new THREE.Color('#190b22');
+    scene.fog = new THREE.FogExp2('#190b22', 0.052);
     this.scene = scene;
 
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -94,10 +94,10 @@ export class World {
 
   buildLights() {
     const s = this.scene;
-    this.hemi = new THREE.HemisphereLight('#83aa98', '#07140e', 0.35);
+    this.hemi = new THREE.HemisphereLight('#a99db1', '#190c22', 0.35);
     s.add(this.hemi);
 
-    const key = new THREE.SpotLight('#fff1dc', 40, 22, 0.62, 0.85, 1.6);
+    const key = new THREE.SpotLight('#f6edff', 40, 22, 0.62, 0.85, 1.6);
     key.position.set(2.4, 6.6, 3.4);
     key.target.position.set(-0.75, 0.3, -0.3);
     key.castShadow = true;
@@ -109,22 +109,22 @@ export class World {
     s.add(key, key.target);
     this.key = key;
 
-    const rim = new THREE.DirectionalLight('#55977a', 1.4);
+    const rim = new THREE.DirectionalLight('#9782a6', 1.4);
     rim.position.set(-4, 4, -6);
     s.add(rim);
     this.rim = rim;
 
     // soft cool fill from the viewer's side so dark hardware still reads
-    const fill = new THREE.DirectionalLight('#88b39f', 0.55);
+    const fill = new THREE.DirectionalLight('#b1a6ba', 0.55);
     fill.position.set(-2, 3, 8);
     s.add(fill);
     this.fill = fill;
 
-    this.screenLight = new THREE.PointLight('#b8dccb', 0, 2.4, 2);
+    this.screenLight = new THREE.PointLight('#d9d0e0', 0, 2.4, 2);
     this.screenLight.position.set(0, 1.3, 0.35);
     s.add(this.screenLight);
 
-    this.rackLight = new THREE.PointLight('#7fe3b6', 0, 2.6, 2);
+    this.rackLight = new THREE.PointLight('#dac9e7', 0, 2.6, 2);
     this.rackLight.position.set(-2.25, 1.15, 0.75);
     s.add(this.rackLight);
   }
@@ -153,7 +153,7 @@ export class World {
     s.add(this.rack.root);
 
     // blueprints at final placement (before any animation offset)
-    const bpColor = new THREE.Color(0.12, 0.44, 0.3);
+    const bpColor = new THREE.Color(0.387, 0.348, 0.417);
     // keep the rack blueprint to its frame + a few units so overlapping lines don't blow out
     this.rack.devices.forEach((d, i) => { if (i % 3 !== 0) d.group.userData.noBlueprint = true; });
     const P = this.ws.parts;
@@ -205,7 +205,7 @@ export class World {
     const perp = new THREE.Vector2(-0.57, 0.82);
     // incoming trunk: arrives from the darkness on the left and feeds the rack from the rear
     perp.set(0.32, 0.95);
-    [[-0.07, C.fiber, 0.013, '#ffc15a'], [0.0, C.green, 0.016, '#78bf9f'], [0.07, C.black, 0.017, '#ffc15a']].forEach(([o, mat, r, pc]) => {
+    [[-0.07, C.fiber, 0.013, '#ab61ef'], [0.0, C.green, 0.016, '#bbabc8'], [0.07, C.black, 0.017, '#ab61ef']].forEach(([o, mat, r, pc]) => {
       const pts = [
         V(-17 + perp.x * o, r, 5.2 + perp.y * o), V(-11 + perp.x * o, r, 3.4 + perp.y * o), V(-6.4 + perp.x * o, r, 1.7 + perp.y * o),
         V(-3.9 + perp.x * o, r, 0.55 + perp.y * o), V(-2.95 + o * 0.7, r, -0.35 + o * 0.7), V(-2.75 + o * 0.5, r, -1.0 + o * 0.3),
@@ -215,11 +215,11 @@ export class World {
     });
     const desk = [
       new Cable([V(-2.02, 0.07, -0.82), V(-1.9, 0.012, -0.84), V(-1.35, 0.012, -0.76), V(-0.7, 0.012, -0.66), V(-0.56, 0.04, -0.62), V(-0.52, 0.32, -0.48), V(-0.44, 0.6, -0.31), V(-0.2, 0.63, -0.29), V(-0.12, 0.7, -0.33), V(-0.13, 0.79, -0.33), V(-0.25, 0.88, -0.32), V(-0.33, 0.97, -0.3), V(-0.348, 1.0, -0.29)],
-        { material: C.green, radius: 0.0075, pulse: '#78bf9f', segments: 300 }),
+        { material: C.green, radius: 0.0075, pulse: '#bbabc8', segments: 300 }),
       new Cable([V(-2.1, 0.07, -0.86), V(-1.95, 0.012, -0.9), V(-1.3, 0.012, -0.8), V(-0.68, 0.012, -0.7), V(-0.54, 0.04, -0.66), V(-0.49, 0.32, -0.5), V(-0.42, 0.6, -0.32), V(-0.1, 0.63, -0.29), V(-0.07, 0.7, -0.33), V(-0.08, 0.79, -0.34), V(0.12, 0.85, -0.34), V(0.3, 0.96, -0.31), V(0.348, 1.0, -0.29)],
-        { material: C.fiber, radius: 0.006, pulse: '#ffc15a', segments: 300 }),
+        { material: C.fiber, radius: 0.006, pulse: '#ab61ef', segments: 300 }),
       new Cable([V(-0.6, 0.03, -0.56), V(-0.6, 0.012, -0.5), V(-0.72, 0.012, -0.3), V(-0.74, 0.04, -0.06), V(-0.745, 0.35, -0.045), V(-0.74, 0.62, -0.06), V(-0.6, 0.63, -0.28), V(-0.3, 0.625, -0.29)],
-        { material: C.black, radius: 0.0065, pulse: '#ffc15a', segments: 200 }),
+        { material: C.black, radius: 0.0065, pulse: '#ab61ef', segments: 200 }),
     ];
     this.trunk = trunk;
     this.deskCables = desk;
@@ -235,9 +235,9 @@ export class World {
     // beams up to the intelligence layer + cloud uplink
     this.layerCenter = V(-0.95, 3.45, -0.35);
     this.beams = [
-      new Cable([V(-2.25, 2.01, -0.55), V(-2.22, 2.5, -0.52), V(-1.95, 3.15, -0.45), V(-1.7, 3.45, -0.4)], { beam: true, radius: 0.01, pulse: '#ffc15a', segments: 120 }),
-      new Cable([V(0.0, 1.12, -0.36), V(0.0, 1.9, -0.36), V(-0.15, 2.85, -0.36), V(-0.35, 3.42, -0.36)], { beam: true, radius: 0.01, pulse: '#85c7a9', segments: 120 }),
-      new Cable([V(-2.25, 2.01, -0.55), V(-2.5, 2.7, -0.9), V(-3.8, 4.6, -2.8), V(-7.5, 7.5, -7.0)], { beam: true, radius: 0.012, pulse: '#85c7a9', segments: 160 }),
+      new Cable([V(-2.25, 2.01, -0.55), V(-2.22, 2.5, -0.52), V(-1.95, 3.15, -0.45), V(-1.7, 3.45, -0.4)], { beam: true, radius: 0.01, pulse: '#ab61ef', segments: 120 }),
+      new Cable([V(0.0, 1.12, -0.36), V(0.0, 1.9, -0.36), V(-0.15, 2.85, -0.36), V(-0.35, 3.42, -0.36)], { beam: true, radius: 0.01, pulse: '#c3b3cf', segments: 120 }),
+      new Cable([V(-2.25, 2.01, -0.55), V(-2.5, 2.7, -0.9), V(-3.8, 4.6, -2.8), V(-7.5, 7.5, -7.0)], { beam: true, radius: 0.012, pulse: '#c3b3cf', segments: 160 }),
     ];
     this.beams.forEach((b) => s.add(b.group));
 
@@ -544,7 +544,7 @@ export class World {
     this.fill.intensity = 0.55 * lerp(1, 0.3, heroK);
     const led = range(p, T.leds[0], T.leds[1]);
     this.rack.setLeds(time, led);
-    this.rack.crown.material.color.setRGB(3.0 * led, 1.9 * led, 0.45 * led);
+    this.rack.crown.material.color.setRGB(2.43 * led, 1.1 * led, 4.41 * led);
     this.rackLight.intensity = led * 0.6;
 
     const boot = range(p, T.boot[0], T.boot[1]);

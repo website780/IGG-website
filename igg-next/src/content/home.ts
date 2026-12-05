@@ -372,7 +372,7 @@ export const WHY: {
 export const CASES = [
   {
     href: '/case-studies/gcc-digital-bank-soc',
-    sector: 'Financial services · UAE',
+    sector: 'Financial services, UAE',
     title: 'Standing up a 24x7 SOC for a GCC digital bank',
     summary: 'From no security operations function to a certified 24x7 SOC with predictive threat detection in under four months.',
     metrics: [
@@ -383,19 +383,19 @@ export const CASES = [
   },
   {
     href: '/case-studies/case-study-mu327j0w',
-    sector: 'Banking · UAE',
+    sector: 'Banking, UAE',
     title: 'Turning regulatory expectations into trusted data',
     summary: 'A CBUAE-aligned data governance framework spanning ownership, quality, lineage, classification and regulatory controls.',
     metrics: [
       { value: '100%', label: 'Critical data domains under governance' },
       { value: '40+', label: 'Governance controls established' },
-      { value: 'E2E', label: 'Designed, implemented, operationalised' },
+      { value: 'End-to-end', label: 'Designed, implemented and operationalised' },
     ],
   },
   {
     href: '/case-studies/multi-cloud-finops',
-    sector: 'Professional services · UAE',
-    title: 'Cutting multi-cloud spend while raising security posture',
+    sector: 'Professional services, UAE',
+    title: 'Cutting multi-cloud spend while raising the security posture',
     summary: 'A governed landing-zone redesign across Azure and AWS, with FinOps built into operations.',
     metrics: [
       { value: '31%', label: 'Cloud spend reduced' },

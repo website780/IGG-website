@@ -3,9 +3,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { MONO } from './fonts.js';
 
 export const BRAND = {
-  navy: new THREE.Color('#1d2471'),
-  gold: new THREE.Color('#e3a33b'),
-  ink: new THREE.Color('#05061a'),
+  navy: new THREE.Color('#321644'),
+  gold: new THREE.Color('#9354cd'),
+  ink: new THREE.Color('#08030d'),
 };
 
 /* ---------- geometry helpers ---------- */
@@ -27,7 +27,7 @@ export function mesh(geo, mat, { cast = true, receive = true, name } = {}) {
 
 /* ---------- studio environment (controlled reflections) ---------- */
 
-// A moody navy "photo studio": gradient dome + a few soft boxes. Keeps metal
+// A moody dark purple "photo studio": gradient dome + a few soft boxes. Keeps metal
 // reflections believable without the very hot panels of RoomEnvironment.
 export function createStudioEnvironment() {
   const env = new THREE.Scene();
@@ -40,10 +40,10 @@ export function createStudioEnvironment() {
         varying vec3 vP;
         void main(){
           float h = vP.y;
-          // green-tinted sky for reflections, to match the green ground
-          vec3 top = vec3(0.14, 0.27, 0.21);
-          vec3 mid = vec3(0.05, 0.095, 0.075);
-          vec3 bot = vec3(0.015, 0.03, 0.025);
+          // purple-grey sky for reflections, to match the purple ground
+          vec3 top = vec3(0.249, 0.231, 0.26);
+          vec3 mid = vec3(0.088, 0.083, 0.092);
+          vec3 bot = vec3(0.028, 0.026, 0.029);
           vec3 c = h > 0.0 ? mix(mid, top, smoothstep(0.0, 0.9, h)) : mix(mid, bot, smoothstep(0.0, 0.4, -h));
           gl_FragColor = vec4(c, 1.0);
         }
@@ -57,9 +57,9 @@ export function createStudioEnvironment() {
     m.lookAt(0, 0, 0);
     env.add(m);
   };
-  panel(7, 3.5, '#fff1de', 2.0, [3, 8, 4]); // key softbox, above front-right
-  panel(3, 7, '#7ba996', 1.3, [-9, 3, -1]); // cool side wall
-  panel(5, 1.4, '#ffcf8f', 1.1, [7, 2, -6]); // warm rim strip
+  panel(7, 3.5, '#f6edff', 2.0, [3, 8, 4]); // key softbox, above front-right
+  panel(3, 7, '#a79ab1', 1.3, [-9, 3, -1]); // cool side wall
+  panel(5, 1.4, '#e1c6fa', 1.1, [7, 2, -6]); // lavender rim strip
   panel(10, 2.5, '#ffffff', 0.45, [0, 2.5, 10]); // broad front fill
   return env;
 }
@@ -195,8 +195,8 @@ function deviceTexture(kind, maxAniso) {
         x.beginPath(); x.arc(vx, vy, 3, 0, Math.PI * 2); x.fill();
       }
     }
-    // gold pull tab (brand accent)
-    x.fillStyle = '#7a5a22';
+    // purple pull tab (brand accent)
+    x.fillStyle = '#5c2f8c';
     x.fillRect(W - 66, H / 2 - 14, 8, 28);
   }
   const t = new THREE.CanvasTexture(c);
@@ -242,7 +242,7 @@ export function createMaterials(renderer) {
     mat: new THREE.MeshStandardMaterial({ color: '#1e2029', roughness: 0.96, metalness: 0.0, roughnessMap: noise, envMapIntensity: 0.2 }),
     chrome: new THREE.MeshStandardMaterial({ color: '#d7d9de', roughness: 0.14, metalness: 1.0, envMapIntensity: 1.0 }),
     ceramic: new THREE.MeshStandardMaterial({ color: '#dedad2', roughness: 0.55, metalness: 0.0, envMapIntensity: 0.6 }),
-    mug: new THREE.MeshStandardMaterial({ color: '#1d5843', roughness: 0.35, metalness: 0.0, envMapIntensity: 0.7 }),
+    mug: new THREE.MeshStandardMaterial({ color: '#604178', roughness: 0.35, metalness: 0.0, envMapIntensity: 0.7 }),
     leaf: new THREE.MeshStandardMaterial({ color: '#2d5b3b', roughness: 0.6, metalness: 0.0, side: THREE.DoubleSide, envMapIntensity: 0.5 }),
     soil: new THREE.MeshStandardMaterial({ color: '#1c140e', roughness: 1 }),
     gold: new THREE.MeshStandardMaterial({ color: BRAND.gold, roughness: 0.28, metalness: 1.0, envMapIntensity: 1.1 }),
@@ -258,8 +258,8 @@ export function createMaterials(renderer) {
   };
 
   M.cable = {
-    fiber: new THREE.MeshStandardMaterial({ color: '#d9a23a', roughness: 0.42, metalness: 0.05, envMapIntensity: 0.7 }),
-    green: new THREE.MeshStandardMaterial({ color: '#1d5843', roughness: 0.5, metalness: 0.0, envMapIntensity: 0.6 }),
+    fiber: new THREE.MeshStandardMaterial({ color: '#9354cd', roughness: 0.42, metalness: 0.05, envMapIntensity: 0.7 }),
+    green: new THREE.MeshStandardMaterial({ color: '#604178', roughness: 0.5, metalness: 0.0, envMapIntensity: 0.6 }),
     black: new THREE.MeshStandardMaterial({ color: '#101114', roughness: 0.55, metalness: 0.0, envMapIntensity: 0.5 }),
     grey: new THREE.MeshStandardMaterial({ color: '#5a5e69', roughness: 0.5, metalness: 0.0, envMapIntensity: 0.5 }),
   };

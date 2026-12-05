@@ -3,61 +3,73 @@ import Link from 'next/link';
 import Cta from '@/components/home/Cta';
 import AnchorLink from '@/components/inner/AnchorLink';
 import CapabilityArt from '@/components/inner/CapabilityArt';
-import { Arrow, CheckList } from '@/components/inner/icons';
-import LayerExplorer from '@/components/inner/LayerExplorer';
-import { IL_CAPABILITIES, IL_CTA, IL_DIFFERENCE, IL_PAGE, IL_PROOF } from '@/content/intelligence';
+import { AreaIcon, Arrow, CheckList } from '@/components/inner/icons';
+import LayerStory from '@/components/inner/LayerStory';
+import PageHero from '@/components/inner/PageHero';
+import { IL_CAPABILITIES, IL_CTA, IL_DIFFERENCE, IL_HOW, IL_PAGE, IL_PROOF } from '@/content/intelligence';
 
 export const metadata: Metadata = {
   title: 'Intelligence Layer',
-  description: IL_PAGE.lede,
+  description: IL_PAGE.description,
 };
 
 /*
- * Intelligence Layer: the three-layer stack as an interactive 3D drawing in the hero, then what the layer
- * changes against a standard IT service, its five capabilities (each with a small drawing of what it does),
+ * Intelligence Layer: the photo hero, how the layer works told through four example problems, then what
+ * the layer changes against a standard IT service, its five capabilities (each with a small drawing),
  * the two case studies where it shows, and the client's own closing line.
  */
 export default function IntelligenceLayerPage() {
   return (
     <>
-      <section className="phero phero--short il-hero" data-theme="light">
+      <PageHero
+        title={IL_PAGE.title}
+        lede={IL_PAGE.lede}
+        image={IL_PAGE.hero}
+        actions={
+          <>
+            <Link className="btn btn--gold btn--lg" href="/contact">Talk to us</Link>
+            <AnchorLink id={IL_DIFFERENCE.id} className="line-link">What changes with the layer</AnchorLink>
+          </>
+        }
+      />
+
+      <section id={IL_HOW.id} className="isec section--tint" data-theme="light" aria-labelledby="how-title">
         <div className="wrap">
-          <LayerExplorer
-            intro={
-              <>
-                <h1 className="phero__title">{IL_PAGE.title}</h1>
-                <p className="phero__lede">{IL_PAGE.lede}</p>
-                <div className="phero__actions">
-                  <Link className="btn btn--gold btn--lg" href="/contact">Talk to us</Link>
-                  <AnchorLink id={IL_DIFFERENCE.id} className="line-link">What changes with the layer</AnchorLink>
-                </div>
-              </>
-            }
-          />
+          <div className="ihead ihead--center reveal">
+            <h2 className="section-title" id="how-title">{IL_HOW.title}</h2>
+            <p>{IL_HOW.copy}</p>
+          </div>
+          <LayerStory />
         </div>
       </section>
 
       <section id={IL_DIFFERENCE.id} className="isec ildiff section--white" data-theme="light" aria-labelledby="ildiff-title">
-        <div className="wrap ildiff__grid">
+        <div className="wrap">
           <div className="ildiff__head reveal">
             <h2 className="section-title" id="ildiff-title">{IL_DIFFERENCE.title}</h2>
             <p>{IL_DIFFERENCE.copy}</p>
-            <CheckList items={IL_DIFFERENCE.principles} one />
           </div>
-          <div className="ildiff__table reveal" role="table" aria-label="A standard IT service compared with IGG's Intelligence Layer">
+          <div className="ildiff__board reveal" role="table" aria-label="A standard IT service compared with IGG's Intelligence Layer">
             <div className="ildiff__row ildiff__row--head" role="row">
-              <span role="columnheader">{IL_DIFFERENCE.compareHead.topic}</span>
-              <span role="columnheader">{IL_DIFFERENCE.compareHead.standard}</span>
-              <span role="columnheader">{IL_DIFFERENCE.compareHead.igg}</span>
+              <span className="ildiff__topic" role="columnheader">{IL_DIFFERENCE.compareHead.topic}</span>
+              <span className="ildiff__std" role="columnheader">{IL_DIFFERENCE.compareHead.standard}</span>
+              <span className="ildiff__igg" role="columnheader">{IL_DIFFERENCE.compareHead.igg}</span>
             </div>
             {IL_DIFFERENCE.compare.map((r) => (
               <div key={r.topic} className="ildiff__row" role="row">
-                <span className="ildiff__topic" role="rowheader">{r.topic}</span>
+                <span className="ildiff__topic" role="rowheader">
+                  <span className="ildiff__icon"><AreaIcon id={r.icon} /></span>
+                  {r.topic}
+                </span>
                 <span className="ildiff__std" role="cell" data-label={IL_DIFFERENCE.compareHead.standard}>{r.standard}</span>
-                <span className="ildiff__igg" role="cell" data-label={IL_DIFFERENCE.compareHead.igg}>{r.igg}</span>
+                <span className="ildiff__igg" role="cell" data-label={IL_DIFFERENCE.compareHead.igg}>
+                  <span className="ildiff__turn"><Arrow /></span>
+                  {r.igg}
+                </span>
               </div>
             ))}
           </div>
+          <CheckList items={IL_DIFFERENCE.principles} className="ildiff__principles reveal" />
         </div>
       </section>
 

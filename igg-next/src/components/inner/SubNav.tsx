@@ -34,7 +34,9 @@ export default function SubNav({ title, items }: { title: string; items: SubNavI
     const list = listRef.current;
     const a = list?.querySelector<HTMLElement>('[aria-current="true"]');
     if (!list || !a || list.scrollWidth <= list.clientWidth) return;
-    list.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+    // measured against the list itself (offsetLeft would count from the bar, title included, and overshoot)
+    const left = list.scrollLeft + a.getBoundingClientRect().left - list.getBoundingClientRect().left - 24;
+    list.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
   }, [current]);
 
   return (

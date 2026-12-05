@@ -8,7 +8,7 @@ import { CAREERS_PAGE, CAREERS_WORK, CV_ON_FILE, ROLES, ROLES_SECTION } from '@/
 
 export const metadata: Metadata = {
   title: 'Careers',
-  description: CAREERS_PAGE.lede,
+  description: CAREERS_PAGE.description,
 };
 
 /*
@@ -21,6 +21,7 @@ export default function CareersPage() {
     <>
       <PageHero
         title={CAREERS_PAGE.title}
+        image={CAREERS_PAGE.hero}
         lede={CAREERS_PAGE.lede}
         actions={
           <AnchorLink id={ROLES_SECTION.id} className="btn btn--gold btn--lg">

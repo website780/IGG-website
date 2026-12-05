@@ -33,6 +33,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <PageHero
         short
         title={c.title}
+        image={c.hero}
         lede={c.summary}
         crumbs={[{ label: 'Case studies', href: '/case-studies' }, { label: c.client }]}
       >
@@ -44,7 +45,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </dl>
       </PageHero>
 
-      <section className="isec story section--white" data-theme="light" aria-label="The engagement">
+      <section className="isec case-story section--white" data-theme="light" aria-label="The engagement">
         <div className="wrap">
           <dl className="story__figs reveal" style={{ '--n': c.metrics.length } as React.CSSProperties}>
             {c.metrics.map((m) => (
@@ -118,7 +119,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {others.map((o) => (
               <li key={o.slug} className="reveal">
                 <Link className="icard more-cases__card" href={`/case-studies/${o.slug}`}>
-                  <span className="meta">{o.client}, {o.industry.toLowerCase()}</span>
+                  <span className="meta">{o.client}</span>
                   <h3>{o.title}</h3>
                   <div className="more-cases__fig">
                     <b>{o.metrics[0].value}</b>

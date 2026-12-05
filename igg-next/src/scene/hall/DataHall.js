@@ -9,6 +9,7 @@ import { createStudioEnvironment } from '../materials.js';
 import { LensGrain } from '../post.js';
 import { clamp, ease, lerp, range } from '../timeline.js';
 import { glowTexture, rng } from '../heroTextures.js';
+import { EXTENT, rosetteOutline } from '../../lib/rosette';
 import { coreTextures, FRONT_U, rackTextures, RACK_GRID } from './hallTextures.js';
 
 /*
@@ -16,7 +17,7 @@ import { coreTextures, FRONT_U, rackTextures, RACK_GRID } from './hallTextures.j
  *
  * Chapters (p is progress through the pinned section, 0..1):
  *   intro    0.00-0.16  the hall, one rack already failing in red
- *   heal     0.16-0.38  a gold scan line sweeps the hall; the failing rack turns green
+ *   heal     0.16-0.38  a purple scan line sweeps the hall; the failing rack turns green
  *   secure   0.38-0.60  a hex firewall across the cross aisle stops incoming threats
  *   cloud    0.60-0.80  data streams rise from the racks into the ceiling
  *   core     0.80-1.00  the IGG mark over its plinth, under a beam of light
@@ -28,7 +29,7 @@ import { coreTextures, FRONT_U, rackTextures, RACK_GRID } from './hallTextures.j
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const fract = (x) => x - Math.floor(x);
-const BG = '#03100c'; // deep green-black (was navy-black), matching the homepage story
+const BG = '#14091b'; // near-black purple (the logo palette), matching the homepage story
 
 /* ---------- layout (metres) ---------- */
 const RACK = { w: 0.6, h: 2.1, d: 1.1, pitch: 0.62 };
@@ -183,16 +184,16 @@ const FloorShader = {
       vec3 V = normalize(cameraPosition - vW);
       float fres = 0.04 + 0.96 * pow(1.0 - clamp(V.y, 0.0, 1.0), 5.0);
       float amt = mix(0.4, 1.0, fres) * mix(0.45, 1.0, wet) * (1.0 - grout * 0.85) * (1.0 - perf * 0.8);
-      vec3 base = vec3(0.010, 0.016, 0.013) * (0.7 + 0.6 * th) * (1.0 - grout * 0.6);
+      vec3 base = vec3(0.015, 0.014, 0.016) * (0.7 + 0.6 * th) * (1.0 - grout * 0.6);
       vec3 col = base + refl * amt * color;
 
-      // light pools: the gold core under its beam, the failing rack in red
+      // light pools: the purple core under its beam, the failing rack in red
       float dc = length(xz - uCorePos);
-      col += vec3(1.0, 0.6, 0.22) * uCoreGlow * (exp(-dc * dc * 0.7) * 0.55 + exp(-dc * 0.8) * 0.05) * (1.0 - grout * 0.5);
+      col += vec3(0.786, 0.357, 1.43) * uCoreGlow * (exp(-dc * dc * 0.7) * 0.55 + exp(-dc * 0.8) * 0.05) * (1.0 - grout * 0.5);
       float df = length(xz - uFaultPos);
       col += vec3(1.0, 0.07, 0.03) * uFaultGlow * exp(-df * df * 1.2) * 0.14;
-      // the gold scan line
-      col += vec3(1.0, 0.62, 0.22) * exp(-pow((vW.z - uScanZ) / 0.05, 2.0)) * uScan * 2.4;
+      // the purple scan line
+      col += vec3(0.804, 0.365, 1.461) * exp(-pow((vW.z - uScanZ) / 0.05, 2.0)) * uScan * 2.4;
 
       gl_FragColor = vec4(col, 1.0);
       #include <tonemapping_fragment>
@@ -202,56 +203,18 @@ const FloorShader = {
   `,
 };
 
-/* ---------- the IGG mark in 3D (same geometry as components/home/LoaderMark.tsx) ---------- */
-function createMark(gold, pearl) {
-  const D = Math.PI / 180;
-  // compute in SVG space (y down) exactly as the loader does, then flip y
-  const polar = (dist, deg) => [dist * Math.cos(deg * D), -dist * Math.sin(deg * D)];
-  const IN = { dist: 143, r: 53, a0: -2 };
-  const OUT = { dist: 304, r: 84.5, a0: 11.5 };
-  const inner = Array.from({ length: 6 }, (_, k) => polar(IN.dist, IN.a0 + 60 * k));
-  const outer = Array.from({ length: 6 }, (_, k) => polar(OUT.dist, OUT.a0 + 60 * k));
-  const v3 = ([x, y], z = 0) => new THREE.Vector3(x, -y, z);
-
+/* ---------- the IGG mark: the rosette from the centre of the logo (lib/rosette.ts), cast in purple metal ---------- */
+function createMark() {
+  const { outer, holes } = rosetteOutline();
+  const v2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+  const shape = new THREE.Shape(v2(outer));
+  shape.holes = holes.map((h) => new THREE.Path(v2(h)));
+  // the bevel is cut inward (bevelOffset = -bevelSize) so the face keeps the logo's line width
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 9, curveSegments: 1, bevelEnabled: true, bevelThickness: 2.4, bevelSize: 1.8, bevelOffset: -1.8, bevelSegments: 2 });
+  geo.translate(0, 0, -4.5);
+  const metal = new THREE.MeshStandardMaterial({ color: '#a46ee2', metalness: 1, roughness: 0.3, emissive: '#5a2391', emissiveIntensity: 0.45, envMapIntensity: 1.1 });
   const group = new THREE.Group();
-  const sIn = new THREE.SphereGeometry(IN.r, 32, 16);
-  const sOut = new THREE.SphereGeometry(OUT.r, 40, 20);
-  inner.forEach((p) => {
-    const m = new THREE.Mesh(sIn, pearl);
-    m.position.copy(v3(p));
-    m.scale.z = 0.7;
-    group.add(m);
-  });
-  outer.forEach((po, k) => {
-    const m = new THREE.Mesh(sOut, pearl);
-    m.position.copy(v3(po));
-    m.scale.z = 0.7;
-    group.add(m);
-    // arm from inner node k+1 out to outer node k, bending left of travel
-    const pi = inner[(k + 1) % 6];
-    const dx = po[0] - pi[0], dy = po[1] - pi[1];
-    const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-    const s = [pi[0] + ux * (IN.r - 6), pi[1] + uy * (IN.r - 6)];
-    const e = [po[0] - ux * (OUT.r - 6), po[1] - uy * (OUT.r - 6)];
-    const span = Math.hypot(e[0] - s[0], e[1] - s[1]);
-    const c = [(s[0] + e[0]) / 2 + uy * span * 0.16, (s[1] + e[1]) / 2 - ux * span * 0.16];
-    const curve = new THREE.QuadraticBezierCurve3(v3(s), v3(c), v3(e));
-    group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 10, 10, false), pearl));
-  });
-  // the gold hexagram
-  const R = 76.5;
-  const shape = new THREE.Shape();
-  for (let j = 0; j < 12; j++) {
-    const [x, y] = polar(j % 2 ? R / Math.sqrt(3) : R, 90 - 30 * j);
-    if (j === 0) shape.moveTo(x, -y);
-    else shape.lineTo(x, -y);
-  }
-  shape.closePath();
-  const starGeo = new THREE.ExtrudeGeometry(shape, { depth: 30, bevelEnabled: true, bevelThickness: 9, bevelSize: 6, bevelSegments: 3 });
-  starGeo.translate(0, 0, -15);
-  const star = new THREE.Mesh(starGeo, gold);
-  group.add(star);
-  group.userData.star = star;
+  group.add(new THREE.Mesh(geo, metal));
   return group;
 }
 
@@ -313,16 +276,16 @@ export class DataHall {
 
   buildLights() {
     const s = this.scene;
-    s.add(new THREE.HemisphereLight('#6e9e88', '#050d0a', 0.3));
+    s.add(new THREE.HemisphereLight('#9c8fa7', '#100816', 0.3));
     // a cool light that walks with the camera, so the nearest rack fronts read
-    this.camLight = new THREE.PointLight('#9ac2ae', 9, 9, 2);
+    this.camLight = new THREE.PointLight('#c0b6c8', 9, 9, 2);
     s.add(this.camLight);
     // red spill from the failing rack
     this.faultLight = new THREE.PointLight('#ff2a12', 0, 4.5, 2);
     this.faultLight.position.set(FAULT.x + 1.0, 1.3, FAULT.z);
     s.add(this.faultLight);
     // the beam over the core
-    const spot = new THREE.SpotLight('#ffd9a0', 90, 0, 0.32, 0.7, 2);
+    const spot = new THREE.SpotLight('#e1c6fa', 90, 0, 0.32, 0.7, 2);
     spot.position.set(0, BEAM_H + 0.2, CORE_Z);
     spot.target.position.set(0, 0, CORE_Z);
     s.add(spot, spot.target);
@@ -441,7 +404,7 @@ export class DataHall {
           totalEmissiveRadiance += vec3(1.0, 0.05, 0.02) * 0.05 * fault * pulse * front;
           totalEmissiveRadiance += vec3(0.2, 1.0, 0.5) * 0.04 * vFault * uFlash * front;
           // the scan line sweeping the hall
-          totalEmissiveRadiance += vec3(1.0, 0.62, 0.22) * exp(-pow((vHallW.z - uScanZ) / 0.05, 2.0)) * uScan * 2.2;
+          totalEmissiveRadiance += vec3(0.804, 0.365, 1.461) * exp(-pow((vHallW.z - uScanZ) / 0.05, 2.0)) * uScan * 2.2;
           `,
         );
     };
@@ -458,7 +421,7 @@ export class DataHall {
       textureHeight: 512,
       clipBias: 0.003,
       multisample: 0,
-      color: 0xe2ede7,
+      color: 0xece9ef,
     });
     floor.material.fog = true;
     floor.rotation.x = -Math.PI / 2;
@@ -473,7 +436,7 @@ export class DataHall {
     const len = Z0 - ROW_END + 0.6;
     const midZ = (Z0 + ROW_END) / 2;
     // cable trays over the inner rows
-    const trayMat = new THREE.MeshStandardMaterial({ color: '#18221d', metalness: 0.7, roughness: 0.5, envMapIntensity: 0.4 });
+    const trayMat = new THREE.MeshStandardMaterial({ color: '#241e2a', metalness: 0.7, roughness: 0.5, envMapIntensity: 0.4 });
     const trayGeo = new THREE.BoxGeometry(0.5, 0.07, len);
     [-1, 1].forEach((side) => {
       const t = new THREE.Mesh(trayGeo, trayMat);
@@ -481,8 +444,8 @@ export class DataHall {
       s.add(t);
     });
 
-    // data strips: gold packets running toward the core, along the trays and at the foot of the racks
-    this.dataU = { uTime: this.u.uTime, uAmt: { value: 0.6 }, uColor: { value: new THREE.Color('#ffb347') } };
+    // data strips: purple packets running toward the core, along the trays and at the foot of the racks
+    this.dataU = { uTime: this.u.uTime, uAmt: { value: 0.6 }, uColor: { value: new THREE.Color('#ab61ef') } };
     const dataMat = additive(
       this.dataU,
       /* glsl */ `
@@ -527,7 +490,7 @@ export class DataHall {
 
     // ceiling light strips: cool, dim, broken into fittings
     const lightGeo = new THREE.BoxGeometry(0.07, 0.025, 1.5);
-    const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#cfe3d7').multiplyScalar(1.5) });
+    const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#e2dce6').multiplyScalar(1.5) });
     this.ceilingMat = lightMat;
     const nPer = Math.floor((Z0 + 1 - ROW_END) / 2.1);
     const lights = new THREE.InstancedMesh(lightGeo, lightMat, nPer * 2);
@@ -567,7 +530,7 @@ export class DataHall {
         float line = 1.0 - smoothstep(0.0, fwidth(e) * 1.5 + 0.012, e);
         float shimmer = 0.5 + 0.5 * vnoise(id * 0.35 + uTime * 0.25);
         float cellOn = step(0.985, hh(id + floor(uTime * 1.5)));
-        vec3 col = vec3(0.16, 0.55, 0.38) * (line * 0.45 * shimmer + cellOn * 0.07 + 0.01);
+        vec3 col = vec3(0.484, 0.444, 0.521) * (line * 0.45 * shimmer + cellOn * 0.07 + 0.01);
         float glow = 0.0;
         for (int i = 0; i < 6; i++) {
           vec4 hit = uHits[i];
@@ -577,7 +540,7 @@ export class DataHall {
           float flash = exp(-d * d * 14.0) * pow(1.0 - hit.z, 3.0);
           glow += ring * (line * 2.2 + 0.1) + flash * 1.6;
         }
-        col += vec3(1.0, 0.62, 0.22) * glow;
+        col += vec3(0.804, 0.365, 1.461) * glow;
         vec2 q = abs(vLocal) / vec2(${(WALL.w / 2).toFixed(2)}, ${(WALL.h / 2).toFixed(2)});
         float frame = (1.0 - smoothstep(0.7, 1.0, q.x)) * (1.0 - smoothstep(0.8, 1.0, q.y));
         float nearFade = smoothstep(0.3, 2.6, abs(cameraPosition.z - uWallZ));
@@ -688,7 +651,7 @@ export class DataHall {
         float s = vUv.y * 5.0 - uTime * (0.9 + seed) + seed * 7.0;
         float dash = smoothstep(0.86, 0.94, fract(s)) * (1.0 - smoothstep(0.96, 1.0, fract(s)));
         float ends = smoothstep(0.0, 0.15, vUv.y) * (1.0 - smoothstep(0.75, 1.0, vUv.y));
-        gl_FragColor = vec4(vec3(1.0, 0.68, 0.3) * (0.18 + dash * 1.5) * ends * uAmt, 1.0);
+        gl_FragColor = vec4(vec3(0.862, 0.392, 1.567) * (0.18 + dash * 1.5) * ends * uAmt, 1.0);
         #include <fog_fragment>
       }`,
       { side: THREE.DoubleSide },
@@ -728,7 +691,7 @@ export class DataHall {
         float lines = (1.0 - smoothstep(0.0, fw * 1.2, min(gl.x, gl.y))) * 0.18;
         float n = vnoise(p * 0.55 + vec2(0.0, uTime * 0.18)) * vnoise(p * 1.3 - uTime * 0.12);
         float mask = 1.0 - smoothstep(0.45, 1.0, length(p / vec2(3.4, 6.4)));
-        vec3 gold = vec3(1.0, 0.66, 0.28);
+        vec3 gold = vec3(0.843, 0.383, 1.533);
         vec3 c = gold * ((dots * 2.4 + lines * 1.6) * (0.25 + 2.6 * n) + n * 0.18) * mask * uAmt;
         gl_FragColor = vec4(c, 1.0);
         #include <fog_fragment>
@@ -749,22 +712,22 @@ export class DataHall {
     core.position.set(0, 0, CORE_Z);
     s.add(core);
 
-    const dark = new THREE.MeshStandardMaterial({ color: '#0f1713', metalness: 0.8, roughness: 0.35, envMapIntensity: 0.6 });
+    const dark = new THREE.MeshStandardMaterial({ color: '#19131d', metalness: 0.8, roughness: 0.35, envMapIntensity: 0.6 });
     const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.16, 64), dark);
     plinth.position.y = 0.08;
     core.add(plinth);
-    const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb347').multiplyScalar(3) });
+    const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ab61ef').multiplyScalar(3) });
     this.ringMat = ringMat;
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.012, 8, 160), ringMat);
     ring.rotation.x = Math.PI / 2;
     ring.position.y = 0.165;
     core.add(ring);
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.006, 6, 200), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb347').multiplyScalar(1.2) }));
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.006, 6, 200), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ab61ef').multiplyScalar(1.2) }));
     ring2.rotation.x = Math.PI / 2;
     ring2.position.y = 0.006;
     core.add(ring2);
 
-    // the core node: a black glass column with gold seams
+    // the core node: a black glass column with purple seams
     const { map, emissive } = coreTextures(aniso);
     const colMat = new THREE.MeshStandardMaterial({ map, emissiveMap: emissive, emissive: 0xffffff, emissiveIntensity: 2.2, roughness: 0.16, metalness: 0.6, envMapIntensity: 1.2 });
     const col = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.25, 0.62), colMat);
@@ -772,14 +735,12 @@ export class DataHall {
     core.add(col);
 
     // the IGG mark floating over it
-    const gold = new THREE.MeshStandardMaterial({ color: '#f0b24a', metalness: 1, roughness: 0.26, emissive: '#d98a1f', emissiveIntensity: 0.9, envMapIntensity: 1.5 });
-    const pearl = new THREE.MeshStandardMaterial({ color: '#cfc6b0', metalness: 0.55, roughness: 0.32, envMapIntensity: 1.0 });
-    const mark = createMark(gold, pearl);
-    mark.scale.setScalar(0.48 / 390);
+    const mark = createMark();
+    mark.scale.setScalar(0.5 / EXTENT);
     mark.position.y = 2.4;
     core.add(mark);
     this.mark = mark;
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#ffb54a', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.5, fog: false }));
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#ab61ef', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.5, fog: false }));
     glow.scale.setScalar(2.1);
     glow.position.set(0, 2.4, -0.25);
     core.add(glow);
@@ -813,7 +774,7 @@ export class DataHall {
           float body = pow(abs(dot(normalize(vN), V)), 3.0);
           float streak = 0.62 + 0.2 * sin(vAng * 7.0 + uTime * 0.3) + 0.18 * sin(vAng * 13.0 + vH * 6.0 - uTime * 0.8);
           float vert = smoothstep(0.0, 0.1, vH) * mix(0.4, 1.0, vH) * (1.0 + 2.0 * smoothstep(0.88, 1.0, vH));
-          gl_FragColor = vec4(vec3(1.0, 0.8, 0.52) * body * streak * vert * 0.32 * uAmt, 1.0);
+          gl_FragColor = vec4(vec3(0.847, 0.673, 1.086) * body * streak * vert * 0.32 * uAmt, 1.0);
         }`,
       transparent: true,
       depthWrite: false,
@@ -862,7 +823,7 @@ export class DataHall {
         varying float vA;
         void main() {
           float d = length(gl_PointCoord - 0.5);
-          gl_FragColor = vec4(vec3(1.0, 0.85, 0.6) * smoothstep(0.5, 0.0, d) * vA * 1.6, 1.0);
+          gl_FragColor = vec4(vec3(0.89, 0.707, 1.141) * smoothstep(0.5, 0.0, d) * vA * 1.6, 1.0);
         }`,
       transparent: true,
       depthWrite: false,
@@ -1040,10 +1001,12 @@ export class DataHall {
     this.beamU.uAmt.value = 0.55 + 0.3 * c;
     this.dustU.uAmt.value = 0.4 + 0.6 * c;
     this.floorU.uCoreGlow.value = 0.45 + 0.65 * c;
-    this.ringMat.color.setRGB(1, 0.7, 0.28).multiplyScalar(1.5 + 2.5 * c);
-    this.glow.material.opacity = 0.18 + 0.17 * c;
+    this.ringMat.color.setRGB(0.877, 0.399, 1.595).multiplyScalar(1.5 + 2.5 * c);
+    // kept low so the halo behind the rosette doesn't wash out its star
+    this.glow.material.opacity = 0.1 + 0.08 * c;
     this.spot.intensity = 45 + 25 * c;
-    this.ceilingMat.color.setRGB(0.62, 0.8, 0.7).multiplyScalar(1.5 - 0.8 * range(p, 0.56, 0.66) * (1 - range(p, 0.8, 0.9)));
+    this.ceilingMat.color.setRGB(0.772, 0.751, 0.786).multiplyScalar(1.5 - 0.8 * range(p, 0.56, 0.66) * (1 - range(p, 0.8, 0.9)));
+    // the rosette turns slowly in its own plane and leans toward the pointer
     this.mark.rotation.z = this.reducedMotion ? 0 : -time * 0.12;
     this.mark.rotation.y = this.pointerS.x * 0.25;
     this.mark.position.y = 2.4 + (this.reducedMotion ? 0 : Math.sin(time * 0.8) * 0.03);

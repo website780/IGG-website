@@ -6,14 +6,16 @@ export type PolicyItem = { lead?: string; text: string };
 export type PolicySection = { id: string; title: string; body: (string | { list: PolicyItem[] })[] };
 
 export const PRIVACY = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/AgndPU_229s */
+  hero: { src: '/photos/hero-privacy.webp', alt: 'People talking in a quiet office lobby with tall windows' },
   title: 'Privacy policy',
   lede: 'How IGG Technology collects, uses, shares and protects personal data when you visit our website or work with us.',
   updated: '2026-09-16',
-  intro: 'IGG Technology LLC ("IGG", "we", "us") is committed to protecting your personal data. This policy explains what we collect, why, how long we keep it and the choices you have. It applies to iggtechnology.com and to the services we deliver to clients.',
+  intro: 'IGG Technology L.L.C ("IGG", "we", "us") is committed to protecting your personal data. This policy explains what we collect, why, how long we keep it and the choices you have. It applies to iggtechnology.com and to the services we deliver to clients.',
   sections: [
     {
       id: 'who-we-are', title: 'Who we are',
-      body: ['IGG Technology LLC is a technology company focused on serving the clients from infrastructure, data and AI. For privacy questions contact legal@iggtechnology.com.'],
+      body: ['IGG Technology L.L.C is a technology company focused on serving the clients from infrastructure, data and AI. For privacy questions contact legal@iggtechnology.com.'],
     },
     {
       id: 'what-we-collect', title: 'What we collect',
@@ -71,5 +73,5 @@ export const PRIVACY = {
       body: ['We may update this policy from time to time. The date at the top shows the latest version; material changes will be highlighted on this page.'],
     },
   ] as PolicySection[],
-  contact: { id: 'contact', title: 'Contact', lines: ['IGG Technology LLC', 'consult@iggtechnology.com', 'Dubai'] },
+  contact: { id: 'contact', title: 'Contact', lines: ['IGG Technology L.L.C', 'consult@iggtechnology.com', 'Dubai'] },
 };

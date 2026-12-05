@@ -9,7 +9,7 @@ import { CLIENT_LOGOS, CLIENTS_CTA, CLIENTS_PAGE, CLIENTS_WORK } from '@/content
 
 export const metadata: Metadata = {
   title: 'Our clientele',
-  description: CLIENTS_PAGE.lede,
+  description: CLIENTS_PAGE.description,
 };
 
 /*
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function ClientLogosPage() {
   return (
     <>
-      <PageHero short title={CLIENTS_PAGE.title} lede={CLIENTS_PAGE.lede} />
+      <PageHero title={CLIENTS_PAGE.title} lede={CLIENTS_PAGE.lede} image={CLIENTS_PAGE.hero} />
 
       <section className="isec clients section--white" data-theme="light" aria-labelledby="clients-title">
         <div className="wrap">
@@ -48,7 +48,7 @@ export default function ClientLogosPage() {
             {CASE_STUDIES.map((o) => (
               <li key={o.slug} className="reveal">
                 <Link className="icard more-cases__card" href={`/case-studies/${o.slug}`}>
-                  <span className="meta">{o.client}, {o.industry.toLowerCase()}</span>
+                  <span className="meta">{o.client}</span>
                   <h3>{o.title}</h3>
                   <div className="more-cases__fig">
                     <b>{o.metrics[0].value}</b>

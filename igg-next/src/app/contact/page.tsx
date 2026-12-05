@@ -2,30 +2,31 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactForm from '@/components/inner/ContactForm';
 import { Arrow } from '@/components/inner/icons';
+import PageHero from '@/components/inner/PageHero';
 import LineLink from '@/components/ui/LineLink';
 import { CONTACT_PAGE, CONTACT_ROUTES, CONTACT_WAYS } from '@/content/contact';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: CONTACT_PAGE.lede,
+  description: CONTACT_PAGE.description,
 };
 
 /*
- * Contact, after Stripe's contact-sales page: the promise and what happens next on the left of the dark
- * band (held in view while the form scrolls), the form in a white card on the right. Under it, the direct
+ * Contact: the photo hero with the promise, then, after Stripe's contact-sales page, what happens next on the
+ * left (held in view while the form scrolls) and the form in a white card on the right. Under it, the direct
  * lines and the office, then routes for people who came for something other than a project.
  * There is no closing call to action: the whole page is one.
  */
 export default function ContactPage() {
   return (
     <>
-      <section className="phero phero--aside chero" data-theme="light">
+      <PageHero title={CONTACT_PAGE.title} lede={CONTACT_PAGE.lede} image={CONTACT_PAGE.hero} />
+
+      <section className="isec chero section--white" data-theme="light" aria-labelledby="chero-title">
         <div className="wrap">
-          <div className="phero__grid">
-            <div className="phero__main chero__main">
-              <h1 className="phero__title">{CONTACT_PAGE.title}</h1>
-              <p className="phero__lede">{CONTACT_PAGE.lede}</p>
-              <h2 className="chero__steps-title">{CONTACT_PAGE.stepsTitle}</h2>
+          <div className="chero__grid">
+            <div className="chero__main">
+              <h2 className="section-title" id="chero-title">{CONTACT_PAGE.stepsTitle}</h2>
               <ol className="chero__steps">
                 {CONTACT_PAGE.steps.map((s, i) => (
                   <li key={s.title}>
@@ -38,7 +39,7 @@ export default function ContactPage() {
                 ))}
               </ol>
             </div>
-            <div className="phero__aside">
+            <div>
               <div className="chero__card">
                 <ContactForm />
               </div>

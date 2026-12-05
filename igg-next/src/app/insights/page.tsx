@@ -6,14 +6,14 @@ import { INSIGHTS_PAGE } from '@/content/insights';
 
 export const metadata: Metadata = {
   title: 'Insights',
-  description: INSIGHTS_PAGE.lede,
+  description: INSIGHTS_PAGE.description,
 };
 
 /* Insights: a short hero, then every article in an editorial list filtered by topic. */
 export default function InsightsPage() {
   return (
     <>
-      <PageHero short title={INSIGHTS_PAGE.title} lede={INSIGHTS_PAGE.lede} />
+      <PageHero title={INSIGHTS_PAGE.title} lede={INSIGHTS_PAGE.lede} image={INSIGHTS_PAGE.hero} />
       <section className="isec insights section--white" data-theme="light" aria-label="Articles">
         <div className="wrap reveal">
           <InsightList />

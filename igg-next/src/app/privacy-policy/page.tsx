@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
   const sections = [...PRIVACY.sections, { id: PRIVACY.contact.id, title: PRIVACY.contact.title }];
   return (
     <>
-      <PageHero short title={PRIVACY.title} lede={PRIVACY.lede}>
+      <PageHero title={PRIVACY.title} lede={PRIVACY.lede} image={PRIVACY.hero}>
         <p className="article__meta"><span>Last updated {formatDate(PRIVACY.updated)}</span></p>
       </PageHero>
 

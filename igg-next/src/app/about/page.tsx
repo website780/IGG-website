@@ -9,12 +9,11 @@ import { ABOUT_CTA, ABOUT_PAGE, CERTS, LEADERSHIP, PURPOSE, VALUES, type Leader 
 
 export const metadata: Metadata = {
   title: 'About IGG',
-  description: ABOUT_PAGE.lede,
+  description: ABOUT_PAGE.description,
 };
 
 /*
- * About: the founding story over a wide photo of Business Bay that bridges the hero and the page,
- * then purpose, the EPIC values, the leadership team and advisory board, and the certification.
+ * About: the founding story over a photo of Business Bay, then purpose, the EPIC values, the leadership team and advisory board, and the certification.
  * The header menu links to #leadership and #certifications.
  */
 
@@ -29,16 +28,7 @@ function Portrait({ person, sizes }: { person: Leader; sizes: string }) {
 export default function AboutPage() {
   return (
     <>
-      <PageHero title={ABOUT_PAGE.title} lede={ABOUT_PAGE.lede} className="phero--about" />
-
-      {/* the photo straddles the hero's lower edge: warm light above its midline, white below */}
-      <div className="about-photo">
-        <div className="wrap">
-          <div className="about-photo__frame reveal">
-            <Image src={ABOUT_PAGE.photo.image} alt={ABOUT_PAGE.photo.alt} fill sizes="(max-width: 1400px) 100vw, 1400px" preload />
-          </div>
-        </div>
-      </div>
+      <PageHero title={ABOUT_PAGE.title} lede={ABOUT_PAGE.lede} image={ABOUT_PAGE.hero} />
 
       <SubNav
         title="About IGG"

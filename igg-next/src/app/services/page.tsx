@@ -2,17 +2,20 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Cta from '@/components/home/Cta';
 import ServiceArt from '@/components/home/ServiceArt';
-import AnchorLink from '@/components/inner/AnchorLink';
-import { Arrow, ArrowDown, CheckList } from '@/components/inner/icons';
+import { Arrow, CheckList } from '@/components/inner/icons';
 import LiveArea from '@/components/inner/LiveArea';
 import PageHero from '@/components/inner/PageHero';
 import SubNav from '@/components/inner/SubNav';
 import LineLink from '@/components/ui/LineLink';
 import { PRACTICE, SERVICE_PILLARS, SERVICES_PAGE } from '@/content/services';
 
+
+/* the layer's line reads as one sentence, so its title loses its capital, unless it opens on an acronym (AI-driven) */
+const lowerFirst = (t: string) => (/^[A-Z]{2}/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+
 export const metadata: Metadata = {
   title: 'Services',
-  description: SERVICES_PAGE.lede,
+  description: SERVICES_PAGE.description,
 };
 
 /*
@@ -26,24 +29,9 @@ export default function ServicesPage() {
     <>
       <PageHero
         title={SERVICES_PAGE.title}
+        image={SERVICES_PAGE.hero}
         lede={SERVICES_PAGE.lede}
         actions={<Link className="btn btn--gold btn--lg" href="/contact">Talk to us</Link>}
-        aside={
-          <div>
-            <p className="svc-index__title">{SERVICES_PAGE.indexTitle}</p>
-            <ul className="hindex">
-              {SERVICE_PILLARS.map((p) => (
-                <li key={p.anchor}>
-                  <AnchorLink id={p.anchor}>
-                    <strong>{p.title}</strong>
-                    <span>{p.short}</span>
-                    <ArrowDown />
-                  </AnchorLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        }
       />
 
       <SubNav
@@ -66,7 +54,7 @@ export default function ServicesPage() {
               <h3 className="svc__label">What we run</h3>
               <CheckList items={p.items} />
               <div className="svc__layer">
-                <p className="svc__layer-head">With the Intelligence Layer: {p.layer.title.toLowerCase()}</p>
+                <p className="svc__layer-head">With the Intelligence Layer: {lowerFirst(p.layer.title)}</p>
                 <p>{p.layer.text}</p>
                 <LineLink href="/intelligence-layer">How the Intelligence Layer works</LineLink>
               </div>

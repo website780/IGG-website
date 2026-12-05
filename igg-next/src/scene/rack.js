@@ -17,8 +17,8 @@ const STACK = [
 
 const LED_COL = {
   green: new THREE.Color(0.2, 2.6, 1.1),
-  gold: new THREE.Color(3.0, 1.9, 0.45),
-  blue: new THREE.Color(2.0, 2.4, 2.1), // cool white: the hero has no blue
+  gold: new THREE.Color(2.427, 1.103, 4.412),
+  blue: new THREE.Color(2.315, 2.274, 2.357), // cool white: the hero has no blue
   amber: new THREE.Color(2.8, 1.2, 0.2),
 };
 

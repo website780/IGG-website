@@ -9,8 +9,8 @@ import { PARTNERS, type Partner } from '@/content/home';
  * every few seconds each slot rolls on to its next partner in a left-to-right wave, so all 30 come
  * round. The full list, grouped by area with detail, belongs on the OEM partners page.
  *
- * The wave runs only while the wall is on screen and the tab is visible, and holds while the pointer
- * is over it. With reduced motion every logo is shown at once instead.
+ * The wave runs only while the wall is on screen and the tab is visible, and pauses while someone
+ * moves the pointer over it. With reduced motion every logo is shown at once instead.
  *
  * Logos are sized to a common area rather than a common height, so a wide wordmark and a compact mark
  * read at the same weight, then capped to fit their slot. Sizes are px at desktop; CSS scales them
@@ -19,7 +19,9 @@ import { PARTNERS, type Partner } from '@/content/home';
 const AREA = 3400;
 const H_MAX = 44;
 const W_MAX = 170;
-const EVERY = 3200; // ms between waves
+const EVERY = 3200; // ms from one wave to the next
+// ms before the first wave: a wave takes about 1.4 s to settle, so this matches the still time between waves
+const FIRST = 1800;
 const STEP = 250; // ms between checks of whether the wall may move
 
 const size = (p: Partner) => {
@@ -59,7 +61,7 @@ export default function Partners() {
   const slots = layout.startsWith('still') ? LOGOS.length : narrow ? 6 : 10;
 
   return (
-    <section className="partners section--light" data-theme="light" id="after-story" aria-labelledby="partners-title">
+    <section className="partners section--white" data-theme="light" id="after-story" aria-labelledby="partners-title">
       <div className="wrap">
         <div className="partners__head reveal">
           <h2 className="section-title" id="partners-title">{PARTNERS.title}</h2>
@@ -101,23 +103,33 @@ function Wall({ slots, cols }: { slots: number; cols: number }) {
     let seen = false;
     let held = false;
     let waited = 0;
+    let due = FIRST;
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 });
     io.observe(el);
-    const hold = () => { held = true; };
+    // where the pointer last was, so the wall pauses only when the pointer itself moves over it, not
+    // when the page scrolls the logos under a pointer resting mid-screen (which would stall it on arrival)
+    let px = NaN;
+    let py = NaN;
+    const track = (e: PointerEvent) => { px = e.clientX; py = e.clientY; };
+    const hover = (e: PointerEvent) => { if (!Number.isNaN(px) && (e.clientX !== px || e.clientY !== py)) held = true; };
     const release = () => { held = false; };
-    el.addEventListener('pointerenter', hold);
+    el.addEventListener('pointermove', hover); // runs before the window listener below updates px, py
     el.addEventListener('pointerleave', release);
-    // count only time the wall is actually watchable, so it never moves the moment it comes into view
+    window.addEventListener('pointermove', track, { passive: true });
+    // count only time the wall is actually watchable; off screen or in a background tab it starts over,
+    // so it never moves the moment it comes into view. A hover pauses the count rather than resetting it.
     const id = window.setInterval(() => {
-      if (!seen || held || document.hidden) { waited = 0; return; }
+      if (!seen || document.hidden) { waited = 0; due = FIRST; return; }
+      if (held) return;
       waited += STEP;
-      if (waited >= EVERY) { waited = 0; setStep((s) => s + 1); }
+      if (waited >= due) { waited = 0; due = EVERY; setStep((s) => s + 1); }
     }, STEP);
     return () => {
       window.clearInterval(id);
       io.disconnect();
-      el.removeEventListener('pointerenter', hold);
+      el.removeEventListener('pointermove', hover);
       el.removeEventListener('pointerleave', release);
+      window.removeEventListener('pointermove', track);
     };
   }, [n]);
 

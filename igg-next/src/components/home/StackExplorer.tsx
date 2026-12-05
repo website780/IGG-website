@@ -127,9 +127,9 @@ function Iso({ g, variant, active, select, hover }: {
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <defs>
           <linearGradient id={`${uid}top`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#3540ad" />
-            <stop offset="0.55" stopColor="#1d2471" />
-            <stop offset="1" stopColor="#141a55" />
+            <stop offset="0" style={{ stopColor: 'var(--stack-1)' }} />
+            <stop offset="0.55" style={{ stopColor: 'var(--stack-2)' }} />
+            <stop offset="1" style={{ stopColor: 'var(--stack-3)' }} />
           </linearGradient>
           <filter id={`${uid}blur`} x="-30%" y="-60%" width="160%" height="220%">
             <feGaussianBlur stdDeviation={t * 0.9} />

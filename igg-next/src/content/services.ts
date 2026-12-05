@@ -4,9 +4,11 @@
 import type { PillarId } from '@/content/home';
 
 export const SERVICES_PAGE = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/CXxH2EiX760 */
+  hero: { src: '/photos/hero-services.webp', alt: 'People at work at their desks in a bright open-plan office' },
   title: 'Standard services that deliver extraordinary outcomes',
-  lede: 'Every service IGG delivers is powered by our proprietary AI Intelligence Layer, turning routine operations into a strategic advantage for your enterprise.',
-  indexTitle: 'Four pillars, one intelligence layer',
+  lede: 'Each one runs with our AI Intelligence Layer above it, turning routine operations into an advantage.',
+  description: 'Every service IGG delivers is powered by our proprietary AI Intelligence Layer, turning routine operations into a strategic advantage for your enterprise.',
 };
 
 export type ServicePillar = {
@@ -17,7 +19,6 @@ export type ServicePillar = {
   /** label in the section bar */
   nav: string;
   /** one line for the hero's index */
-  short: string;
   intro: string;
   items: string[];
   /** what the Intelligence Layer adds to this service (its three outcomes and one capability, from IGG's page) */
@@ -31,7 +32,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     art: 'managed',
     title: 'Managed IT & Network Services',
     nav: 'Managed IT',
-    short: 'Network, infrastructure, endpoints and a 24/7 service desk',
     intro: 'We run the network, infrastructure and endpoints your business depends on, with a 24/7 service desk and disciplined patch and change control.',
     items: ['Network monitoring & management', 'Infrastructure management', 'Endpoint management', '24/7 service desk & support', 'Patch & change management'],
     layer: { title: 'Self-healing infrastructure', text: 'AI detects, diagnoses and resolves issues autonomously, before users are ever impacted.' },
@@ -42,7 +42,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     art: 'security',
     title: 'Cybersecurity',
     nav: 'Cybersecurity',
-    short: 'SOC, threat response, identity and compliance',
     intro: 'Threat detection and response from our 24x7 SOC, with vulnerability, identity and compliance management built on a Zero Trust architecture.',
     items: ['Threat detection & response', 'Vulnerability management', 'SOC-as-a-Service', 'Compliance & risk support', 'Identity & access management'],
     layer: { title: 'Predictive security posture', text: 'Threats are neutralised before they become incidents, and compliance is maintained continuously.' },
@@ -53,7 +52,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     art: 'cloud',
     title: 'Cloud Services',
     nav: 'Cloud',
-    short: 'Migration, FinOps, governance and operations',
     intro: 'Migration, cost optimisation, security and day-to-day operations across Azure, AWS and Google Cloud, on a multi-cloud strategy that fits the business.',
     items: ['Cloud migration & modernisation', 'Cost optimisation', 'Cloud security & governance', 'Managed cloud operations', 'Multi-cloud strategy'],
     layer: { title: 'Optimised cloud intelligence', text: 'Real-time cost, performance and risk management, aligned to your business KPIs.' },
@@ -64,7 +62,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     art: 'data',
     title: 'AI & Data Engineering and Governance',
     nav: 'AI & Data',
-    short: 'AI strategy, data platforms and governance',
     intro: 'AI strategy and responsible model governance, built on data platforms whose quality, lineage and privacy you can evidence to a regulator.',
     items: [
       'AI strategy & adoption roadmaps',

@@ -5,17 +5,17 @@ import AnchorLink from '@/components/inner/AnchorLink';
 import { CheckList } from '@/components/inner/icons';
 import PageHero from '@/components/inner/PageHero';
 import { GenesisWindow, SearchWindow } from '@/components/inner/ProductMocks';
-import { PRODUCTS, PRODUCTS_CTA, PRODUCTS_PAGE, SPOTLIGHT } from '@/content/products';
+import { GENESIS, PRODUCTS, PRODUCTS_CTA, PRODUCTS_PAGE, SPOTLIGHT } from '@/content/products';
 
 export const metadata: Metadata = {
   title: 'AI Products',
-  description: PRODUCTS_PAGE.lede,
+  description: PRODUCTS_PAGE.description,
 };
 
 /*
- * AI Products (IGG Labs.ai): a governed AI-Genesis window in the hero, showing what AI-Gate does to every
- * exchange; the six products as cards, each with its own anchor; Smart Search in a spotlight with its
- * search window; then the client's demo call to action.
+ * AI Products (IGG Labs.ai): the photo hero; AI-Genesis in a spotlight with its window, showing what AI-Gate
+ * does to every exchange; the six products as cards, each with its own anchor; Smart Search in a spotlight
+ * with its search window; then the client's demo call to action.
  */
 export default function AiProductsPage() {
   return (
@@ -23,15 +23,28 @@ export default function AiProductsPage() {
       <PageHero
         title={PRODUCTS_PAGE.title}
         lede={PRODUCTS_PAGE.lede}
-        className="phero--products"
+        image={PRODUCTS_PAGE.hero}
         actions={
           <>
             <Link className="btn btn--gold btn--lg" href={PRODUCTS_PAGE.demo.href}>{PRODUCTS_PAGE.demo.label}</Link>
             <AnchorLink id={PRODUCTS.id} className="line-link">See the six products</AnchorLink>
           </>
         }
-        aside={<GenesisWindow />}
       />
+
+      <section id={GENESIS.id} className="isec spot spot--flip section--tint" data-theme="light" aria-labelledby="genesis-title">
+        <div className="wrap spot__grid">
+          <div className="reveal">
+            <GenesisWindow />
+          </div>
+          <div className="spot__text reveal">
+            <p className="meta">AI-Genesis</p>
+            <h2 className="section-title" id="genesis-title">{GENESIS.title}</h2>
+            {GENESIS.copy.map((c) => <p key={c} className="spot__copy">{c}</p>)}
+            <AnchorLink id="ai-gate" className="line-link">How AI-Gate governs it</AnchorLink>
+          </div>
+        </div>
+      </section>
 
       <section id={PRODUCTS.id} className="isec prods section--white" data-theme="light" aria-labelledby="prods-title">
         <div className="wrap">

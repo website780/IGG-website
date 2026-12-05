@@ -55,7 +55,7 @@ export function pulseMaterial(color, { speed = 1.2, spacing = 0.9, base = 0.0 } 
 // A physical cable that "grows" along its route, led by a connector head,
 // with an additive data-pulse sleeve that switches on when the system runs.
 export class Cable {
-  constructor(points, { material, radius = 0.011, segments = 260, pulse = '#ffc15a', head = true, tension = 0.5, beam = false, spacing, speed } = {}) {
+  constructor(points, { material, radius = 0.011, segments = 260, pulse = '#ab61ef', head = true, tension = 0.5, beam = false, spacing, speed } = {}) {
     this.curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', tension);
     this.length = this.curve.getLength();
     this.segments = segments;

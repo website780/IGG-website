@@ -2,8 +2,11 @@
 import { CONTACT } from './site';
 
 export const CAREERS_PAGE = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence (mirrored): https://unsplash.com/photos/jPLvaZ06uy0 */
+  hero: { src: '/photos/hero-careers.webp', alt: 'A team gathered round a desk, celebrating a win together', pos: 'center 18%' },
   title: 'Build the systems enterprises run on',
-  lede: 'We hire practitioners, not ticket-takers. Explore open roles across our offices and remote teams.',
+  lede: 'We hire practitioners, not ticket-takers, across our offices and remote teams.',
+  description: 'We hire practitioners, not ticket-takers. Explore open roles across our offices and remote teams.',
 };
 
 export const CAREERS_WORK = {
@@ -27,6 +30,8 @@ export const CV_ON_FILE = {
 
 export type Role = {
   slug: string;
+  /** the hero photo (free under the Unsplash licence) */
+  hero: { src: string; alt: string; pos?: string };
   title: string;
   team: string;
   location: string;
@@ -47,6 +52,7 @@ export type Role = {
 export const ROLES: Role[] = [
   {
     slug: 'sales-manager',
+    hero: { src: '/photos/hero-role-sales.webp', alt: 'Two businessmen shaking hands across a meeting table' }, // Vitaly Gariev: https://unsplash.com/photos/lZXX-QVdyXY
     title: 'Sales Manager',
     team: 'Sales',
     location: 'Dubai, UAE',

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import LineLink from '@/components/ui/LineLink';
 
@@ -10,16 +11,18 @@ const PLACES = [
   { href: '/careers', label: 'Careers' },
 ];
 
+export const metadata: Metadata = { title: 'Page not found' };
+
 /* Any address the site does not have: say so plainly and offer the main pages. */
 export default function NotFound() {
   return (
-    <section className="phero nf" data-theme="light">
+    <section className="nf" data-theme="light">
       <div className="wrap">
-        <div className="phero__main">
+        <div>
           <p className="nf__code">Error 404</p>
-          <h1 className="phero__title">We can&apos;t find that page</h1>
-          <p className="phero__lede">It may have moved when we rebuilt the site, or the link may be mistyped. These are the places most people are looking for.</p>
-          <div className="phero__actions">
+          <h1 className="nf__title">We can&apos;t find that page</h1>
+          <p className="nf__lede">It may have moved when we rebuilt the site, or the link may be mistyped. These are the places most people are looking for.</p>
+          <div className="nf__actions">
             <Link className="btn btn--gold btn--lg" href="/">Back to the homepage</Link>
             <LineLink href="/contact">Talk to us</LineLink>
           </div>

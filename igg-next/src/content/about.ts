@@ -5,15 +5,10 @@ const PHOTO = (f: string) => `/team/${f}`;
 
 export const ABOUT_PAGE = {
   title: 'Turning enterprise complexity into strategic clarity',
-  lede: 'We founded IGG to solve a real industry challenge: transforming fragmented technology into one coherent, accessible ecosystem that drives ambitious businesses forward.',
-  /*
-   * Business Bay, Dubai, where IGG's office is. Free Unsplash photo by Nelemson Guevarra:
-   * https://unsplash.com/photos/an-aerial-view-of-a-city-with-tall-buildings-cxtmm36ItkQ (a copy is in /public/photos)
-   */
-  photo: {
-    image: '/photos/about-dubai-skyline.webp',
-    alt: 'Business Bay in Dubai from the air, towers along the canal',
-  },
+  lede: 'We bring fragmented technology together into one coherent ecosystem that moves ambitious businesses forward.',
+  description: 'We founded IGG to solve a real industry challenge: transforming fragmented technology into one coherent, accessible ecosystem that drives ambitious businesses forward.',
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/5V6KbvRcnV8 */
+  hero: { src: '/photos/hero-about.webp', alt: 'A team in conversation round a table in a high-rise office with the city behind them' },
 };
 
 export const PURPOSE = {

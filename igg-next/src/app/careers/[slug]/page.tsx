@@ -37,7 +37,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <PageHero short title={r.title} lede={r.summary} crumbs={[{ label: 'Careers', href: '/careers' }, { label: r.team }]}>
+      <PageHero short title={r.title} lede={r.summary} image={r.hero} crumbs={[{ label: 'Careers', href: '/careers' }, { label: r.team }]}>
         <dl className="facts facts--odd" style={{ '--n': 5 } as React.CSSProperties}>
           {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
         </dl>

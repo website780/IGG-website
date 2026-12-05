@@ -30,7 +30,7 @@ export default function CaseList() {
           <li key={c.slug}>
             <Link className="clist__row" href={`/case-studies/${c.slug}`}>
               <div className="clist__main">
-                <span className="meta">{c.client}, {c.industry.toLowerCase()}</span>
+                <span className="meta">{c.client}</span>
                 <h3>{c.title}</h3>
                 <p>{c.summary}</p>
                 <span className="more">Read the case study<Arrow /></span>

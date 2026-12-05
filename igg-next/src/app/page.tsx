@@ -8,9 +8,9 @@ import AboutIgg from '@/components/home/AboutIgg';
 import Cta from '@/components/home/Cta';
 import type { Viewport } from 'next';
 
-// the homepage opens on the deep green 3D story, so the phone browser bar matches it here
+// the homepage opens on the dark purple 3D story, so the phone browser bar matches it here
 export const viewport: Viewport = {
-  themeColor: '#04140f',
+  themeColor: '#190b22',
 };
 
 export default function HomePage() {

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { MONO } from './fonts.js';
+import { brandImage, MARK, tinted, whenReady } from './brandImages.js';
 
 // Procedural textures for the hero compute node. Everything is drawn to canvas at load,
 // so the hero ships no image files. A seeded RNG keeps the artwork identical on every visit.
@@ -78,14 +79,14 @@ export function pcbTextures(footprints, toPx, aniso) {
 
   // solder mask
   const g = x.createLinearGradient(0, 0, S, S);
-  g.addColorStop(0, '#0e2219');
-  g.addColorStop(1, '#0a1913');
+  g.addColorStop(0, '#291636');
+  g.addColorStop(1, '#1f1029');
   x.fillStyle = g;
   x.fillRect(0, 0, S, S);
   b.fillStyle = '#000';
   b.fillRect(0, 0, S, S);
   for (let i = 0; i < 9000; i++) {
-    x.fillStyle = `rgba(${r() > 0.5 ? 30 : 0},${40 + r() * 30},${30},${0.05})`;
+    x.fillStyle = `rgba(${40 + r() * 30},${r() > 0.5 ? 20 : 0},${50 + r() * 30},${0.05})`;
     x.fillRect(r() * S, r() * S, 2, 2);
   }
 
@@ -142,7 +143,7 @@ export function pcbTextures(footprints, toPx, aniso) {
   // copper pours (ground planes) with hatch
   for (let i = 0; i < 9; i++) {
     const w = 60 + r() * 140, h = 40 + r() * 110, px = r() * (S - w), py = r() * (S - h);
-    x.fillStyle = 'rgba(40,70,50,0.35)';
+    x.fillStyle = 'rgba(72,59,81,0.35)';
     x.fillRect(px, py, w, h);
     b.fillStyle = 'rgba(255,255,255,0.25)';
     b.fillRect(px, py, w, h);
@@ -197,16 +198,16 @@ export function pcbTextures(footprints, toPx, aniso) {
   return { map: tex(c, { aniso }), bump: tex(bc, { srgb: false, aniso }) };
 }
 
-/* ---------- accelerator heat spreader (gold, engraved IGG mark) ---------- */
+/* ---------- accelerator heat spreader (nickel, engraved IGG mark) ---------- */
 export function ihsTextures(aniso) {
   const S = 512;
   const [c, x] = canvas(S, S);
   const [bc, b] = canvas(S, S);
   const r = rng(5);
   const g = x.createLinearGradient(0, 0, S, S);
-  g.addColorStop(0, '#f2cd86');
-  g.addColorStop(0.5, '#dcab58');
-  g.addColorStop(1, '#c48d3c');
+  g.addColorStop(0, '#e6e7ec');
+  g.addColorStop(0.5, '#c8cad1');
+  g.addColorStop(1, '#a7aab3');
   x.fillStyle = g;
   x.fillRect(0, 0, S, S);
   b.fillStyle = '#808080';
@@ -214,35 +215,19 @@ export function ihsTextures(aniso) {
   // fine lapping marks
   for (let i = 0; i < 1600; i++) {
     const cx = S / 2, cy = S / 2, rad = r() * S * 0.7, a0 = r() * Math.PI * 2;
-    x.strokeStyle = `rgba(255,240,210,${0.04 + r() * 0.05})`;
+    x.strokeStyle = `rgba(255,255,255,${0.04 + r() * 0.05})`;
     x.lineWidth = 0.7;
     x.beginPath(); x.arc(cx, cy, rad, a0, a0 + 0.2 + r() * 0.6); x.stroke();
   }
 
   const engrave = (draw, w) => {
-    for (const [ctx, col] of [[x, 'rgba(110,70,20,0.75)'], [b, '#3a3a3a']]) {
+    for (const [ctx, col] of [[x, 'rgba(62,34,92,0.75)'], [b, '#3a3a3a']]) {
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
       ctx.lineWidth = w;
       draw(ctx);
     }
   };
-  // IGG node mark
-  const cx = S / 2, cy = S * 0.44, s = S * 0.3;
-  const inner = [], outer = [];
-  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.3; inner.push([cx + Math.cos(a) * s * 0.42, cy + Math.sin(a) * s * 0.42]); }
-  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.9; outer.push([cx + Math.cos(a) * s * 0.85, cy + Math.sin(a) * s * 0.85]); }
-  engrave((ctx) => {
-    inner.forEach(([nx, ny], i) => {
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
-      const o = outer[i % 5];
-      ctx.beginPath(); ctx.moveTo(nx, ny); ctx.quadraticCurveTo((nx + o[0]) / 2 + 8, (ny + o[1]) / 2 - 8, o[0], o[1]); ctx.stroke();
-    });
-    [...inner.map((p) => [...p, s * 0.06]), ...outer.map((p) => [...p, s * 0.1])].forEach(([nx, ny, rad]) => {
-      ctx.beginPath(); ctx.arc(nx, ny, rad, 0, Math.PI * 2); ctx.stroke();
-    });
-    ctx.beginPath(); ctx.arc(cx, cy, s * 0.13, 0, Math.PI * 2); ctx.fill();
-  }, 3);
   engrave((ctx) => {
     ctx.font = `600 22px ${MONO}`;
     ctx.textAlign = 'center';
@@ -253,11 +238,22 @@ export function ihsTextures(aniso) {
   // data-matrix code
   for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) {
     if (i === 0 || j === 13 || r() > 0.52) {
-      x.fillStyle = 'rgba(110,70,20,0.7)';
+      x.fillStyle = 'rgba(62,34,92,0.7)';
       x.fillRect(40 + i * 5, 40 + j * 5, 4, 4);
     }
   }
-  return { map: tex(c, { aniso }), bump: tex(bc, { srgb: false, aniso }) };
+  const map = tex(c, { aniso });
+  const bump = tex(bc, { srgb: false, aniso });
+  // the IGG mark (the logo's lattice), engraved once the logo file has loaded
+  const img = brandImage(MARK);
+  whenReady(img, () => {
+    const size = S * 0.56, px = (S - size) / 2, py = S * 0.44 - size / 2;
+    x.drawImage(tinted(img, 'rgba(62,34,92,0.8)', size), px, py);
+    b.drawImage(tinted(img, '#3a3a3a', size), px, py);
+    map.needsUpdate = true;
+    bump.needsUpdate = true;
+  });
+  return { map, bump };
 }
 
 /* ---------- memory module heat spreader ---------- */
@@ -268,7 +264,7 @@ export function dimmTexture(aniso) {
   g.addColorStop(1, '#121318');
   x.fillStyle = g;
   x.fillRect(0, 0, 512, 128);
-  x.fillStyle = '#d6a04a';
+  x.fillStyle = '#9354cd';
   x.fillRect(0, 6, 512, 5);
   x.fillStyle = 'rgba(200,205,220,0.55)';
   x.font = `600 22px ${MONO}`;
@@ -302,7 +298,7 @@ export function sledTexture(aniso) {
   // latch
   x.fillStyle = '#2f333c';
   x.fillRect(10, 186, 108, 56);
-  x.fillStyle = '#d6a04a';
+  x.fillStyle = '#9354cd';
   x.fillRect(10, 186, 108, 3);
   x.fillStyle = 'rgba(220,224,235,0.55)';
   x.font = `600 12px ${MONO}`;
@@ -317,13 +313,13 @@ export function stickerTexture(aniso) {
   const [c, x] = canvas(512, 192);
   x.fillStyle = '#ecebe6';
   x.fillRect(0, 0, 512, 192);
-  x.fillStyle = '#121433';
+  x.fillStyle = '#321644';
   x.font = `700 28px ${MONO}`;
   x.fillText('IGG TECHNOLOGY', 24, 46);
   x.font = `500 18px ${MONO}`;
   x.fillText('COMPUTE NODE  N-01', 24, 78);
   x.fillText('S/N IGG26-0X5F-0142', 24, 104);
-  x.fillStyle = '#d6a04a';
+  x.fillStyle = '#9354cd';
   x.fillRect(24, 118, 300, 4);
   const r = rng(21);
   x.fillStyle = '#111';
@@ -347,9 +343,9 @@ export function psuTexture(aniso) {
 export function glowTexture() {
   const [c, x] = canvas(256, 256);
   const g = x.createRadialGradient(128, 128, 20, 128, 128, 128);
-  g.addColorStop(0, 'rgba(255,214,140,1)');
-  g.addColorStop(0.35, 'rgba(255,170,60,0.55)');
-  g.addColorStop(1, 'rgba(255,150,40,0)');
+  g.addColorStop(0, 'rgba(225,198,250,1)');
+  g.addColorStop(0.35, 'rgba(171,97,239,0.55)');
+  g.addColorStop(1, 'rgba(147,84,205,0)');
   x.fillStyle = g;
   x.fillRect(0, 0, 256, 256);
   return tex(c);

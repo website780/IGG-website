@@ -1,8 +1,11 @@
 // AI Products page copy, from IGG's old AI Products page (IGG Labs.ai). The category labels are new.
 
 export const PRODUCTS_PAGE = {
+  /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/R-Yf_r0tGzc */
+  hero: { src: '/photos/hero-ai-suite.webp', alt: 'A man working at his laptop in a bright office, with a colleague at her desk behind him', pos: '64% 16%' },
   title: 'Governed, secure enterprise AI, ready to deploy',
-  lede: 'IGG Labs.ai is a product suite that gives enterprises visibility, governance and practical AI capability across infrastructure, data and content.',
+  lede: 'IGG Labs.ai gives enterprises visibility, governance and practical AI across infrastructure, data and content.',
+  description: 'IGG Labs.ai is a product suite that gives enterprises visibility, governance and practical AI capability across infrastructure, data and content.',
   demo: { label: 'Book a demo', href: '/contact?interest=ai-products&topic=demo' },
 };
 
@@ -46,12 +49,21 @@ export const PRODUCTS = {
   ] as Product[],
 };
 
+/* the first section under the photo: AI-Genesis, with what AI-Gate does to every exchange (from the product facts above) */
+export const GENESIS = {
+  id: 'ai-genesis-spotlight',
+  title: 'Enterprise chat where AI-Gate governs every exchange',
+  copy: [
+    'AI-Genesis gives your teams chat over the models you approve, answering from the knowledge each role is allowed to see.',
+    'Every question passes through AI-Gate first, which applies your access policy, masks sensitive data before the model sees it and records the exchange in the audit trail.',
+  ],
+};
+
 export const SPOTLIGHT = {
   id: 'smart-search-spotlight',
-  title: 'AI-powered search and document chat for the information your team already has',
+  title: 'Search and document chat over what your team already has',
   copy: [
-    'Smart Search understands user intent, concepts and past proposals to retrieve exact details beyond keyword matching.',
-    'It indexes files across OneDrive, SharePoint, proposal archives and internal databases, and an interactive document agent synthesises complex content into precise answers in real time.',
+    'Smart Search understands intent and concepts rather than keywords, so it finds the exact detail in a past proposal, and its document agent turns what it finds into a precise answer in real time.',
   ],
   connectors: ['OneDrive', 'SharePoint', 'Proposal archives', 'Internal databases'],
 };

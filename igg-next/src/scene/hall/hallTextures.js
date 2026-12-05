@@ -14,10 +14,10 @@ export const FRONT_U = 0.75;
 export const RACK_GRID = [96, 128];
 
 const LED = {
-  gold: '#ffb54a',
+  gold: '#ab61ef',
   green: '#46ffa0',
-  blue: '#dcefe5', // cool white: no blue in the hall
-  white: '#e8f2ec',
+  blue: '#ede8f1', // cool white: no blue in the hall
+  white: '#f1eff3',
 };
 
 function canvas(w, h) {
@@ -50,13 +50,13 @@ export function rackTextures(aniso = 8) {
   x.fillRect(FW, 0, S - FW, S);
   x.globalAlpha = 0.25;
   for (let i = 0; i < 60; i++) {
-    x.fillStyle = r() > 0.5 ? '#18211b' : '#0a0d0b';
+    x.fillStyle = r() > 0.5 ? '#231c27' : '#0a0d0b';
     x.fillRect(FW + r() * (S - FW), 0, 1, S);
   }
   x.globalAlpha = 1;
 
   // door frame and the bay behind it
-  x.fillStyle = '#18201c';
+  x.fillStyle = '#221d26';
   x.fillRect(0, 0, FW, S);
   x.fillStyle = '#0a0f0c';
   const bx = 40, by = 34, bw = FW - 80, bh = S - 68;
@@ -82,7 +82,7 @@ export function rackTextures(aniso = 8) {
       x.fillStyle = '#101512';
       x.fillRect(bx + 4, y0, bw - 8, h);
     } else {
-      x.fillStyle = kind === 'sw' ? '#17201b' : '#1c2520';
+      x.fillStyle = kind === 'sw' ? '#221b26' : '#27212b';
       x.fillRect(bx + 4, y0, bw - 8, h);
       // drive bays / ports
       const bays = kind === 'st' ? 12 : kind === 'sw' ? 24 : 8;
@@ -94,17 +94,17 @@ export function rackTextures(aniso = 8) {
         const rh = (h - 6) / rows - 2;
         for (let i = 0; i < bays; i++) {
           const rx = bx + 20 + i * bw2;
-          x.fillStyle = kind === 'sw' ? '#0c110e' : '#28332c';
+          x.fillStyle = kind === 'sw' ? '#0c110e' : '#332f36';
           x.fillRect(rx, ry, bw2 - 3, rh);
           if (kind !== 'sw') {
-            x.fillStyle = '#111714';
+            x.fillStyle = '#19141c';
             x.fillRect(rx + 2, ry + rh * 0.35, bw2 - 7, 1);
           }
           if (r() < (kind === 'sw' ? 0.7 : 0.85)) led(rx + bw2 - 8, ry + rh * 0.5, kind === 'sw' ? (r() < 0.8 ? LED.green : LED.gold) : LED.gold);
         }
       }
       // status LEDs and handle on the right
-      x.fillStyle = '#2e3a33';
+      x.fillStyle = '#3a353d';
       x.fillRect(bx + bw - 26, y0 + 2, 6, h - 4);
       led(bx + bw - 100, y0 + h * 0.5, r() < 0.8 ? LED.blue : LED.white);
       if (r() < 0.6) led(bx + bw - 80, y0 + h * 0.5, LED.green);
@@ -116,15 +116,15 @@ export function rackTextures(aniso = 8) {
   x.fillStyle = 'rgba(0,0,0,0.22)';
   for (let yy = by; yy < by + bh; yy += 6) for (let xx = bx; xx < bx + bw; xx += 6) x.fillRect(xx, yy, 3, 3);
   // door edges, hinge side and handle
-  x.fillStyle = '#28322c';
+  x.fillStyle = '#322f35';
   x.fillRect(bx - 6, by - 6, bw + 12, 4);
   x.fillRect(bx - 6, by + bh + 2, bw + 12, 4);
   x.fillRect(bx - 6, by - 6, 4, bh + 12);
   x.fillRect(bx + bw + 2, by - 6, 4, bh + 12);
-  x.fillStyle = '#3d4d44';
+  x.fillStyle = '#4e4752';
   x.fillRect(FW - 30, S * 0.42, 8, S * 0.16);
   // IGG plate near the top
-  x.fillStyle = '#2c3831';
+  x.fillStyle = '#38343b';
   x.fillRect(bx + 14, 10, 90, 16);
   e.fillStyle = LED.gold;
   e.fillRect(bx + 18, 16, 6, 4);
@@ -132,7 +132,7 @@ export function rackTextures(aniso = 8) {
   return { map: tex(c, { aniso }), emissive: tex(ce, { aniso }) };
 }
 
-/* The core monolith: gold seams and a faint grid on black glass. */
+/* The core monolith: purple seams and a faint grid on black glass. */
 export function coreTextures(aniso = 8) {
   const [c, x] = canvas(256, 512);
   const [ce, e] = canvas(256, 512);
@@ -140,9 +140,9 @@ export function coreTextures(aniso = 8) {
   x.fillRect(0, 0, 256, 512);
   e.fillStyle = '#000';
   e.fillRect(0, 0, 256, 512);
-  x.strokeStyle = 'rgba(85,118,99,0.25)';
+  x.strokeStyle = 'rgba(119,106,128,0.25)';
   for (let i = 16; i < 512; i += 16) { x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); }
-  e.fillStyle = '#ffb347';
+  e.fillStyle = '#ab61ef';
   e.fillRect(14, 20, 3, 472);
   e.fillRect(239, 20, 3, 472);
   e.fillRect(14, 20, 228, 3);
