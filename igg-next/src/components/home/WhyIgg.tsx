@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Photo from '@/components/Photo';
 import Link from 'next/link';
 import { useState } from 'react';
 import IsoSeal from '@/components/ui/IsoSeal';
@@ -100,7 +100,7 @@ export default function WhyIgg() {
             ))}
             {WHY.photos.map((t) => (
               <Link key={t.area} href={t.href} className="why__photo" style={{ gridArea: t.area }}>
-                <Image src={t.image} alt={t.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" style={t.pos ? { objectPosition: t.pos } : undefined} />
+                <Photo photo={t.image} alt={t.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" pos={t.pos} />
                 <span className="why__card">
                   <span className="why__card-head">
                     <span>{t.label}</span>

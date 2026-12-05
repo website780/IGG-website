@@ -1,6 +1,7 @@
 // OEM partners page copy, from IGG's old OEM partners page, grouped as that page groups them.
 // Logos and their proportions come from the homepage list (home.ts PARTNERS); files are in /public/partners.
 import { PARTNERS, type Partner } from './home';
+import { heroOemPartners } from './photos';
 
 const BY_NAME = new Map(PARTNERS.groups.flatMap((g) => g.items).map((p) => [p.name, p]));
 const pick = (names: string[]): Partner[] =>
@@ -12,7 +13,7 @@ const pick = (names: string[]): Partner[] =>
 
 export const PARTNERS_PAGE = {
   /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/9TF9pMrCFMo */
-  hero: { src: '/photos/hero-oem-partners.webp', alt: 'Two women shaking hands across a desk' },
+  hero: { src: heroOemPartners, alt: 'Two women shaking hands across a desk' },
   title: 'Best-of-breed technology, one accountable partner',
   lede: 'Certified across the leading OEMs, with vendor-neutral advice and one accountable team.',
   description: 'IGG holds partnerships and certifications across the leading OEMs in infrastructure, cloud, cybersecurity, data protection and enterprise platforms, so you get vendor-neutral advice and single-point accountability.',

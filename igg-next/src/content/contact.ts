@@ -1,10 +1,11 @@
 // Contact page copy. The title, lede, form fields, button and response promise are IGG's own, from the
 // old Contact page; the three "what happens next" steps are new and need IGG's sign-off.
 import { CONTACT } from './site';
+import { heroContactCall } from './photos';
 
 export const CONTACT_PAGE = {
   /* hero photo by bruce mars, free under the Unsplash licence: https://unsplash.com/photos/8YG31Xn4dSw */
-  hero: { src: '/photos/hero-contact-call.webp', alt: 'A man smiling as he takes a call at his desk', pos: '58% 0%' },
+  hero: { src: heroContactCall, alt: 'A man smiling as he takes a call at his desk', pos: '58% 0%' },
   title: "Let's align your IT with business outcomes",
   lede: 'A member of our leadership team replies within one business day.',
   description: 'Tell us about your environment. A member of our leadership team will respond within one business day.',

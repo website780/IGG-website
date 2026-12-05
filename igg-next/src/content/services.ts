@@ -2,10 +2,11 @@
 // headings joined into single sentences, spelling made consistent (British), lists left as IGG wrote them.
 
 import type { PillarId } from '@/content/home';
+import { heroServices } from './photos';
 
 export const SERVICES_PAGE = {
   /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/CXxH2EiX760 */
-  hero: { src: '/photos/hero-services.webp', alt: 'People at work at their desks in a bright open-plan office' },
+  hero: { src: heroServices, alt: 'People at work at their desks in a bright open-plan office' },
   title: 'Standard services that deliver extraordinary outcomes',
   lede: 'Each one runs with our AI Intelligence Layer above it, turning routine operations into an advantage.',
   description: 'Every service IGG delivers is powered by our proprietary AI Intelligence Layer, turning routine operations into a strategic advantage for your enterprise.',

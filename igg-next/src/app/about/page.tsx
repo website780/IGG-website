@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Photo from '@/components/Photo';
 import Link from 'next/link';
 import Cta from '@/components/home/Cta';
 import PageHero from '@/components/inner/PageHero';
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 function Portrait({ person, sizes }: { person: Leader; sizes: string }) {
   return (
     <div className="lead__photo">
-      <Image src={person.photo} alt={`Portrait of ${person.name}`} fill sizes={sizes} />
+      <Photo photo={person.photo} alt={`Portrait of ${person.name}`} fill sizes={sizes} />
     </div>
   );
 }

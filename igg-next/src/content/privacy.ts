@@ -2,12 +2,14 @@
 // in section 5. Sections 2, 3 and 6 describe a newsletter and a cookie banner with "Cookie settings" in the
 // footer, which this site does not have: IGG's legal team should update the policy or the site to match.
 
+import { heroPrivacy } from './photos';
+
 export type PolicyItem = { lead?: string; text: string };
 export type PolicySection = { id: string; title: string; body: (string | { list: PolicyItem[] })[] };
 
 export const PRIVACY = {
   /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/AgndPU_229s */
-  hero: { src: '/photos/hero-privacy.webp', alt: 'People talking in a quiet office lobby with tall windows' },
+  hero: { src: heroPrivacy, alt: 'People talking in a quiet office lobby with tall windows' },
   title: 'Privacy policy',
   lede: 'How IGG Technology collects, uses, shares and protects personal data when you visit our website or work with us.',
   updated: '2026-09-16',

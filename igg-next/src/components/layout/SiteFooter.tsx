@@ -14,7 +14,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="footer__top">
           <div className="footer__brand">
-            <Logo variant="on-dark" height={84} />
+            <Logo variant="on-dark" height={84} lazy />
             <p>Engineering every layer of the modern enterprise.</p>
             <address>
               {CONTACT.address.map((line, i) => (

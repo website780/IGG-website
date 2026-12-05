@@ -1,8 +1,10 @@
 // AI Products page copy, from IGG's old AI Products page (IGG Labs.ai). The category labels are new.
 
+import { heroAiSuite } from './photos';
+
 export const PRODUCTS_PAGE = {
   /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/R-Yf_r0tGzc */
-  hero: { src: '/photos/hero-ai-suite.webp', alt: 'A man working at his laptop in a bright office, with a colleague at her desk behind him', pos: '64% 16%' },
+  hero: { src: heroAiSuite, alt: 'A man working at his laptop in a bright office, with a colleague at her desk behind him', pos: '64% 16%' },
   title: 'Governed, secure enterprise AI, ready to deploy',
   lede: 'IGG Labs.ai gives enterprises visibility, governance and practical AI across infrastructure, data and content.',
   description: 'IGG Labs.ai is a product suite that gives enterprises visibility, governance and practical AI capability across infrastructure, data and content.',

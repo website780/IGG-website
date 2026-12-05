@@ -1,6 +1,7 @@
 // Homepage copy. Taken from iggtechnology.com; edit here, not in the components.
 
 import { CERTIFICATION, CONTACT } from '@/content/site';
+import { homeOfficeDubai, whyAnalyst, whyTechnician, type Photo } from '@/content/photos';
 
 /* ---------- inception story (the pinned 3D section) ---------- */
 
@@ -314,7 +315,7 @@ export type WhyIcon = 'team' | 'layers' | 'shield';
 /** more: the hover label, "Read story" unless the tile leads somewhere other than a case study */
 export type WhyStat = { area: string; text: string; source: string; href: string; more?: string };
 /** pos: CSS object-position, to keep the subject in frame when the tile crops the photo */
-export type WhyPhoto = { area: string; label: string; text: string; href: string; image: string; alt: string; pos?: string };
+export type WhyPhoto = { area: string; label: string; text: string; href: string; image: Photo; alt: string; pos?: string };
 
 
 export const WHY: {
@@ -355,12 +356,12 @@ export const WHY: {
     {
       area: 'p1', label: 'Managed IT and network services', href: '/services#managed-it',
       text: 'Network monitoring, endpoint management, a 24/7 service desk and disciplined patch and change control.',
-      image: '/photos/why-technician.webp', alt: 'A technician in a hi-vis vest working on server equipment',
+      image: whyTechnician, alt: 'A technician in a hi-vis vest working on server equipment',
     },
     {
       area: 'p2', label: 'Cybersecurity and 24x7 SOC', href: '/services#cybersecurity',
       text: 'Threat detection and response from our SOC, with vulnerability, identity and compliance management.',
-      image: '/photos/why-analyst.webp', alt: 'An analyst working at her screens', pos: '30% center',
+      image: whyAnalyst, alt: 'An analyst working at her screens', pos: '30% center',
     },
   ],
   foot: 'Trusted by banks, financial institutions and enterprises across the GCC to run, secure and modernise their IT',
@@ -415,7 +416,7 @@ export const CASES = [
  * It is another company's office, so the alt text describes it without calling it IGG's.
  */
 /** pos: CSS object-position, to keep the subject in frame when the wide crop cuts the photo */
-export type AboutPhoto = { image: string; alt: string; pos?: string };
+export type AboutPhoto = { image: Photo; alt: string; pos?: string };
 
 export const ABOUT: { title: string; lead: string; copy: string; link: { href: string; label: string }; photo: AboutPhoto } = {
   title: 'Built by practitioners, designed for enterprise',
@@ -423,7 +424,7 @@ export const ABOUT: { title: string; lead: string; copy: string; link: { href: s
   copy: 'Before IGG, our leaders worked at Fractal, DirectI, NTT, SymphonyAI, Newfold, Mettler Toledo, Inspira and Armstrong Dematic.',
   link: { href: '/about', label: 'About IGG' },
   photo: {
-    image: '/photos/home-office-dubai.webp',
+    image: homeOfficeDubai,
     alt: 'A modern open-plan office with a long shared meeting table',
   },
 };

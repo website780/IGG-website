@@ -26,7 +26,7 @@ Add `&hq` as well (`?debug&hq`) to switch off the adaptive quality step-down whi
 | HTML | Hand-written `index.html` | Prerendered at build time from React components; all copy is in the HTML |
 | 3D code | 13 unminified files from jsDelivr (about 1.29 MB) | One minified chunk: 621 KB, **162 KB gzipped** (including the new hero), loaded after the page is visible |
 | Fonts | Google Fonts request | `next/font`: self-hosted, preloaded, no layout shift |
-| Logos | Hotlinked full-size PNGs | `next/image`: resized and converted to WebP (still sourced from the live site; see below) |
+| Logos and photos | Hotlinked full-size PNGs | WebP in every size, made ahead of time by `npm run photos` (see Images below) |
 | Other pages | Not built | Header, footer, smooth scroll and reveals live in the shared layout, ready for inner pages |
 | Leaving the page | n/a | The 3D scene frees its GPU memory when you navigate away and rebuilds when you return |
 
@@ -111,10 +111,25 @@ core: one chapter per Intelligence Layer capability. Everything is procedural (n
   self-hosted file, `src/app/fonts/archivo-wide-latin.woff2` (SIL Open Font License, Latin only). It
   is not preloaded, so the hero still loads only the regular Archivo.
 
+## Images
+
+The photos and the IGG logo are not resized by `next/image`. On Vercel that resized each photo on the
+first request for each size and dropped the copies again within hours, so a page could show for a
+second or two before its photo arrived. Instead, `scripts/photos.mjs` makes every size ahead of time:
+
+- **Masters:** hero photos in `src/assets/photos`; the homepage photos in `public/photos`; the
+  portraits in `public/team`; the logo in `public/brand` (resampled only, never redrawn).
+- **Output:** each size goes to `public/img` with a fingerprint in its name, served with a one-year
+  cache (`headers()` in `next.config.ts`). The list of sizes is written to `src/content/photos.ts`.
+  Content files import photos from there. Hero photos also get a tiny copy that shows blurred
+  underneath until the photo arrives.
+- **Showing one:** `components/Photo.tsx` (`priority` for anything above the fold); the logo is
+  `components/layout/Logo.tsx`.
+- **Adding or changing a photo:** put the master in place, add its folder to `SETS` in the script
+  if it is new, run `npm run photos`, and commit `public/img` with `src/content/photos.ts`.
+
 ## Before launch
 
-- Copy the two logo PNGs into `/public` and point `src/content/site.ts` at them. Then remove
-  `images.remotePatterns` from `next.config.ts`.
 - Partner logos (`public/partners`, listed in `PARTNERS` in `src/content/home.ts`) are stand-ins
   taken from open sources: Simple Icons, the Iconify `logos` and `devicon` sets, and Wikimedia
   Commons. ITSS is from iggtechnology.com. Replace them with the official artwork from each OEM's

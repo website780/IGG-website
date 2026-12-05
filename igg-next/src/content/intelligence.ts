@@ -1,12 +1,14 @@
 // Intelligence Layer page copy, from IGG's old Intelligence Layer page. Headings joined into single
 // sentences; the "standard IT" side of the comparison is new copy, written as the opposite of IGG's own lines.
 
+import { heroIntelligenceCity } from './photos';
+
 /* the comparison's four areas, each drawn by AreaIcon in components/inner/icons */
 export type AreaIconId = 'infra' | 'security' | 'cloud' | 'reporting';
 
 export const IL_PAGE = {
   /* hero photo by Julio Lopez, free under the Unsplash licence: https://unsplash.com/photos/f1x6BURlxmc */
-  hero: { src: '/photos/hero-intelligence-city.webp', alt: 'A woman working at her laptop by a high-rise window, the city behind her', pos: '60% 34%' },
+  hero: { src: heroIntelligenceCity, alt: 'A woman working at her laptop by a high-rise window, the city behind her', pos: '60% 34%' },
   title: "We don't replace your systems, we make them smarter",
   lede: 'A proprietary AI layer above every service we deliver, from managed IT and security to cloud and data.',
   description: 'A proprietary AI overlay that sits above every service we deliver, enriching, automating and elevating managed IT, cybersecurity, cloud and data operations.',

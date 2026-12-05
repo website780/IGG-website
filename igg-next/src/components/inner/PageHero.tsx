@@ -1,5 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Photo from '@/components/Photo';
+import type { Photo as PhotoData } from '@/content/photos';
 
 /*
  * The photo every inner page opens with, after Kyndryl's inner pages: a full-width photograph under the
@@ -8,8 +9,11 @@ import Link from 'next/link';
  * `short` is for detail pages (a case study, a role, an article), whose titles are full sentences.
  */
 export type Crumb = { label: string; href?: string };
-/** pos: a CSS object-position, to keep a photo's subject in the crop */
-export type HeroImage = { src: string; alt: string; pos?: string };
+/**
+ * src: a hero photo from content/photos, made in every size ahead of time by `npm run photos` (see Photo)
+ * pos: a CSS object-position, to keep a photo's subject in the crop
+ */
+export type HeroImage = { src: PhotoData; alt: string; pos?: string };
 
 type Props = {
   title: string;
@@ -24,11 +28,13 @@ type Props = {
 
 export default function PageHero({ title, lede, crumbs, actions, image, children, short, className }: Props) {
   const cls = ['phero', short && 'phero--short', children && 'phero--strip', className].filter(Boolean).join(' ');
-
   return (
     <section className={cls}>
       <div className="phero__media">
-        <Image src={image.src} alt={image.alt} fill sizes="100vw" quality={85} preload style={image.pos ? { objectPosition: image.pos } : undefined} />
+        {/* the photo's tiny copy, blurred, under the photo: what shows for the moment before it arrives */}
+        <span className="phero__blur" style={{ backgroundImage: `url(${image.src.blur})`, backgroundPosition: image.pos }} aria-hidden="true" />
+        {/* fetched from the <head>, at top priority, before the browser has even read the hero */}
+        <Photo photo={image.src} alt={image.alt} sizes="100vw" pos={image.pos} priority />
       </div>
       <div className="wrap phero__body">
         <div className="phero__main">

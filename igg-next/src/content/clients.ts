@@ -1,11 +1,13 @@
 // Our clientele page. The logos are the old site's, now served from /public/clients.
 // The lede is IGG's own line from the homepage ("Trusted by banks, financial institutions and enterprises...").
 
+import { heroClientele } from './photos';
+
 const LOGO = (f: string) => `/clients/${f}`;
 
 export const CLIENTS_PAGE = {
   /* hero photo by Vitaly Gariev, free under the Unsplash licence: https://unsplash.com/photos/bUrSlxPXxfo */
-  hero: { src: '/photos/hero-clientele.webp', alt: 'Two consultants smiling as they talk a client through a proposal', pos: 'center 12%' },
+  hero: { src: heroClientele, alt: 'Two consultants smiling as they talk a client through a proposal', pos: 'center 12%' },
   title: 'Trusted by enterprises across industries',
   lede: 'Banks and enterprises across the GCC run, secure and modernise their IT with IGG.',
   description: 'Banks, financial institutions and enterprises across the GCC run, secure and modernise their IT with IGG.',

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Photo from '@/components/Photo';
 import LineLink from '@/components/ui/LineLink';
 import { ABOUT } from '@/content/home';
 
@@ -23,13 +23,7 @@ export default function AboutIgg() {
         </div>
 
         <div className="about__photo reveal">
-          <Image
-            src={ABOUT.photo.image}
-            alt={ABOUT.photo.alt}
-            fill
-            sizes="(max-width: 1400px) 100vw, 1400px"
-            style={ABOUT.photo.pos ? { objectPosition: ABOUT.photo.pos } : undefined}
-          />
+          <Photo photo={ABOUT.photo.image} alt={ABOUT.photo.alt} fill sizes="(max-width: 1400px) 100vw, 1400px" pos={ABOUT.photo.pos} />
         </div>
       </div>
     </section>

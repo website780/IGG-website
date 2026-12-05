@@ -34,8 +34,11 @@ html[data-nav="hidden"]:has(.subnav) section[id] { scroll-margin-top: 56px; }
 }
 .phero--short { min-height: clamp(500px, 66vh, 620px); }
 /* the photo starts below the 72px header, so its crop is framed in the part people see (only the header's glass covers the band above it) */
-.phero__media { position: absolute; inset: 72px 0 0; z-index: -1; }
-.phero__media img { object-fit: cover; animation: phero-photo 1.8s var(--ease) both; }
+.phero__media { position: absolute; inset: 72px 0 0; z-index: -1; overflow: hidden; }
+.phero__media img, .phero__blur { position: absolute; inset: 0; width: 100%; height: 100%; }
+.phero__media img { object-fit: cover; color: transparent; animation: phero-photo 1.8s var(--ease) both; }
+/* the tiny copy, stretched and blurred, under the photo until it arrives */
+.phero__blur { background-size: cover; background-position: center; filter: blur(18px); transform: scale(1.08); }
 .phero__media::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(20, 9, 27, 0.88) 0%, rgba(20, 9, 27, 0.72) 32%, rgba(20, 9, 27, 0.24) 64%, rgba(20, 9, 27, 0.04) 100%);

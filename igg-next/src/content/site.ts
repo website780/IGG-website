@@ -1,13 +1,5 @@
 // Site-wide content shared by every page: navigation, contact details, footer.
 
-export const LOGO = {
-  // the client's logo (December 2026): as supplied for light grounds, and with the wordmark in white for dark ones
-  onDark: '/brand/igg-logo-on-dark.webp',
-  color: '/brand/igg-logo.webp',
-  // intrinsic aspect ratio of the artwork (width / height)
-  ratio: 1200 / 846,
-};
-
 export const CONTACT = {
   email: 'consult@iggtechnology.com',
   phone: '+971 50 559 2250',
