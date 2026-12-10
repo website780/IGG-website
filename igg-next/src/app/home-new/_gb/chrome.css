@@ -1,0 +1,142 @@
+/* /home-new: the shared header and footer in the grey-blue, only while this page is on screen. Generated. */
+body:has(.gb-page) {
+  --ink: #050709;
+  --story-ink: #0a0d10;
+  --hall-ink: #080b0e;
+  --foot-ink: #303b44;
+  --ink-2: #0a0d11;
+  --art-glow: #91b2cd;
+  --stack-1: #556979;
+  --stack-2: #303b44;
+  --stack-3: #283037;
+  --navy: #303b44;
+  --navy-2: #272f35;
+  --gold: #91b2cd;
+  --gold-2: #cde1f2;
+  --gold-deep: #819fb8;
+  --hero-tint: #f5f9fb;
+  --paper: #f4f2ec;
+  --white: #fbfaf7;
+  --tint: #f6f9fc;
+  --text: #f0f4f7;
+  --muted: #a9b6c1;
+  --muted-2: #75818b;
+  --dark-text: #0d1216;
+  --dark-muted: #596067;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-dark: rgba(13, 18, 22, 0.12)
+}
+
+body:has(.gb-page) .btn--gold { background: var(--gold); color: #fff; box-shadow: 0 10px 30px -12px rgba(145, 178, 205, 0.7)
+}
+
+body:has(.gb-page) .btn--gold:hover { background: var(--gold-deep); box-shadow: 0 16px 36px -12px rgba(145, 178, 205, 0.8)
+}
+
+body:has(.gb-page) .btn--ghost { border: 1px solid rgba(255, 255, 255, 0.22); color: var(--text); background: rgba(255, 255, 255, 0.03)
+}
+
+body:has(.gb-page) .btn--ghost:hover { border-color: var(--gold); color: var(--gold-2)
+}
+
+body:has(.gb-page) .btn--outline { border: 1px solid rgba(48, 59, 68, 0.25); color: var(--navy)
+}
+
+body:has(.gb-page) .btn--outline:hover { background: var(--navy); border-color: var(--navy); color: #fff
+}
+
+body:has(.gb-page) .nav__item { color: rgba(241, 243, 244, 0.84)
+}
+
+body:has(.gb-page) .nav__item:hover, body:has(.gb-page) .nav__item[aria-expanded="true"] { color: #fff
+}
+
+body:has(.gb-page) .menu__bg { background: #fff;
+  box-shadow: 0 50px 100px -20px rgba(13, 18, 22, 0.28), 0 30px 60px -30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(13, 18, 22, 0.06)
+}
+
+body:has(.gb-page) .menu__links a:hover, body:has(.gb-page) .menu__links a:focus-visible { background: var(--tint)
+}
+
+body:has(.gb-page) .menu__links strong { color: var(--navy)
+}
+
+body:has(.gb-page) .menu__links span { color: var(--dark-muted)
+}
+
+body:has(.gb-page) .nav.is-scrolled { background: rgba(10, 13, 16, 0.72); border-color: var(--line)
+}
+
+body:has(.gb-page) .nav.is-light { background: rgba(251, 250, 247, 0.84); border-color: var(--line-dark); color: var(--dark-text)
+}
+
+body:has(.gb-page) .nav.is-solid, body:has(.gb-page) .nav.is-solid.is-light:not(.is-scrolled, .is-open) { background: #fff; border-color: var(--line-dark)
+}
+
+body:has(.gb-page) .nav.is-light .nav__item { color: rgba(13, 18, 22, 0.78)
+}
+
+body:has(.gb-page) .nav.is-light .nav__item:hover, body:has(.gb-page) .nav.is-light .nav__item[aria-expanded="true"] { color: var(--dark-text)
+}
+
+body:has(.gb-page) .footer { --text: #f1f3f4; --muted: #aeb4b9; --muted-2: #8b949b; color: var(--text)
+}
+
+body:has(.gb-page) .footer { background: var(--foot-ink); border-top: 1px solid var(--line)
+}
+
+body:has(.gb-page) .footer__top { border-bottom: 1px solid var(--line)
+}
+
+body:has(.gb-page) .footer__brand p { color: var(--text)
+}
+
+body:has(.gb-page) .footer__brand address { color: var(--muted)
+}
+
+body:has(.gb-page) .footer__title { color: var(--text)
+}
+
+body:has(.gb-page) .footer__link {
+  color: rgba(241, 243, 244, 0.78)
+}
+
+body:has(.gb-page) .footer__link:hover, body:has(.gb-page) .footer__link:focus-visible { color: var(--gold-2)
+}
+
+body:has(.gb-page) .footer__cert { color: var(--text)
+}
+
+body:has(.gb-page) .footer__cert span { color: rgba(241, 243, 244, 0.78)
+}
+
+body:has(.gb-page) .footer__cert:hover, body:has(.gb-page) .footer__cert:hover span { color: var(--gold-2)
+}
+
+body:has(.gb-page) .footer__social {
+  border: 1px solid rgba(255, 255, 255, 0.18); color: var(--text)
+}
+
+body:has(.gb-page) .footer__social:hover { border-color: var(--gold-2); color: var(--gold-2)
+}
+
+body:has(.gb-page) .footer__bottom { color: var(--muted-2)
+}
+
+body:has(.gb-page) .footer__bottom .footer__link { color: var(--muted-2)
+}
+
+body:has(.gb-page) .footer__bottom .footer__link:hover { color: var(--text)
+}
+
+@media (max-width: 900px) {
+
+  body:has(.gb-page) .nav__mobile a { border-bottom: 1px solid var(--line-dark); color: var(--dark-text)
+  }
+
+  body:has(.gb-page) .nav__mobile .btn { color: #fff
+  }
+
+  body:has(.gb-page) .nav.is-open { border-color: var(--line-dark); color: var(--dark-text); box-shadow: 0 24px 48px -28px rgba(13, 18, 22, 0.25)
+  }
+}

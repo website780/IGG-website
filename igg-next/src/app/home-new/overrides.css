@@ -1,0 +1,23 @@
+/*
+ * /home-new hand-tuned colours, applied after the generated copy (_gb/gb.css). The copy maps every purple to
+ * the Redington grey-blue at the same brightness; these lines set the accents by eye so text on buttons and
+ * links stays readable. Nothing here can reach the live homepage: every selector needs this page's .gb-page.
+ */
+body:has(.gb-page), .gb-page {
+  --art-glow: #7e9db6;
+  --gold: #4f6f8a;      /* the accent: Redington grey-blue, deep enough for white text on buttons */
+  --gold-2: #e6ecf1;    /* the Redington grey-blue itself (#e6ecf1), for text and lines on dark */
+  --gold-deep: #3c566c; /* hovers, and small accent text on light grounds */
+  --hero-tint: #eef2f6;
+}
+.gb-page { color: var(--text); } /* the base text colour, instead of the lavender one inherited from <body> */
+
+/* page ground: the near-black of the 3D story behind everything (also the overscroll colour) */
+body:has(#story.gb-story) { background: var(--story-ink); }
+
+/* on the dark grounds the main button is the Redington grey-blue itself, with near-black text */
+.gb-story .gb-btn--gold, .gb-hall .gb-btn--gold { background: var(--gold-2); color: var(--story-ink); box-shadow: 0 10px 30px -12px rgba(230, 236, 241, 0.35); }
+.gb-story .gb-btn--gold:hover, .gb-hall .gb-btn--gold:hover { background: #fff; box-shadow: 0 16px 36px -12px rgba(230, 236, 241, 0.5); }
+
+/* loader: the progress bar in the Redington grey-blue on the near-black ground */
+.gb-loader__bar i { background: var(--gold-2); }
