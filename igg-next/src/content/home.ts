@@ -21,7 +21,6 @@ export type Chapter = {
 };
 
 export const HERO = {
-  eyebrow: 'Enterprise IT, elevated by intelligence',
   lines: ['Engineering every', 'layer of the modern'],
   accent: 'enterprise.',
   lede: 'From infrastructure and cloud to cybersecurity, data and AI, bringing every technology capability together.',
@@ -248,53 +247,60 @@ export const STACK_DEFAULT = 6;
 
 export type HallChapter = {
   id: string;
-  /** the large condensed title (set in capitals) */
+  /** the chapter heading, in sentence case */
   title: string;
-  /** the mono line typed out when the chapter arrives */
-  typed: string;
+  /** one plain line under the heading: what it means for the client */
+  sub: string;
   text: string;
+  /** a small caption with proof from a case study (figures as published on the site) */
+  proof?: string;
   /** progress (0..1 through the pinned section) where the chapter takes over; matches scene/hall/DataHall.js */
   start: number;
   link?: { label: string; href: string };
 };
 
-export const HALL: { eyebrow: string; title: string; chapters: HallChapter[] } = {
-  eyebrow: 'The IGG difference',
-  title: 'Inside the Intelligence Layer',
+/*
+ * Plain, specific copy: what the layer does and what it means for the client, with proof from the case
+ * studies where there is some. No fragments, no typed lines.
+ */
+export const HALL: { title: string; chapters: HallChapter[] } = {
+  title: 'The IGG difference',
   chapters: [
     {
       id: 'layer',
-      title: 'Intelligence Layer',
-      typed: 'The layer standard IT doesn’t have',
-      text: 'Where other vendors stop at delivery, IGG adds a proprietary AI overlay, turning standard IT operations into a proactive, insight-driven engine aligned to business outcomes.',
+      title: 'The Intelligence Layer',
+      sub: 'What we add on top of the IT you already run',
+      text: 'Most providers hand over the systems and step back. We keep a layer of AI watching them, connecting what your network, security, cloud and data platforms report so problems are caught early and results are measured against your business goals.',
       start: 0,
     },
     {
       id: 'heal',
-      title: 'Self-Healing',
-      typed: 'Detect. Diagnose. Resolve.',
-      text: 'AI detects, diagnoses and resolves issues autonomously, before users are ever impacted.',
+      title: 'Self-healing',
+      sub: 'Problems fixed before your users notice',
+      text: 'When something starts to fail, the layer finds the cause and fixes it on its own, usually before anyone has to raise a ticket.',
       start: 0.16,
     },
     {
       id: 'secure',
-      title: 'Predictive Security',
-      typed: 'Threats stopped at the edge',
-      text: 'Threats are neutralised before they become incidents, with compliance maintained continuously.',
+      title: 'Predictive security',
+      sub: 'Threats stopped before they become incidents',
+      text: 'Our security operations centre watches around the clock, and suspicious activity is blocked at the edge. Compliance is checked continuously, not once a year before the audit.',
+      proof: 'Under 15 minutes mean time to detect, GCC digital bank',
       start: 0.38,
     },
     {
       id: 'cloud',
-      title: 'Cloud Intelligence',
-      typed: 'Cost. Performance. Risk. Live.',
-      text: 'Real-time cost, performance and risk management, aligned to your business KPIs.',
+      title: 'Cloud intelligence',
+      sub: 'Cloud spend you can see and control',
+      text: 'Cost, performance and risk for every cloud account in one view, measured against your own targets.',
+      proof: '31% lower cloud spend across Azure and AWS, professional services, UAE',
       start: 0.6,
     },
     {
       id: 'core',
-      title: 'Business Outcomes',
-      typed: 'No rip-and-replace. No disruption.',
-      text: 'The layer runs on the IT you already have. Managed IT, security, cloud and data below; KRA-aligned results and CXO reporting above.',
+      title: 'Business outcomes',
+      sub: 'It works with what you already have',
+      text: 'No rip-and-replace and no migration project. The layer sits on your existing managed IT, security, cloud and data, and reports results against the targets your leadership already tracks.',
       start: 0.8,
       link: { label: 'Explore the Intelligence Layer', href: '/intelligence-layer' },
     },

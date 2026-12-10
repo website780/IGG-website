@@ -18,7 +18,7 @@ import { CHAPTERS, HERO, RAIL, SCROLL_CUE } from '@/content/home';
 import { addTicker, TICK } from '@/lib/ticker';
 import { jumpToY, prefersReducedMotion, scrollToY } from '@/lib/scroll';
 import { CHAPTERS as PHASES, LABELS, clamp, range } from '@/scene/timeline';
-import LoaderMark from './LoaderMark';
+import Logo from '@/components/layout/Logo';
 
 type Point = { x: number; y: number; visible: boolean };
 type Vec3 = { set(x: number, y: number, z: number): Vec3 };
@@ -53,7 +53,6 @@ export default function InceptionStory() {
   const storyRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const loaderRef = useRef<HTMLDivElement>(null);
-  const pctRef = useRef<HTMLSpanElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
   const railFillRef = useRef<HTMLDivElement>(null);
   const hudChapterRef = useRef<HTMLSpanElement>(null);
@@ -64,7 +63,6 @@ export default function InceptionStory() {
     const story = storyRef.current!;
     const sticky = stickyRef.current!;
     const loader = loaderRef.current!;
-    const pctEl = pctRef.current!;
     const railFill = railFillRef.current!;
     const hudChapter = hudChapterRef.current!;
     const hudPct = hudPctRef.current!;
@@ -193,9 +191,9 @@ export default function InceptionStory() {
     }
 
     /* ---------- loader ----------
-     * The count follows the real boot stages. Each stage raises a floor; between stages the
-     * target creeps towards a cap so the number never looks stuck. Once the scene is ready the
-     * count runs out to 100 quickly, the mark completes, then the page is revealed. */
+     * The logo with a slim progress bar under it. The bar follows the real boot stages: each stage
+     * raises a floor; between stages the target creeps towards a cap so it never looks stuck. Once
+     * the scene is ready it runs out to full quickly, then the page is revealed. */
     let shown = 1;
     let target = 1;
     let cap = 34;
@@ -219,7 +217,6 @@ export default function InceptionStory() {
       const n = Math.max(1, Math.min(100, Math.round(shown)));
       if (n !== lastCount) {
         lastCount = n;
-        pctEl.textContent = String(n);
         loader.style.setProperty('--p', (n / 100).toFixed(2));
       }
       if (finishing && n >= 100) {
@@ -368,8 +365,8 @@ export default function InceptionStory() {
   return (
     <>
       <div className="loader" ref={loaderRef} aria-hidden="true">
-        <LoaderMark />
-        <span className="loader__count" ref={pctRef}>1</span>
+        <Logo className="loader__logo" variant="on-dark" height={52} decorative />
+        <span className="loader__bar"><i /></span>
       </div>
 
       <section
@@ -407,7 +404,6 @@ export default function InceptionStory() {
           </div>
 
           <div className="hero" data-in={HERO.in} data-out={HERO.out}>
-            <p className="eyebrow">{HERO.eyebrow}</p>
             <h1 className="hero__title">
               {HERO.lines.map((t) => <span className="line" key={t}><span>{t}</span></span>)}
               <span className="line"><span><em>{HERO.accent}</em></span></span>

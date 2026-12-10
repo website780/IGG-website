@@ -18,7 +18,7 @@ export default function HomePage() {
     <>
       {/* without JavaScript: no loader, no 3D, all copy visible */}
       <noscript>
-        <style>{`.loader{display:none}.hero__title .line>span,.hero .eyebrow,.hero__lede,.hero__actions,.reveal{opacity:1;transform:none}.hall{height:auto}.hall__stage{position:relative;height:auto}.hall__chapters{position:relative;display:grid;gap:56px;padding-block:24px 64px}.hall__chap{position:relative;opacity:1;visibility:visible;transform:none}.hall__typed span{width:auto}.hall__foot{display:none}`}</style>
+        <style>{`.loader{display:none}.hero__title .line>span,.hero .eyebrow,.hero__lede,.hero__actions,.reveal{opacity:1;transform:none}.hall{height:auto}.hall__stage{position:relative;height:auto}.hall__chapters{position:relative;display:grid;gap:56px;padding-block:24px 64px}.hall__chap{position:relative;opacity:1;visibility:visible;transform:none}.hall__foot{display:none}`}</style>
       </noscript>
       <InceptionStory />
       <Partners />

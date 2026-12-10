@@ -30,7 +30,6 @@ type HallApi = {
   dispose(): void;
 };
 
-type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 // requestIdleCallback where available (not in Safari)
@@ -82,7 +81,7 @@ export default function DataHall() {
       active = idx;
       chaps.forEach((el, i) => el.classList.toggle('is-on', i === idx));
       ticks.forEach((el, i) => el.classList.toggle('is-on', i <= idx));
-      num.textContent = String(idx + 1).padStart(2, '0');
+      num.textContent = String(idx + 1);
     }
     setChapter(0);
 
@@ -232,21 +231,18 @@ export default function DataHall() {
         {/* the WebGL canvas is inserted here once the 3D chunk has loaded */}
         <div className="hall__shade" aria-hidden="true" />
         <header className="hall__hud wrap">
-          <div>
-            <p className="eyebrow">{HALL.eyebrow}</p>
-            <h2 id="hall-title" className="hall__label">{HALL.title}</h2>
-          </div>
+          <h2 id="hall-title" className="hall__label">{HALL.title}</h2>
           <p className="hall__count" aria-hidden="true">
-            <span className="hall__num">01</span>
-            <span> / {String(n).padStart(2, '0')}</span>
+            <span className="hall__num">1</span> of {n}
           </p>
         </header>
         <div className="hall__chapters wrap">
           {HALL.chapters.map((c) => (
-            <article className="hall__chap" key={c.id} style={{ '--n': c.typed.length } as Vars}>
+            <article className="hall__chap" key={c.id}>
               <h3 className="hall__title">{c.title}</h3>
-              <p className="hall__typed"><span>{c.typed}</span></p>
+              <p className="hall__sub">{c.sub}</p>
               <p className="hall__text">{c.text}</p>
+              {c.proof && <p className="hall__proof">{c.proof}</p>}
               {c.link && <LineLink className="line-link--gold" href={c.link.href}>{c.link.label}</LineLink>}
             </article>
           ))}
