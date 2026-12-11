@@ -1,0 +1,69 @@
+/*
+ * /home-light: the shared header and footer, restyled only while this page is on screen (every selector needs
+ * body:has(.lt-page), so no other page is touched). The page is light from top to bottom, so the header is
+ * always in its light state: clear over the hero, white glass once the page scrolls. The footer stays a dark
+ * slate band, because it carries the client's logo in its on-dark version (white wordmark).
+ */
+body:has(.lt-page) {
+  --story-ink: #e6ecf1;
+  --hall-ink: #e6ecf1;
+  --foot-ink: #18212a;
+  --navy: #1d2a35;
+  --navy-2: #17212a;
+  --gold: #345f80;
+  --gold-2: #9cc1de;
+  --gold-deep: #24465f;
+  --tint: #e6ecf1;
+  --text: #0e151b;
+  --muted: #55616b;
+  --muted-2: #7d8891;
+  --dark-text: #0e151b;
+  --dark-muted: #55616b;
+  --line: rgba(14, 21, 27, 0.1);
+  --line-dark: rgba(14, 21, 27, 0.1);
+  background: #e6ecf1; /* also the overscroll colour above the hero */
+}
+
+/* "Talk to us": the page's main button, near-black ink that turns steel blue on hover */
+body:has(.lt-page) .btn--gold { background: #0e151b; color: #fff; box-shadow: none; }
+body:has(.lt-page) .btn--gold:hover { background: #345f80; }
+
+/* the bar: clear over the hero at the very top, then white glass */
+body:has(.lt-page) .nav.is-solid:not(.is-scrolled, .is-open) { background: transparent; border-color: transparent; }
+body:has(.lt-page) .nav.is-scrolled,
+body:has(.lt-page) .nav.is-light.is-scrolled { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px) saturate(1.6); border-color: rgba(14, 21, 27, 0.08); color: var(--dark-text); }
+body:has(.lt-page) .nav .nav__logo-light { opacity: 0; }
+body:has(.lt-page) .nav .nav__logo-dark { opacity: 1; }
+body:has(.lt-page) .nav .nav__item { color: rgba(14, 21, 27, 0.74); }
+body:has(.lt-page) .nav .nav__item:hover,
+body:has(.lt-page) .nav .nav__item[aria-expanded="true"] { color: #0e151b; }
+body:has(.lt-page) .nav .nav__burger { color: #0e151b; }
+
+/* the menus: white panel, grey-blue hover */
+body:has(.lt-page) .menu__bg { background: #fff; box-shadow: 0 50px 100px -20px rgba(14, 21, 27, 0.22), 0 30px 60px -30px rgba(14, 21, 27, 0.25), 0 0 0 1px rgba(14, 21, 27, 0.06); }
+body:has(.lt-page) .menu__links a:hover, body:has(.lt-page) .menu__links a:focus-visible { background: #eef2f6; }
+body:has(.lt-page) .menu__links strong { color: #0e151b; }
+body:has(.lt-page) .menu__links span { color: #55616b; }
+
+/* footer: dark slate, light text, the grey-blue for hovers */
+body:has(.lt-page) .footer { --text: #eef2f5; --muted: #a4afb8; --muted-2: #7f8a93; --line: rgba(255, 255, 255, 0.09); color: var(--text); background: var(--foot-ink); border-top: 0; }
+body:has(.lt-page) .footer__top { border-bottom: 1px solid var(--line); }
+body:has(.lt-page) .footer__brand p { color: var(--text); }
+body:has(.lt-page) .footer__brand address { color: var(--muted); }
+body:has(.lt-page) .footer__title { color: var(--text); }
+body:has(.lt-page) .footer__link { color: rgba(238, 242, 245, 0.76); }
+body:has(.lt-page) .footer__link:hover, body:has(.lt-page) .footer__link:focus-visible { color: #e6ecf1; }
+body:has(.lt-page) .footer__cert { color: var(--text); }
+body:has(.lt-page) .footer__cert span { color: rgba(238, 242, 245, 0.76); }
+body:has(.lt-page) .footer__cert:hover, body:has(.lt-page) .footer__cert:hover span { color: #e6ecf1; }
+body:has(.lt-page) .footer__social { border: 1px solid rgba(255, 255, 255, 0.18); color: var(--text); }
+body:has(.lt-page) .footer__social:hover { border-color: #e6ecf1; color: #e6ecf1; }
+body:has(.lt-page) .footer__bottom { color: var(--muted-2); }
+body:has(.lt-page) .footer__bottom .footer__link { color: var(--muted-2); }
+body:has(.lt-page) .footer__bottom .footer__link:hover { color: var(--text); }
+
+@media (max-width: 900px) {
+  body:has(.lt-page) .nav.is-open { background: #fff; border-color: rgba(14, 21, 27, 0.08); color: #0e151b; box-shadow: 0 24px 48px -28px rgba(14, 21, 27, 0.25); }
+  body:has(.lt-page) .nav__mobile a { border-bottom: 1px solid rgba(14, 21, 27, 0.08); color: #0e151b; }
+  body:has(.lt-page) .nav__mobile .btn { color: #fff; }
+}

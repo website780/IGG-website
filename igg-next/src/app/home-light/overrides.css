@@ -1,0 +1,21 @@
+/*
+ * /home-light hand-tuned touches, applied after the page styles (_lt/lt.css) and the header/footer styles
+ * (_lt/chrome.css). Every selector needs this page's .lt-page, so nothing here can reach / or /home-new.
+ */
+.lt-page { color: var(--text); background: #e6ecf1; }
+
+/* the loader: the colour logo over the grey-blue, an ink progress bar */
+.lt-loader { background: #e6ecf1; }
+.lt-loader__bar i { background: #0e151b; }
+
+/* on the light story and hall the secondary button is white glass with ink text */
+.lt-story .lt-btn--ghost, .lt-hall .lt-btn--ghost { background: rgba(255, 255, 255, 0.6); border-color: rgba(14, 21, 27, 0.16); color: #0e151b; }
+.lt-story .lt-btn--ghost:hover, .lt-hall .lt-btn--ghost:hover { background: #fff; border-color: #0e151b; }
+
+/* service cards sit on the grey-blue, so they get a soft lift instead of a hairline alone */
+.lt-section--tint .lt-bento__card { border-color: rgba(14, 21, 27, 0.06); box-shadow: 0 1px 2px rgba(14, 21, 27, 0.04); }
+.lt-section--tint .lt-bento__card:hover { box-shadow: 0 30px 60px -34px rgba(14, 21, 27, 0.35); }
+.lt-section--tint .lt-bento__go { background: #eef2f6; }
+
+/* the about photo strip and the why board read cleaner with a hairline on the grey-blue */
+.lt-section--tint .lt-about__photo { box-shadow: 0 0 0 1px rgba(14, 21, 27, 0.06); }

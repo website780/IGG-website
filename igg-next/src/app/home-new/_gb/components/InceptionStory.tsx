@@ -405,7 +405,7 @@ export default function InceptionStory() {
 
           <div className="gb-hero" data-in={HERO.in} data-out={HERO.out}>
             <h1 className="gb-hero__title">
-              {HERO.lines.map((t) => <span className="gb-line" key={t}><span>{t}</span></span>)}
+              {HERO.lines.map((t) => <span className="gb-line" key={t}><span>{t}</span>{' '}</span>)}
               <span className="gb-line"><span><em>{HERO.accent}</em></span></span>
             </h1>
             <p className="gb-hero__lede">{HERO.lede}</p>
