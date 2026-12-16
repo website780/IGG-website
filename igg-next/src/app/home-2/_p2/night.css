@@ -1,0 +1,171 @@
+/* =========================================================
+   /home-2: "The IGG difference" as one night at your company (components/Night.tsx, scene/night).
+   The copy and the links under it use the p2-rib styles in p2.css. Night.ts sets --night and --morning (0 to 1)
+   on the stage and measures the lanes, so their sizes here are the only ones.
+   ========================================================= */
+
+.p2-night { --left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); background: #f7ece9; }
+.p2-night .p2-rib__stage { --night: 0; --morning: 0; background: linear-gradient(180deg, #f3eefa 0%, #f6eaf0 52%, #fbe6dc 100%); }
+.p2-night__light { position: absolute; inset: 0; pointer-events: none; }
+.p2-night__light.is-night { opacity: var(--night); background: linear-gradient(180deg, #d3d2f1 0%, #dedaf5 55%, #e9e3f8 100%); }
+.p2-night__light.is-morning { opacity: var(--morning); background: linear-gradient(180deg, #f3eefa 0%, #fbf2ee 58%, #fceee3 100%); }
+
+.p2-night__scene {
+  --lane: 74px; --gap: 8px; --clock: clamp(64px, 6.6vw, 104px); --ok: #1c7349; --alert: #9a5400; --bad: #b3262d;
+  position: absolute; z-index: 1; left: calc(var(--left) + min(440px, 34vw) + clamp(28px, 4vw, 72px)); right: 0; top: 84px; bottom: 84px; color: var(--dark-text);
+  display: flex; flex-direction: column; justify-content: center; visibility: hidden; pointer-events: none; user-select: none;
+}
+.p2-night.p2-is-ready .p2-night__scene { visibility: visible; }
+
+/* the sky over the lanes: the clock, and the sun and moon that set behind the first lane */
+.p2-night__sky { position: relative; flex: 0 1 230px; min-height: 130px; overflow: hidden; }
+.p2-night__sun, .p2-night__moon { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; }
+.p2-night__sun { background: #f6b98a; }
+.p2-night__moon { left: -36px; top: -36px; width: 72px; height: 72px; background: #fff; box-shadow: inset -12px -8px 0 #efecfb; }
+.p2-night__clock { --h: calc(var(--clock) * 0.9 + 36px); position: relative; height: var(--h); margin: calc(-20px - var(--h)) 0 20px; }
+.p2-night__clock b { display: block; font-family: var(--f-display); font-size: var(--clock); font-weight: 800; line-height: 0.9; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.p2-night__clock span { display: block; margin-top: 10px; font-size: 16px; font-weight: 500; color: var(--dark-muted); font-variant-numeric: tabular-nums; }
+
+/* the lanes run off the right edge of the screen: the future */
+.p2-night__board { position: relative; flex: none; padding-top: 26px; }
+.p2-night__hours { position: absolute; top: 0; right: 0; height: 26px; overflow: hidden; }
+.p2-night__hours span { position: absolute; top: 2px; translate: -50% 0; font-size: 12.5px; font-weight: 500; color: var(--dark-muted); font-variant-numeric: tabular-nums; }
+.p2-night__strip { position: absolute; left: 0; top: 0; will-change: transform; }
+.p2-night__lane { height: var(--lane); margin-bottom: var(--gap); border-radius: 14px 0 0 14px; background: rgba(255, 255, 255, 0.78); }
+.p2-night__lane p { display: flex; align-items: center; gap: 9px; width: 152px; height: 100%; padding-left: 16px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.p2-night__lane p b { font-weight: inherit; }
+.p2-night__lane .p2-desk__icon { width: 19px; height: 19px; color: var(--gold); }
+.p2-night__lane.is-layer { height: calc(var(--lane) * 0.76); margin: 0; background: var(--gold-deep); color: #fff; }
+.p2-night__lane.is-layer p { font-size: 13px; }
+.p2-night__lane.is-layer .p2-desk__icon { width: 17px; height: 17px; color: #fff; }
+.p2-night__lane.is-layer p { gap: 7px; padding-left: 12px; }
+.p2-night__lane.is-layer { position: relative; }
+.p2-night__lane em { position: absolute; right: 24px; top: 50%; translate: 0 -50%; font-style: normal; font-size: 13px; color: #ecdffb; }
+
+.p2-night__past { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+/* time fades out towards the names instead of being cut off */
+.p2-night__past, .p2-night__hours { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px); mask-image: linear-gradient(90deg, transparent, #000 32px); }
+.p2-night__graph { position: absolute; top: 0; display: block; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.p2-night__graph .is-fill { fill: rgba(147, 84, 205, 0.13); }
+.p2-night__graph .is-line { stroke: var(--gold); stroke-width: 2.4; }
+.p2-night__graph .is-line.is-alert { stroke: #d8862c; stroke-width: 3.4; }
+.p2-night__graph .is-bars { stroke: #b993df; }
+.p2-night__graph .is-bars.is-bad { stroke: #cf3a42; }
+.p2-night__graph .is-block { stroke: var(--ok); stroke-width: 4; stroke-linecap: round; }
+.p2-night__graph .is-saved { fill: rgba(46, 143, 95, 0.16); }
+.p2-night__graph .is-was { stroke: #2e8f5f; stroke-width: 1.6; stroke-dasharray: 5 5; }
+.p2-night__graph .is-link { stroke: rgba(125, 67, 184, 0.34); stroke-width: 1.5; stroke-dasharray: 1; }
+.p2-night__graph .is-link.is-strong { stroke: var(--gold-deep); stroke-width: 2.4; }
+
+.p2-night__job { position: absolute; height: calc(var(--lane) * 0.46); translate: 0 -50%; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 9px; overflow: hidden; background: #e9dcf7; font-size: 13px; font-weight: 500; white-space: nowrap; color: #4a2770; }
+.p2-night__job .p2-desk__icon { width: 15px; height: 15px; stroke-width: 2.2; color: var(--ok); opacity: 0; transition: opacity 0.3s; }
+.p2-night__job.is-done .p2-desk__icon { opacity: 1; }
+.p2-night__note { position: absolute; translate: -100% -50%; scale: 0.9; transform-origin: 100% 50%; padding: 5px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; color: #fff; background: var(--alert); opacity: 0; transition: opacity 0.25s, scale 0.45s var(--ease), background 0.3s; }
+.p2-night__note.is-in { opacity: 1; scale: 1; }
+.p2-night__note[data-tone="ok"] { background: var(--ok); }
+.p2-night__note[data-tone="bad"] { background: var(--bad); }
+.p2-night__note.is-layer { padding: 0 10px 0 0; background: none; }
+
+.p2-night__now { position: absolute; top: 20px; bottom: 0; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--navy); }
+.p2-night__head { position: absolute; left: -4px; top: -25px; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--navy); background: #fff; }
+.p2-night__head.is-alert { border-color: #d8862c; }
+
+/* what is waiting in the morning */
+.p2-night__report { --rise: 0px; position: absolute; right: clamp(24px, 3vw, 48px); top: 50%; width: min(372px, 74%); translate: 0 calc(-50% + 34px + var(--rise)); padding: 24px 26px 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(50, 22, 68, 0.06), 0 40px 70px -34px rgba(50, 22, 68, 0.5); visibility: hidden; }
+.p2-night__report > p:first-child b { display: block; font-family: var(--f-display); font-size: 27px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.p2-night__report > p:first-child span { display: block; margin-top: 6px; font-size: 14.5px; color: var(--dark-muted); }
+.p2-night__report ul { margin: 16px 0 0; }
+.p2-night__report li { display: grid; grid-template-columns: 54px 1fr; padding: 11px 0; border-top: 1px solid var(--line-dark); font-size: 15px; font-weight: 500; line-height: 1.35; }
+.p2-night__report time { color: var(--dark-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.p2-night__report li b { display: block; font-weight: 600; color: var(--ok); }
+.p2-night__ready { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 11px 14px; border-radius: 11px; background: #e6f4ec; font-size: 15px; font-weight: 600; color: var(--ok); }
+.p2-night__ready .p2-desk__icon { width: 17px; height: 17px; stroke-width: 2.2; }
+.p2-night__report [data-at] { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.5s var(--ease); }
+.p2-night__report [data-at].is-in { opacity: 1; transform: none; }
+
+/* tall, short or narrower landscape screens */
+@media (min-height: 920px) and (min-width: 1400px) { .p2-night__scene { --lane: 90px; --gap: 9px; } .p2-night__lane p { font-size: 15px; } .p2-night__note { font-size: 14.5px; } .p2-night__job { font-size: 14px; } }
+@media (max-height: 740px) { .p2-night__scene { --lane: 58px; --gap: 6px; } }
+@media (max-width: 1180px) { .p2-night__lane p { width: 136px; padding-left: 12px; font-size: 13px; } .p2-night__lane.is-layer p { font-size: 12px; padding-left: 10px; gap: 5px; } }
+
+/* phones and tablets held upright: the scene above, the copy below */
+@media (max-width: 900px) and (max-aspect-ratio: 11/10) {
+  .p2-night__scene { --lane: clamp(34px, 5.2vh, 60px); --gap: 4px; --clock: clamp(42px, 6vh, 72px); left: 16px; top: 76px; bottom: 50%; }
+  .p2-night__sky { flex: 1 1 60px; min-height: 60px; }
+  .p2-night__clock { --h: calc(var(--clock) * 0.9 + 22px); margin: calc(-6px - var(--h)) 0 6px; }
+  .p2-night__clock span { margin-top: 4px; font-size: 13.5px; }
+  .p2-night__sun { left: -26px; top: -26px; width: 52px; height: 52px; }
+  .p2-night__moon { left: -22px; top: -22px; width: 44px; height: 44px; box-shadow: inset -7px -5px 0 #efecfb; }
+  .p2-night__lane { border-radius: 10px 0 0 10px; }
+  .p2-night__lane p { width: 38px; padding: 0 0 0 10px; }
+  .p2-night__lane p b { display: none; }
+  .p2-night__lane.is-layer p { padding-left: 10px; }
+  .p2-night__lane em { right: 12px; font-size: 11.5px; }
+  .p2-night__lane em span { display: none; }
+  .p2-night__note { padding: 3px 7px; border-radius: 6px; font-size: 11.5px; }
+  .p2-night__job { padding: 0 8px; border-radius: 7px; font-size: 11.5px; }
+  .p2-night__hours span { font-size: 11.5px; }
+  .p2-night__graph .is-line { stroke-width: 2; }
+  .p2-night__head { width: 8px; height: 8px; left: -3px; top: -24px; border-width: 2px; }
+  .p2-night__report { right: 16px; width: min(330px, calc(100% - 46px)); padding: 14px 18px 13px; top: auto; bottom: -6px; translate: 0 var(--rise); }
+  .p2-night__report > p:first-child b { font-size: 21px; }
+  .p2-night__report > p:first-child span { margin-top: 3px; font-size: 13px; }
+  .p2-night__report ul { margin-top: 10px; }
+  .p2-night__report li { grid-template-columns: 46px 1fr; padding: 7px 0; font-size: 13.5px; }
+  .p2-night__ready { margin-top: 4px; padding: 8px 11px; font-size: 13.5px; }
+}
+
+/* short phones: lower rows and a smaller clock, because the copy under it needs more */
+@container stage (max-width: 900px) and (max-aspect-ratio: 11/10) and (max-height: 740px) {
+  .p2-night__scene { --lane: clamp(21px, 4.2vh, 34px); --gap: 3px; --clock: 34px; top: 80px; bottom: 258px; }
+  .p2-night__sky { flex: 1 1 56px; min-height: 56px; }
+  .p2-night__clock span { margin-top: 2px; font-size: 12.5px; }
+  .p2-night__note { padding: 2px 6px; font-size: 11px; }
+  .p2-night__report { padding: 10px 14px; }
+  .p2-night__report > p:first-child b { font-size: 18px; }
+  .p2-night__report ul { margin-top: 4px; }
+  .p2-night__report li { padding: 4px 0; font-size: 12.5px; }
+  .p2-night__ready { margin-top: 2px; padding: 6px 10px; font-size: 12.5px; }
+}
+@container stage (max-width: 345px) and (max-height: 740px) {
+  .p2-night__scene { --lane: 21px; bottom: 286px; }
+}
+
+/* tablets held upright have room for the names and a taller scene */
+@media (min-width: 600px) and (max-width: 900px) and (max-aspect-ratio: 11/10) {
+  .p2-night__scene { --lane: 7vh; --gap: 7px; --clock: 84px; left: var(--gutter); bottom: 37%; }
+  .p2-night .p2-rib__copy { top: 66%; }
+  .p2-night__clock span { font-size: 15.5px; margin-top: 8px; }
+  .p2-night__clock { --h: calc(var(--clock) * 0.9 + 32px); margin: calc(-14px - var(--h)) 0 14px; }
+  .p2-night__lane p { width: 148px; padding-left: 14px; }
+  .p2-night__lane.is-layer p { padding-left: 11px; }
+  .p2-night__lane p b { display: inline; }
+  .p2-night__note { padding: 5px 10px; font-size: 13.5px; }
+  .p2-night__job { padding: 0 12px; font-size: 13px; }
+  .p2-night__report { right: 28px; width: 350px; bottom: 24px; padding: 22px 24px 18px; }
+}
+
+/* phones held sideways */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  .p2-night__scene { --lane: 40px; --gap: 4px; --clock: 40px; left: calc(var(--left) + 42vw + 22px); top: 14px; bottom: 14px; }
+  .p2-night__sky { flex: 0 1 90px; min-height: 60px; }
+  .p2-night__clock { --h: 56px; margin: calc(-6px - var(--h)) 0 6px; }
+  .p2-night__clock span { margin-top: 3px; font-size: 13px; }
+  .p2-night__sun { left: -24px; top: -24px; width: 48px; height: 48px; }
+  .p2-night__moon { left: -20px; top: -20px; width: 40px; height: 40px; box-shadow: inset -7px -4px 0 #efecfb; }
+  .p2-night__lane p { width: 38px; padding: 0 0 0 10px; }
+  .p2-night__lane p b { display: none; }
+  .p2-night__note { padding: 3px 7px; font-size: 11.5px; }
+  .p2-night__job { padding: 0 8px; font-size: 11.5px; }
+  .p2-night__hours span { font-size: 11.5px; }
+  .p2-night__report { right: 18px; width: min(320px, calc(100% - 30px)); padding: 14px 16px 12px; top: auto; bottom: 0; translate: 0 var(--rise); }
+  .p2-night__report > p:first-child b { font-size: 19px; }
+  .p2-night__report > p:first-child span { margin-top: 2px; font-size: 13px; }
+  .p2-night__report ul { margin-top: 8px; }
+  .p2-night__report li { grid-template-columns: 46px 1fr; padding: 6px 0; font-size: 13px; }
+  .p2-night__ready { margin-top: 2px; padding: 7px 10px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p2-night__note, .p2-night__job .p2-desk__icon, .p2-night__report [data-at] { transition: none; }
+}
