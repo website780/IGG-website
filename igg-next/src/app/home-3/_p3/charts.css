@@ -1,0 +1,63 @@
+/* =========================================================
+   /home-3: the charts in the opening story (components/Charts.tsx, scene/charts)
+   The marks are drawn on a canvas; the scenes move the words into place with transforms.
+   ========================================================= */
+
+.p3-chart { position: absolute; inset: 0; z-index: 1; pointer-events: none; user-select: none; color: var(--dark-text); visibility: hidden; }
+.p3-flow.p3-is-ready .p3-chart { visibility: visible; }
+.p3-chart__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* the space beside the copy */
+.p3-chart__area { position: absolute; top: 108px; bottom: 84px; left: 46%; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); visibility: hidden; }
+
+/* the words on each chart */
+.p3-chart__set { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.p3-chart__set > * { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--dark-muted); opacity: var(--dim, 1); will-change: transform; }
+.p3-chart__set > b { font-weight: 600; color: var(--dark-text); font-variant-numeric: tabular-nums; }
+.p3-chart__set > [data-a="right"] { translate: -100% 0; }
+.p3-chart__set > [data-a="center"] { translate: -50% 0; }
+.p3-chart__set > [data-a="middle"] { translate: 0 -50%; }
+.p3-chart__set > [data-a="middle-right"] { translate: -100% -50%; }
+.p3-chart__set > [data-a="above"] { translate: 0 -100%; }
+.p3-chart__set > [data-a="above-center"] { translate: -50% -100%; }
+
+.p3-chart__set > .p3-chart__title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--dark-text); }
+.p3-chart__set > .p3-chart__example { color: #75637f; }
+.p3-chart__set > .p3-chart__tick { font-size: 13px; font-variant-numeric: tabular-nums; }
+.p3-chart__set > .p3-chart__today { font-size: 13px; font-weight: 600; color: var(--dark-text); }
+.p3-chart__set > .p3-chart__status { font-size: 15px; font-weight: 600; color: #8a4a00; }
+.p3-chart__set > .p3-chart__status[data-tone="ok"], .p3-chart__set > .p3-chart__note { color: #1c7349; }
+.p3-chart__set > .p3-chart__status[data-tone="bad"] { color: #a8232b; }
+
+/* what the colours mean */
+.p3-chart__set > .p3-chart__key { display: flex; gap: 18px; font-size: 13.5px; }
+.p3-chart__key span { display: flex; align-items: center; gap: 7px; opacity: var(--dim, 1); }
+.p3-chart__key i { width: 10px; height: 10px; background: #a370db; }
+.p3-chart__key i[data-look="pale"] { background: #d5c2ee; }
+.p3-chart__key i[data-look="line"] { width: 16px; height: 2px; background: #321644; }
+
+@media (max-width: 1100px) {
+  .p3-chart__area { left: 45%; }
+}
+@media (max-width: 900px) and (max-aspect-ratio: 11/10) {
+  .p3-chart__area { left: var(--gutter); right: var(--gutter); top: 88px; bottom: 50%; }
+  .p3-chart__set > * { font-size: 12px; line-height: 16px; }
+  .p3-chart__set > .p3-chart__title { font-size: 13.5px; }
+  .p3-chart__set > .p3-chart__status { font-size: 13px; }
+  .p3-chart__set > .p3-chart__tick, .p3-chart__set > .p3-chart__today { font-size: 11.5px; }
+  .p3-chart__set > .p3-chart__key { gap: 12px; font-size: 11.5px; }
+  .p3-chart__key span { gap: 5px; }
+  .p3-chart__key i { width: 8px; height: 8px; }
+  .p3-chart__key i[data-look="line"] { width: 12px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  .p3-chart__area { top: 54px; bottom: 52px; left: 49%; }
+  .p3-chart__set > * { font-size: 11.5px; line-height: 14px; }
+  .p3-chart__set > .p3-chart__title { font-size: 12.5px; }
+  .p3-chart__set > .p3-chart__status { font-size: 12px; }
+  .p3-chart__set > .p3-chart__tick, .p3-chart__set > .p3-chart__today { font-size: 11px; }
+  .p3-chart__set > .p3-chart__key { gap: 12px; font-size: 11px; }
+  .p3-chart__key span { gap: 5px; }
+  .p3-chart__key i { width: 8px; height: 8px; }
+  .p3-chart__key i[data-look="line"] { width: 12px; }
+}

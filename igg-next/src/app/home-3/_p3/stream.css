@@ -1,0 +1,46 @@
+/* =========================================================
+   /home-3: the flow in "The IGG difference" (components/Difference.tsx, scene/stream)
+   The lines are drawn on a canvas; Stream.js moves the words into place with transforms.
+   ========================================================= */
+
+.p3-stream { position: absolute; inset: 0; z-index: 1; pointer-events: none; user-select: none; color: var(--dark-text); opacity: 0; transition: opacity 0.6s; }
+.p3-rib.p3-is-ready .p3-stream { opacity: 1; }
+.p3-stream canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the space beside the copy */
+.p3-stream__area { position: absolute; top: 108px; bottom: 84px; left: 45%; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); visibility: hidden; }
+
+.p3-stream > b, .p3-stream > p { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; font-size: 14.5px; line-height: 20px; font-weight: 600; opacity: var(--o, 0); will-change: transform; }
+.p3-stream > .p3-stream__service, .p3-stream > .p3-stream__result { translate: 0 -50%; }
+.p3-stream__result b { font-weight: 600; }
+/* each result against its target: the bar fills up to and past the mark */
+.p3-stream__result span { position: absolute; left: 0; top: 100%; display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 13px; line-height: 16px; font-weight: 500; color: #1c7349; opacity: var(--hit, 0); }
+.p3-stream__result i { position: relative; width: 64px; height: 4px; background: linear-gradient(#8f4fcb, #8f4fcb) 0 0 / calc(var(--hit, 0) * 88%) 100% no-repeat #ddcdf2; }
+.p3-stream__result i::after { content: ''; position: absolute; left: 78%; top: -4px; width: 1.5px; height: 12px; background: #321644; }
+.p3-stream > .p3-stream__layer { translate: -50% -100%; font-size: 15px; }
+.p3-stream > .p3-stream__event { width: 104px; white-space: normal; font-size: 13.5px; line-height: 17px; }
+.p3-stream__event[data-tone="alert"] { color: #8a4a00; }
+.p3-stream__event[data-tone="bad"] { color: #a8232b; }
+.p3-stream__event[data-tone="ok"] { color: #1c7349; }
+.p3-stream > .p3-stream__example { translate: -100% 0; font-size: 14px; font-weight: 400; color: #75637f; }
+
+/* small screens: names over and under the lines, what happens underneath */
+.p3-stream.is-small > b, .p3-stream.is-small > p { font-size: 12px; line-height: 14px; }
+.p3-stream.is-small > .p3-stream__service { translate: none; }
+.p3-stream.is-small > .p3-stream__result { translate: -100% 0; }
+.p3-stream.is-small .p3-stream__result span { display: none; }
+.p3-stream.is-small > .p3-stream__event { translate: -50% 0; width: auto; white-space: nowrap; font-size: 13px; line-height: 16px; }
+.p3-stream.is-small > .p3-stream__example { display: none; }
+
+@media (max-width: 900px) and (max-aspect-ratio: 11/10) {
+  .p3-stream__area { left: var(--gutter); right: var(--gutter); top: 84px; bottom: 50%; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  .p3-stream__area { top: 78px; bottom: 14px; left: 50%; }
+}
+/* short phones: less height for the flow, because the copy under it needs more */
+@container stage (max-width: 900px) and (max-aspect-ratio: 11/10) and (max-height: 740px) {
+  .p3-stream__area { top: 78px; bottom: 45%; }
+}
+@container stage (max-width: 345px) and (max-height: 740px) {
+  .p3-stream__area { bottom: 54%; }
+}
