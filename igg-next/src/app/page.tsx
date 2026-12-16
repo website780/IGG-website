@@ -9,6 +9,7 @@ import Cta from '@/components/home/Cta';
 import type { Viewport } from 'next';
 import '@/styles/flow.css';
 import '@/styles/ribbon.css';
+import '@/styles/service-cards.css';
 
 // the homepage opens on the light 3D story, so the phone browser bar matches it here
 export const viewport: Viewport = {

@@ -240,6 +240,57 @@ export const heroServices: Photo = {
   ],
 };
 
+export const serviceCloud: Photo = {
+  width: 1375,
+  height: 1467,
+  srcs: [
+    [480, '/img/service-cloud-480.bd117a4559.webp'],
+    [720, '/img/service-cloud-720.8c6c3334e3.webp'],
+    [960, '/img/service-cloud-960.880939ff90.webp'],
+    [1280, '/img/service-cloud-1280.3db3b33e81.webp'],
+    [1375, '/img/service-cloud-1375.6cff5cc693.webp'],
+  ],
+};
+
+export const serviceData: Photo = {
+  width: 2000,
+  height: 1125,
+  srcs: [
+    [480, '/img/service-data-480.52efa3c46e.webp'],
+    [720, '/img/service-data-720.ac4e189572.webp'],
+    [960, '/img/service-data-960.3cf8e97804.webp'],
+    [1280, '/img/service-data-1280.a9b19d4e7a.webp'],
+    [1640, '/img/service-data-1640.cc8227bf9a.webp'],
+    [2000, '/img/service-data-2000.c701f21365.webp'],
+  ],
+};
+
+export const serviceManaged: Photo = {
+  width: 2000,
+  height: 1334,
+  srcs: [
+    [480, '/img/service-managed-480.ace3a44f2b.webp'],
+    [720, '/img/service-managed-720.7ea8c58480.webp'],
+    [960, '/img/service-managed-960.9c6a6482b1.webp'],
+    [1280, '/img/service-managed-1280.d7ba4fdbb1.webp'],
+    [1640, '/img/service-managed-1640.f46aad4ba9.webp'],
+    [2000, '/img/service-managed-2000.f1452baf4f.webp'],
+  ],
+};
+
+export const serviceSecurity: Photo = {
+  width: 2000,
+  height: 1334,
+  srcs: [
+    [480, '/img/service-security-480.fce0de4ec3.webp'],
+    [720, '/img/service-security-720.87d55ee707.webp'],
+    [960, '/img/service-security-960.cfc5b346cf.webp'],
+    [1280, '/img/service-security-1280.14b5271c7d.webp'],
+    [1640, '/img/service-security-1640.9f4889f90c.webp'],
+    [2000, '/img/service-security-2000.3ec184126f.webp'],
+  ],
+};
+
 export const homeOfficeDubai: Photo = {
   width: 2000,
   height: 1356,

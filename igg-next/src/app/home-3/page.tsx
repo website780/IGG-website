@@ -10,6 +10,7 @@ import type { Metadata, Viewport } from 'next';
 import './_p3/p3.css';
 import './_p3/charts.css';
 import './_p3/stream.css';
+import './_p3/service-cards.css';
 
 /*
  * /home-3: one of the homepages for the client to choose from. Same sections, words and light colours as /, with

@@ -1,28 +1,20 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import Photo from '@/components/Photo';
 import LineLink from './LineLink';
-import { PILLARS, SERVICES } from '../content';
-import ServiceArt from './ServiceArt';
+import { PILLARS, SERVICES, type PillarId } from '../content';
+import { SERVICE_PHOTOS } from '../service-photos';
+
+/* how wide each photo is drawn: the cards are taller than a photo of their width would be, so the narrow ones
+   (and every card on a phone) are cropped at the sides and need a file wider than the card */
+const WIDE = '(max-width: 600px) 600px, (max-width: 900px) 100vw, 800px';
+const NARROW = '(max-width: 600px) 600px, 660px';
+const SIZES: Record<PillarId, string> = { managed: WIDE, security: NARROW, cloud: NARROW, data: WIDE };
 
 /*
- * The four service pillars as a grid of cards in two sizes, each with a product-style visual of the
- * work behind it. Wide cards sit at opposite corners so the grid reads as a balanced block.
- * The looping parts of the visuals run only while the grid is on screen.
+ * The four service pillars as a grid of photo cards in two sizes. The photo fills the card, and the heading and
+ * a line on what it covers sit at its foot. Wide cards sit at opposite corners so the grid reads as a balanced block.
  */
 export default function Services() {
-  const grid = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = grid.current;
-    if (!el) return;
-    // a resize can report several changes at once, and only the last one is true now
-    const io = new IntersectionObserver((changes) => el.classList.toggle('p3-is-live', changes[changes.length - 1].isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <section className="p3-services p3-section--tint" data-theme="light" aria-labelledby="services-title">
       <div className="p3-wrap">
@@ -30,19 +22,18 @@ export default function Services() {
           <h2 className="p3-section-title" id="services-title">{SERVICES.title}</h2>
           <LineLink href={SERVICES.link.href}>{SERVICES.link.label}</LineLink>
         </div>
-        <div className="p3-bento" ref={grid}>
+        <div className="p3-bento">
           {PILLARS.map((p) => (
-            <Link key={p.id} href={p.href} className={`p3-bento__card p3-bento__card--${p.id} reveal`}>
-              <div className="p3-bento__text">
+            <Link key={p.id} href={p.href} className={`p3-bento__card p3-bento__card--${p.id} p3-svc-card reveal`}>
+              {/* the heading says what the card is, so the photo is left out for screen readers */}
+              <Photo photo={SERVICE_PHOTOS[p.id].photo} pos={SERVICE_PHOTOS[p.id].pos} alt="" sizes={SIZES[p.id]} fill />
+              <div className="p3-svc-card__text">
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
               </div>
               <span className="p3-bento__go" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </span>
-              <div className="p3-bento__art" aria-hidden="true">
-                <ServiceArt id={p.id} />
-              </div>
             </Link>
           ))}
         </div>

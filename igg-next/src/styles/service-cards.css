@@ -1,0 +1,34 @@
+/*
+ * The homepage's service cards: the photo fills the card, and the text sits at its foot on a fade that rises
+ * from the bottom. The grid and the hover come from .bento in globals.css, which /services shares, so everything
+ * that differs is set here.
+ */
+/* the background shows until the photo arrives, and is light at the top so no dark line shows round a light photo */
+.bento__card.svc-card {
+  grid-row: auto; display: flex; align-items: flex-end; min-height: 440px; border: 0; color: #fff;
+  background: linear-gradient(0deg, #1c1c1f 45%, #d6d6d9 100%);
+}
+.svc-card img { object-fit: cover; transition: transform 1.2s var(--ease); }
+.svc-card:hover img, .svc-card:focus-visible img { transform: scale(1.03); }
+/* a neutral black, not the brand purple. The fade belongs to the text block, so it always reaches above the first line however many lines there are */
+.svc-card__text {
+  position: relative; width: 100%; padding: 120px 28px 26px;
+  background: linear-gradient(0deg, rgba(12, 12, 14, 0.86) 0%, rgba(12, 12, 14, 0.76) 35%, rgba(12, 12, 14, 0.6) 56%, rgba(12, 12, 14, 0.24) 80%, rgba(12, 12, 14, 0) 100%);
+}
+.svc-card__text h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.svc-card__text p { max-width: 480px; margin-top: 8px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.88); }
+.svc-card .bento__go { background: #fff; color: #17171a; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24); }
+.svc-card:hover .bento__go, .svc-card:focus-visible .bento__go { background: #17171a; color: #fff; }
+.bento__card.svc-card:hover { box-shadow: 0 28px 56px -32px rgba(0, 0, 0, 0.45); }
+
+@media (max-width: 900px) {
+  .bento__card.svc-card { min-height: 420px; }
+}
+@media (max-width: 600px) {
+  .bento__card.svc-card { min-height: 380px; }
+  .svc-card__text { padding: 110px 22px 22px; }
+  .svc-card__text h3 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento__card.svc-card img { transition: none; transform: none; }
+}

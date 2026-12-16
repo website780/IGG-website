@@ -10,6 +10,7 @@ import type { Metadata, Viewport } from 'next';
 import './_p2/p2.css';
 import './_p2/desk.css';
 import './_p2/night.css';
+import './_p2/service-cards.css';
 
 /*
  * /home-2: one of the homepages for the client to choose from. Same sections and light colours as /, with its
