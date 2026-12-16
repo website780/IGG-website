@@ -16,8 +16,8 @@
 }
 .p3-svc-card__text h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .p3-svc-card__text p { max-width: 480px; margin-top: 8px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.88); }
-.p3-svc-card .p3-bento__go { background: #fff; color: #17171a; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24); }
-.p3-svc-card:hover .p3-bento__go, .p3-svc-card:focus-visible .p3-bento__go { background: #17171a; color: #fff; }
+.p3-svc-card .p3-bento__go { background: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24); }
+.p3-svc-card:hover .p3-bento__go, .p3-svc-card:focus-visible .p3-bento__go { background: var(--navy); color: #fff; }
 .p3-bento__card.p3-svc-card:hover { box-shadow: 0 28px 56px -32px rgba(0, 0, 0, 0.45); }
 
 @media (max-width: 900px) {
