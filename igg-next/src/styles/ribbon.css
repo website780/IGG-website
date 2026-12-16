@@ -1,0 +1,88 @@
+/* =========================================================
+   "The IGG difference" on the homepage (components/home/Difference): a light stage with one purple ribbon.
+   The pinned labels and the row of links reuse the hero's styles in flow.css.
+   ========================================================= */
+
+.rib { position: relative; height: calc((var(--units) * 84 + 100) * 1vh); background: #f3eefa; color: var(--dark-text); }
+.rib__stage {
+  container: stage / size;
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: linear-gradient(180deg, #faf8fd 0%, #f4effb 46%, #ebe4f6 100%);
+}
+.rib__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1s var(--ease); }
+.rib.is-ready .rib__canvas { opacity: 1; }
+/* a light wash where the copy sits, so a passing thread never crowds the words */
+.rib__wash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(64% 78% at 8% 60%, rgba(247, 243, 252, 0.96) 0%, rgba(247, 243, 252, 0.82) 46%, rgba(247, 243, 252, 0) 78%); }
+
+.rib__copy { position: absolute; z-index: 3; left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); top: 53%; translate: 0 -50%; width: min(440px, 34vw); }
+.rib__label { margin-bottom: 14px; font-family: var(--f-body); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--gold-deep); }
+/* every chapter shares one cell, so the column keeps its place as they change */
+.rib__chaps { display: grid; }
+.rib__chap { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s; }
+.rib__chap.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.6s 0.22s, transform 0.9s 0.22s var(--ease), visibility 0s 0.22s; }
+.rib__chap h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.rib__sub { margin-top: 16px; font-size: clamp(17px, 1.3vw, 19px); font-weight: 500; line-height: 1.4; }
+.rib__text { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--dark-muted); }
+.rib__proof { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-dark); font-size: 14px; line-height: 1.5; color: var(--dark-muted); }
+.rib__chap .line-link { margin-top: 22px; }
+.rib__nav { --o: 1; }
+.rib .flow__pin.is-left > span { bottom: auto; top: 0; }
+
+@media (max-width: 900px) and (max-aspect-ratio: 11/10) {
+  .rib { height: calc((var(--units) * 70 + 100) * 1vh); }
+  .rib__wash { background: linear-gradient(0deg, rgba(241, 236, 249, 0.98) 0%, rgba(244, 240, 251, 0.92) 42%, rgba(247, 243, 252, 0) 60%); }
+  .rib__copy { left: var(--gutter); right: var(--gutter); top: 52%; translate: none; width: auto; }
+  .rib__label { margin-bottom: 8px; font-size: 15px; }
+  .rib__chap h3 { font-size: clamp(26px, 7vw, 36px); }
+  .rib__sub { margin-top: 10px; font-size: 16px; }
+  .rib__text { margin-top: 8px; font-size: 15px; line-height: 1.55; }
+  .rib__proof { margin-top: 12px; padding-top: 10px; }
+  .rib__chap .line-link { margin-top: 14px; }
+}
+
+/* phones held sideways: the copy stays beside the ribbon, set smaller */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  .rib__copy { width: 42vw; top: 55%; }
+  .rib__label { margin-bottom: 4px; font-size: 13.5px; }
+  .rib__chap h3 { font-size: 24px; }
+  .rib__sub { margin-top: 6px; font-size: 14.5px; }
+  .rib__text { margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+  .rib__proof { margin-top: 8px; padding-top: 8px; font-size: 12.5px; }
+  .rib__chap .line-link { margin-top: 8px; }
+}
+
+/* short phones, and any phone while its address bar is showing (asks the stage, not the screen: the stage keeps
+   its height when the bar slides away, so nothing changes size mid-scroll): smaller copy, so all of it fits */
+@container stage (max-width: 900px) and (max-aspect-ratio: 11/10) and (max-height: 740px) {
+  .rib__copy { top: auto; bottom: 14px; }
+  .rib__label { margin-bottom: 4px; font-size: 14px; }
+  .rib__chap h3 { font-size: 24px; }
+  .rib__sub { margin-top: 6px; font-size: 15px; }
+  .rib__text { margin-top: 6px; font-size: 14px; line-height: 1.45; }
+  .rib__proof { margin-top: 8px; padding-top: 8px; font-size: 13px; line-height: 1.4; }
+  .rib__chap .line-link { margin-top: 8px; }
+}
+
+@container stage (max-height: 345px) and (min-aspect-ratio: 11/10) {
+  .rib__copy { top: 61%; }
+  .rib__label { margin-bottom: 2px; font-size: 13px; }
+  .rib__chap h3 { font-size: 21px; }
+  .rib__sub { margin-top: 4px; font-size: 14px; }
+  .rib__text { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+  .rib__proof { margin-top: 6px; padding-top: 6px; font-size: 12px; line-height: 1.4; }
+  .rib__chap .line-link { margin-top: 6px; }
+}
+
+/* section headings on this page: no word or two left alone on the last line */
+#partners-title, #stack-title { text-wrap: balance; }
+@media (max-width: 600px) { #services-title { text-wrap: balance; } }
+
+/* narrow cards: the alert names already say what was done, so the tick alone stands for it and the names get the room */
+@media (max-width: 1180px) { .sec__list em { gap: 0; font-size: 0; } }
+
+/* small laptops and tablets on their side: the list beside the layers is too narrow for two columns */
+@media (min-width: 901px) and (max-width: 1240px) { .stack .stack__card ul { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rib__chap, .rib__chap.is-on { transition: none; }
+}

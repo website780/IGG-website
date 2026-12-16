@@ -36,7 +36,8 @@ export default function SiteHeader() {
   const [light, setLight] = useState(false);
   // every other page opens with a solid white bar above its hero photo; once it scrolls, the bar turns to the
   // homepage's see-through glass, dark over dark sections and light over light ones
-  const whiteTop = pathname !== '/' && !scrolled;
+  // (the other homepages the client is choosing from open the same way, so they get the homepage's header)
+  const whiteTop = !['/', '/home-purple', '/home-2', '/home-3'].includes(pathname) && !scrolled;
   const [hidden, setHidden] = useState(false);
 
   // desktop menus: which one is open, which one the panel last showed, and whether it is moving between two
@@ -106,7 +107,8 @@ export default function SiteHeader() {
       const y = window.scrollY;
       // on the homepage the header stays transparent over the 3D story
       const story = document.getElementById('story');
-      const solidAt = story ? story.offsetHeight - window.innerHeight * 0.5 : 40;
+      // turns to glass as soon as the story's last screen starts to move, so its copy never slides under a clear bar
+      const solidAt = story ? story.offsetHeight - window.innerHeight : 40;
       const hideAfter = story ? story.offsetHeight : HEADER_HIDES_AFTER;
       setScrolled(y > solidAt);
 

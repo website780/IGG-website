@@ -104,7 +104,8 @@ function Wall({ slots, cols }: { slots: number; cols: number }) {
     let held = false;
     let waited = 0;
     let due = FIRST;
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 });
+    // a resize can report several changes at once, and only the last one is true now
+    const io = new IntersectionObserver((changes) => { seen = changes[changes.length - 1].isIntersecting; }, { threshold: 0.35 });
     io.observe(el);
     // where the pointer last was, so the wall pauses only when the pointer itself moves over it, not
     // when the page scrolls the logos under a pointer resting mid-screen (which would stall it on arrival)

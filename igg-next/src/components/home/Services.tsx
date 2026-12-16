@@ -17,7 +17,8 @@ export default function Services() {
   useEffect(() => {
     const el = grid.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('is-live', e.isIntersecting));
+    // a resize can report several changes at once, and only the last one is true now
+    const io = new IntersectionObserver((changes) => el.classList.toggle('is-live', changes[changes.length - 1].isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
