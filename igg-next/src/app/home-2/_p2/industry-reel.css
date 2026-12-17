@@ -1,0 +1,49 @@
+/* ---------- industries: a slow, endless row of tall photo cards (IndustryReel) ---------- */
+.p2-ir { padding: 70px 0; overflow: hidden; background: #fff; color: var(--dark-text); }
+.p2-ir__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.p2-ir__head p { max-width: 520px; margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--dark-muted); }
+
+.p2-ir__reel { margin-top: 40px; }
+.p2-ir__track { display: flex; gap: 18px; width: max-content; padding: 6px 0 18px; animation: p2-ir-run 60s linear infinite; }
+.p2-ir__reel:hover .p2-ir__track { animation-play-state: paused; }
+/* the track holds the cards twice, so moving it by half its width brings it back to where it began */
+@keyframes p2-ir-run { to { transform: translateX(calc(-50% - 9px)); } }
+
+.p2-ir__card {
+  position: relative; flex: none; width: 300px; height: 420px; overflow: hidden; border-radius: 24px; isolation: isolate; background: #1a1720;
+  box-shadow: 0 18px 36px -26px rgb(50 22 68 / 0.6); transition: transform 0.6s var(--ease);
+}
+.p2-ir__card img { object-fit: cover; transition: transform 1s var(--ease); }
+.p2-ir__card::after {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.35) 30%, rgb(0 0 0 / 0) 55%);
+}
+.p2-ir__card:hover { transform: translateY(-6px); }
+.p2-ir__card:hover img { transform: scale(1.06); }
+
+/* the sector's icon on a white disc, and its name */
+.p2-ir__name { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: flex; align-items: center; gap: 12px; color: #fff; font-family: var(--f-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.p2-ir__icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; }
+.p2-ir__icon svg { width: 26px; height: 26px; fill: var(--gold); }
+.p2-ir__icon .s { fill: var(--gold-2); }
+.p2-ir__icon .k { fill: #fff; }
+.p2-ir__icon .w { fill: var(--gold-deep); }
+
+@media (max-width: 600px) {
+  .p2-ir { padding: 48px 0; }
+  .p2-ir__reel { margin-top: 30px; }
+  .p2-ir__track { gap: 14px; animation-duration: 48s; }
+  @keyframes p2-ir-run { to { transform: translateX(calc(-50% - 7px)); } }
+  .p2-ir__card { width: 240px; height: 340px; border-radius: 20px; }
+  .p2-ir__name { left: 16px; right: 16px; bottom: 16px; font-size: 18px; }
+  .p2-ir__icon { width: 40px; height: 40px; }
+  .p2-ir__icon svg { width: 22px; height: 22px; }
+}
+
+/* with reduced motion the row stands still and scrolls by hand */
+@media (prefers-reduced-motion: reduce) {
+  .p2-ir__reel { overflow-x: auto; padding: 0 var(--gutter); }
+  .p2-ir__track { animation: none; }
+  .p2-ir__track li[aria-hidden] { display: none; }
+  .p2-ir__card, .p2-ir__card img { transition: none; }
+}

@@ -1,0 +1,96 @@
+/* =========================================================
+   /home-2: the main homepage's four services, in this page's own design (components/ServicePanels.tsx).
+   Four panels side by side: one open on its photograph, three closed to a block of the service's colour.
+   ========================================================= */
+
+.p2-sp { padding: 70px 0; background: #fff; color: var(--dark-text); }
+.p2-sp__title { max-width: 14em; text-wrap: balance; }
+
+.p2-sp__row { display: flex; gap: 10px; height: clamp(460px, 38vw, 560px); margin: 40px 0 0; padding: 0; list-style: none; }
+.p2-sp__row.reveal { transform: none; }
+
+.p2-sp__panel {
+  --c: var(--p2-green); --ink: #fff;
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--ink); background: #1d1230;
+  transition: flex-grow 0.8s var(--ease);
+}
+.p2-sp__panel.is-open { flex-grow: 3.4; --ink: #fff; }
+.p2-sp__panel--managed { --c: var(--p2-green); }
+.p2-sp__panel--security { --c: var(--p2-blue); }
+.p2-sp__panel--cloud { --c: var(--p2-yellow); --ink: var(--p2-plum); }
+.p2-sp__panel--data { --c: var(--p2-red); }
+
+/* the photograph drifts in a little while its panel is open */
+.p2-sp__photo { transform: scale(1.1); transition: transform 1.2s var(--ease); }
+.p2-sp__panel.is-open .p2-sp__photo { transform: scale(1); transition: transform 7s linear; }
+
+/* closed: the service's colour over the photograph; open: only a neutral shade behind the words */
+.p2-sp__wash { position: absolute; inset: 0; background: var(--c); transition: opacity 0.6s var(--ease); }
+.p2-sp__panel.is-open .p2-sp__wash { opacity: 0; }
+.p2-sp__panel::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.36) 38%, rgba(0, 0, 0, 0) 62%);
+}
+.p2-sp__panel.is-open::after { opacity: 1; }
+
+.p2-sp__text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 84px 30px 26px; }
+.p2-sp__text h3 { font-family: var(--f-display); font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; transition: font-size 0.6s var(--ease); }
+.p2-sp__panel.is-open h3 { font-size: clamp(26px, 2.3vw, 34px); }
+.p2-sp__link { color: inherit; text-decoration: none; }
+.p2-sp__link:focus-visible { outline: none; }
+.p2-sp__link::after { content: ''; position: absolute; inset: -2000px; z-index: 2; }
+.p2-sp__panel:not(.is-open) .p2-sp__link { pointer-events: none; }
+.p2-sp__panel:has(.p2-sp__link:focus-visible) { outline: 3px solid var(--c); outline-offset: 3px; }
+/* a closed panel shows only its name, at the same height in every panel, with room to the right edge */
+.p2-sp__panel:not(.is-open) .p2-sp__text { padding-right: 22px; }
+/* the line keeps one width while its panel widens, so it never re-wraps on screen; a closed panel takes no room for it */
+.p2-sp__text p {
+  width: min(26em, 38vw); max-height: 0; margin-top: 0; overflow: hidden; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, 0.86);
+  opacity: 0; transition: opacity 0.3s, max-height 0.3s, margin-top 0.3s;
+}
+.p2-sp__panel.is-open .p2-sp__text p { max-height: 6em; margin-top: 10px; opacity: 1; transition: opacity 0.6s var(--ease) 0.35s, max-height 0.6s var(--ease) 0.2s, margin-top 0.6s var(--ease) 0.2s; }
+
+.p2-sp__go {
+  position: absolute; right: 24px; bottom: 28px; z-index: 1; display: grid; pointer-events: none; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: var(--p2-plum); opacity: 0; transform: scale(0.8); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.p2-sp__go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.p2-sp__panel.is-open .p2-sp__go { opacity: 1; transform: none; transition-delay: 0.35s; }
+.p2-sp__panel.is-open:hover .p2-sp__go { background: var(--c); color: var(--ink); }
+.p2-sp__panel--cloud.is-open:hover .p2-sp__go { color: var(--p2-plum); }
+
+/* a closed panel opens on a click or tap */
+.p2-sp__open { position: absolute; inset: 0; z-index: 3; border: 0; background: none; cursor: pointer; }
+.p2-sp__open:focus-visible { outline: 3px solid var(--p2-plum); outline-offset: -3px; }
+
+/* the line along the open panel's foot; when it is full the next panel opens */
+.p2-sp__bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 4px; background: var(--c); transform-origin: left; animation: p2-sp-fill 6.5s linear both; }
+.p2-sp__row[data-held='true'] .p2-sp__bar { animation-play-state: paused; }
+@keyframes p2-sp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* below 1000px the panels stack and open downwards */
+@media (max-width: 1000px) {
+  .p2-sp__row { flex-direction: column; height: auto; }
+  .p2-sp__panel { flex: none; height: 84px; transition: height 0.7s var(--ease); }
+  .p2-sp__panel.is-open { height: 420px; }
+  .p2-sp__text { padding: 0 80px 26px 24px; }
+  .p2-sp__panel:not(.is-open) .p2-sp__text { padding-bottom: 0; top: 0; display: flex; flex-direction: column; justify-content: center; }
+  .p2-sp__text p { width: auto; max-width: 30em; }
+}
+
+@media (max-width: 600px) {
+  .p2-sp { padding: 48px 0; }
+  .p2-sp__row { gap: 6px; margin-top: 28px; }
+  .p2-sp__panel { height: 72px; }
+  .p2-sp__panel.is-open { height: 360px; }
+  .p2-sp__text { padding: 0 70px 22px 20px; }
+  .p2-sp__text h3 { font-size: 19px; }
+  .p2-sp__panel.is-open h3 { font-size: 24px; }
+  .p2-sp__text p { font-size: 15px; }
+  .p2-sp__go { right: 18px; bottom: 22px; width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p2-sp__bar { display: none; }
+  .p2-sp__photo, .p2-sp__panel.is-open .p2-sp__photo { transform: none; transition: none; }
+}

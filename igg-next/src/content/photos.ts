@@ -240,6 +240,19 @@ export const heroServices: Photo = {
   ],
 };
 
+export const serviceAnalytics: Photo = {
+  width: 2000,
+  height: 1120,
+  srcs: [
+    [480, '/img/service-analytics-480.082bcc06c9.webp'],
+    [720, '/img/service-analytics-720.be2aacf9ca.webp'],
+    [960, '/img/service-analytics-960.6ae3c643ea.webp'],
+    [1280, '/img/service-analytics-1280.7cbc17a230.webp'],
+    [1640, '/img/service-analytics-1640.4941ed930b.webp'],
+    [2000, '/img/service-analytics-2000.e294ae99d3.webp'],
+  ],
+};
+
 export const serviceCloud: Photo = {
   width: 1375,
   height: 1467,
@@ -249,6 +262,19 @@ export const serviceCloud: Photo = {
     [960, '/img/service-cloud-960.880939ff90.webp'],
     [1280, '/img/service-cloud-1280.3db3b33e81.webp'],
     [1375, '/img/service-cloud-1375.6cff5cc693.webp'],
+  ],
+};
+
+export const serviceColleagues: Photo = {
+  width: 2000,
+  height: 1125,
+  srcs: [
+    [480, '/img/service-colleagues-480.4cacfcc07d.webp'],
+    [720, '/img/service-colleagues-720.8539f48a14.webp'],
+    [960, '/img/service-colleagues-960.67967cd896.webp'],
+    [1280, '/img/service-colleagues-1280.a0be3605f8.webp'],
+    [1640, '/img/service-colleagues-1640.91a3deb6a4.webp'],
+    [2000, '/img/service-colleagues-2000.92fe9bb342.webp'],
   ],
 };
 
@@ -262,6 +288,19 @@ export const serviceData: Photo = {
     [1280, '/img/service-data-1280.a9b19d4e7a.webp'],
     [1640, '/img/service-data-1640.cc8227bf9a.webp'],
     [2000, '/img/service-data-2000.c701f21365.webp'],
+  ],
+};
+
+export const serviceEngineers: Photo = {
+  width: 2000,
+  height: 1333,
+  srcs: [
+    [480, '/img/service-engineers-480.ca670b30b2.webp'],
+    [720, '/img/service-engineers-720.757b2f2486.webp'],
+    [960, '/img/service-engineers-960.0745e77a41.webp'],
+    [1280, '/img/service-engineers-1280.22c404b5db.webp'],
+    [1640, '/img/service-engineers-1640.662fb061bf.webp'],
+    [2000, '/img/service-engineers-2000.e114e32b8c.webp'],
   ],
 };
 
@@ -288,6 +327,19 @@ export const serviceSecurity: Photo = {
     [1280, '/img/service-security-1280.14b5271c7d.webp'],
     [1640, '/img/service-security-1640.9f4889f90c.webp'],
     [2000, '/img/service-security-2000.3ec184126f.webp'],
+  ],
+};
+
+export const serviceSupport: Photo = {
+  width: 2000,
+  height: 1125,
+  srcs: [
+    [480, '/img/service-support-480.605c684bc5.webp'],
+    [720, '/img/service-support-720.2f2a59299e.webp'],
+    [960, '/img/service-support-960.4bbd691466.webp'],
+    [1280, '/img/service-support-1280.d65eedd3f2.webp'],
+    [1640, '/img/service-support-1640.f70c01e443.webp'],
+    [2000, '/img/service-support-2000.7628b53c0d.webp'],
   ],
 };
 
@@ -335,6 +387,155 @@ export const lifeTeam: Photo = {
     [960, '/img/life-team-960.aef548dd41.webp'],
     [1280, '/img/life-team-1280.8a4de97a15.webp'],
     [1600, '/img/life-team-1600.bd2b0c979c.webp'],
+  ],
+};
+
+export const filmCloud: Photo = {
+  width: 1600,
+  height: 900,
+  srcs: [
+    [640, '/img/film-cloud-640.cab2e0b037.webp'],
+    [960, '/img/film-cloud-960.407d418ade.webp'],
+    [1440, '/img/film-cloud-1440.873249d346.webp'],
+  ],
+};
+
+export const filmData: Photo = {
+  width: 1600,
+  height: 900,
+  srcs: [
+    [640, '/img/film-data-640.74cac85476.webp'],
+    [960, '/img/film-data-960.f6e7602630.webp'],
+    [1440, '/img/film-data-1440.eb55fd1da2.webp'],
+  ],
+};
+
+export const filmDesk: Photo = {
+  width: 1280,
+  height: 720,
+  srcs: [
+    [640, '/img/film-desk-640.ea1e31c5d6.webp'],
+    [960, '/img/film-desk-960.b08cbf7e8e.webp'],
+    [1280, '/img/film-desk-1280.1c93728c1d.webp'],
+  ],
+};
+
+export const filmOffice: Photo = {
+  width: 1440,
+  height: 810,
+  srcs: [
+    [640, '/img/film-office-640.697a2b930f.webp'],
+    [960, '/img/film-office-960.fd85b7336a.webp'],
+    [1440, '/img/film-office-1440.907ca410ec.webp'],
+  ],
+};
+
+export const filmSecurity: Photo = {
+  width: 1600,
+  height: 900,
+  srcs: [
+    [640, '/img/film-security-640.9c00408e45.webp'],
+    [960, '/img/film-security-960.3b66113815.webp'],
+    [1440, '/img/film-security-1440.8b17db175a.webp'],
+  ],
+};
+
+export const industryBank: Photo = {
+  width: 1400,
+  height: 2100,
+  srcs: [
+    [400, '/img/industry-bank-400.7616c87f30.webp'],
+    [600, '/img/industry-bank-600.7d8e26eca9.webp'],
+    [800, '/img/industry-bank-800.3f03b35282.webp'],
+    [1200, '/img/industry-bank-1200.c575f24a73.webp'],
+  ],
+};
+
+export const industryFactory: Photo = {
+  width: 1400,
+  height: 2100,
+  srcs: [
+    [400, '/img/industry-factory-400.362a75f60e.webp'],
+    [600, '/img/industry-factory-600.44c1ddff5d.webp'],
+    [800, '/img/industry-factory-800.4a62047ec4.webp'],
+    [1200, '/img/industry-factory-1200.3d26b7f3bf.webp'],
+  ],
+};
+
+export const industryFinance: Photo = {
+  width: 1400,
+  height: 2013,
+  srcs: [
+    [400, '/img/industry-finance-400.2fab670894.webp'],
+    [600, '/img/industry-finance-600.c8e0723112.webp'],
+    [800, '/img/industry-finance-800.9c4960813e.webp'],
+    [1200, '/img/industry-finance-1200.1b439ce011.webp'],
+  ],
+};
+
+export const industryGovernment: Photo = {
+  width: 1400,
+  height: 2100,
+  srcs: [
+    [400, '/img/industry-government-400.48f04f3db1.webp'],
+    [600, '/img/industry-government-600.ca084c60b8.webp'],
+    [800, '/img/industry-government-800.e08dc35f78.webp'],
+    [1200, '/img/industry-government-1200.4111cb3af4.webp'],
+  ],
+};
+
+export const industryHealth: Photo = {
+  width: 1030,
+  height: 1463,
+  srcs: [
+    [400, '/img/industry-health-400.daa9314e62.webp'],
+    [600, '/img/industry-health-600.d7ce91dfe4.webp'],
+    [800, '/img/industry-health-800.64110d7451.webp'],
+    [1030, '/img/industry-health-1030.b4c333504b.webp'],
+  ],
+};
+
+export const industryLogistics: Photo = {
+  width: 1400,
+  height: 1695,
+  srcs: [
+    [400, '/img/industry-logistics-400.5a43ce676d.webp'],
+    [600, '/img/industry-logistics-600.919e1b4e4f.webp'],
+    [800, '/img/industry-logistics-800.f44d8f796e.webp'],
+    [1200, '/img/industry-logistics-1200.6538061f52.webp'],
+  ],
+};
+
+export const industryProfessional: Photo = {
+  width: 1400,
+  height: 2099,
+  srcs: [
+    [400, '/img/industry-professional-400.be4fd979fb.webp'],
+    [600, '/img/industry-professional-600.f55227312f.webp'],
+    [800, '/img/industry-professional-800.1b62b9edf9.webp'],
+    [1200, '/img/industry-professional-1200.842742e74e.webp'],
+  ],
+};
+
+export const industryProperty: Photo = {
+  width: 1400,
+  height: 2100,
+  srcs: [
+    [400, '/img/industry-property-400.fcb5d5926f.webp'],
+    [600, '/img/industry-property-600.26d5abcce6.webp'],
+    [800, '/img/industry-property-800.0abc5e3abc.webp'],
+    [1200, '/img/industry-property-1200.1e37f9b47a.webp'],
+  ],
+};
+
+export const industryRetail: Photo = {
+  width: 1400,
+  height: 2100,
+  srcs: [
+    [400, '/img/industry-retail-400.84df2421e6.webp'],
+    [600, '/img/industry-retail-600.dc854aa613.webp'],
+    [800, '/img/industry-retail-800.2910dd2741.webp'],
+    [1200, '/img/industry-retail-1200.cb5522d4fb.webp'],
   ],
 };
 

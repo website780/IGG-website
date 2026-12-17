@@ -1,0 +1,41 @@
+/* ---------- industries: white cards with a tinted icon tile each (IndustryGrid) ---------- */
+.p2-ig { padding: 70px 0; background: #fff; color: var(--dark-text); }
+.p2-ig__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.p2-ig__head p { max-width: 560px; margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--dark-muted); }
+
+.p2-ig__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.p2-ig__card {
+  --bg: #f1e9fb; --fg: #7d43b8;
+  display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 16px 18px; border: 1px solid #e6e3ee; border-radius: 16px; background: #fff;
+  transition: border-color 0.4s, box-shadow 0.5s var(--ease), translate 0.5s var(--ease);
+}
+.p2-ig__card:hover { border-color: color-mix(in srgb, var(--fg) 35%, transparent); box-shadow: 0 18px 34px -24px rgb(50 22 68 / 0.45); translate: 0 -3px; }
+.p2-ig__card--blue { --bg: #e6eeff; --fg: #3f63d6; }
+.p2-ig__card--sky { --bg: #e1f3fc; --fg: #1590d0; }
+.p2-ig__card--pink { --bg: #fde8f1; --fg: #d63f7c; }
+.p2-ig__card--violet { --bg: #ece8ff; --fg: #5a3fd6; }
+
+/* the sector's line icon on its soft tile */
+.p2-ig__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--bg); transition: background 0.4s; }
+.p2-ig__icon svg { width: 22px; height: 22px; fill: none; stroke: var(--fg); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.p2-ig__card:hover .p2-ig__icon { background: color-mix(in srgb, var(--fg) 18%, #fff); }
+.p2-ig__name { font-size: 16px; font-weight: 600; line-height: 1.35; }
+
+@media (max-width: 900px) {
+  .p2-ig__grid { gap: 12px; }
+  .p2-ig__card { gap: 12px; padding: 14px; }
+}
+
+@media (max-width: 600px) {
+  .p2-ig { padding: 48px 0; }
+  /* two across, the icon above the name */
+  .p2-ig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+  .p2-ig__card { flex-direction: column; align-items: flex-start; gap: 12px; min-height: 0; padding: 14px; }
+  .p2-ig__name { font-size: 15px; }
+  /* an odd one out at the end takes the whole row, icon beside the name */
+  .p2-ig__card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p2-ig__card { transition: none; }
+}

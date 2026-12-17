@@ -10,6 +10,8 @@
     "photos": "node scripts/photos.mjs"
   },
   "dependencies": {
+    "@amcharts/amcharts5": "5.25.3",
+    "@amcharts/amcharts5-geodata": "5.2.0",
     "lenis": "1.1.13",
     "next": "16.5.0",
     "react": "19.3.1",

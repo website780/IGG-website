@@ -1,0 +1,85 @@
+/* ---------- the seven layers as a row that folds open sideways (LayerFold) ----------
+   white ground; the open layer is a photo with a dark fade, the others soft-coloured tabs */
+.p2-lf { padding: 70px 0; background: #fff; color: var(--dark-text); }
+.p2-lf__head { max-width: 780px; margin: 0 auto; text-align: center; }
+.p2-lf__head .p2-section-title { text-wrap: balance; }
+.p2-lf__head > p:not(.p2-lf__both) { max-width: 600px; margin: 16px auto 0; font-size: 17px; line-height: 1.55; color: var(--dark-muted); }
+/* the two disciplines, named once above the row */
+.p2-lf__both { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin-top: 22px; font-size: 15px; font-weight: 600; }
+.p2-lf__both span { display: inline-flex; align-items: center; gap: 8px; }
+.p2-lf__both svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.p2-lf__both .p2-lf__both-note { font-weight: 500; color: var(--dark-muted); }
+
+.p2-lf__row { display: flex; gap: 12px; height: 540px; margin-top: 40px; }
+.p2-lf__item {
+  position: relative; flex: 0 0 76px; min-width: 0; overflow: hidden; border-radius: 28px; background: var(--tint);
+  transition: flex-grow 0.8s var(--ease), background 0.4s;
+}
+.p2-lf__item[data-open] { flex-grow: 1; background: #1a1720; }
+
+/* the tab: number at the top, the name turned on its side, the icon at the foot */
+.p2-lf__tab {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 24px 0 22px; border: 0; background: none; color: var(--dark-text); font: inherit; cursor: pointer; transition: opacity 0.3s;
+}
+.p2-lf__tab:hover { background: rgb(50 22 68 / 0.04); }
+.p2-lf__tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 28px; }
+.p2-lf__tab-num { font-family: var(--f-display); font-size: 15px; font-weight: 600; color: var(--gold-deep); }
+.p2-lf__tab-name { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.p2-lf__tab-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.75); color: var(--gold-deep); }
+.p2-lf__tab-icon svg, .p2-lf__num + h3 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.p2-lf__item[data-open] .p2-lf__tab { opacity: 0; pointer-events: none; }
+
+/* the open layer: photo, a neutral dark fade from the bottom, the words over it */
+.p2-lf__panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
+.p2-lf__item[data-open] .p2-lf__panel { opacity: 1; visibility: visible; transition: opacity 0.6s 0.25s, visibility 0s; }
+.p2-lf__panel img { object-fit: cover; transform: scale(1.04); transition: transform 1.4s var(--ease); }
+.p2-lf__item[data-open] .p2-lf__panel img { transform: scale(1); }
+.p2-lf__panel::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.9) 0%, rgb(0 0 0 / 0.72) 38%, rgb(0 0 0 / 0.2) 66%, rgb(0 0 0 / 0) 82%);
+}
+/* the words keep their width while the panel widens, so they never reflow mid-way */
+.p2-lf__body { position: absolute; left: 0; bottom: 0; z-index: 1; width: max(100%, 560px); max-width: 720px; padding: 0 40px 36px; color: #fff; }
+.p2-lf__num { display: block; font-family: var(--f-display); font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: rgb(255 255 255 / 0.85); }
+.p2-lf__body h3 { margin-top: 10px; font-family: var(--f-display); font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; }
+.p2-lf__kind { margin-top: 4px; font-size: 14px; font-weight: 600; color: #d9c2f5; }
+.p2-lf__desc { max-width: 36em; margin-top: 12px; font-size: 15.5px; line-height: 1.55; color: rgb(255 255 255 / 0.88); }
+.p2-lf__runs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; max-width: 40em; margin-top: 18px; }
+.p2-lf__runs li { display: flex; gap: 9px; font-size: 14.5px; line-height: 1.4; }
+.p2-lf__runs svg { flex: none; width: 16px; height: 16px; margin-top: 2px; fill: none; stroke: #d9c2f5; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* below 1000px: a column of bars, the open one tall */
+/* small laptops: narrower tabs and a narrower text column, so the open layer's words fit beside six closed tabs */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .p2-lf__row { gap: 10px; }
+  .p2-lf__item { flex-basis: 64px; }
+  .p2-lf__body { width: max(100%, 480px); padding: 0 30px 30px; }
+}
+
+@media (max-width: 1100px) {
+  .p2-lf__row { flex-direction: column; height: auto; gap: 10px; }
+  .p2-lf__item { flex: none; height: 68px; border-radius: 20px; transition: height 0.7s var(--ease), background 0.4s; }
+  .p2-lf__item[data-open] { height: 500px; }
+  .p2-lf__tab { flex-direction: row; justify-content: flex-start; gap: 16px; padding: 0 16px 0 22px; text-align: left; }
+  .p2-lf__tab:focus-visible { border-radius: 20px; }
+  .p2-lf__tab-name { writing-mode: horizontal-tb; transform: none; white-space: normal; flex: 1; }
+  .p2-lf__tab-icon { order: 3; }
+  .p2-lf__body { width: 100%; max-width: none; padding: 0 28px 28px; }
+}
+
+@media (max-width: 600px) {
+  .p2-lf { padding: 48px 0; }
+  .p2-lf__row { margin-top: 30px; }
+  .p2-lf__item { height: 62px; }
+  .p2-lf__item[data-open] { height: 600px; }
+  .p2-lf__tab-name { font-size: 16px; }
+  .p2-lf__body { padding: 0 20px 22px; }
+  .p2-lf__num { font-size: 36px; }
+  .p2-lf__desc { font-size: 15px; }
+  .p2-lf__runs { grid-template-columns: 1fr; gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p2-lf__item, .p2-lf__panel, .p2-lf__panel img { transition: none; }
+}

@@ -1,0 +1,60 @@
+/* =========================================================
+   /home-2: the main homepage's About and partners sections, in this page's own design
+   (components/AboutBlocks.tsx, PartnerWall.tsx). Flat colour and photographs, no drawn artwork.
+   ========================================================= */
+
+.p2-page { --p2-blue: #1f36c7; --p2-green: #0b6b5d; --p2-red: #d8402a; --p2-yellow: #ffcf4a; --p2-plum: #1d1230; }
+
+/* ---------- About: words beside a large photo, figures as solid blocks ---------- */
+.p2-ab { padding: 70px 0; background: #fff; color: var(--dark-text); }
+.p2-ab__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 72px); align-items: start; }
+.p2-ab__text { grid-row: 1 / span 2; padding-top: 12px; }
+.p2-ab__text .p2-section-title { max-width: 12em; text-wrap: balance; }
+.p2-ab__text p { max-width: 30em; margin-top: 18px; font-size: 17px; line-height: 1.6; color: var(--dark-muted); }
+.p2-ab__text .p2-btn { margin-top: 28px; }
+.p2-ab__photo { position: relative; aspect-ratio: 16 / 11; overflow: hidden; background: #e9e4ee; }
+.p2-ab__photo img { object-fit: cover; }
+/* the three blocks rise over the foot of the photo and reach a little past its left edge */
+.p2-ab__figures { grid-column: 2; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: -104px 0 0 calc(-1 * clamp(32px, 5vw, 72px)); }
+.p2-ab__fig { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; min-height: 184px; padding: 26px 26px 28px; color: #fff; }
+.p2-ab__fig dd { margin: 0; font-family: var(--f-display); font-size: clamp(52px, 5.2vw, 80px); font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; }
+.p2-ab__fig dt { max-width: 13em; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.p2-ab__fig--blue { background: var(--p2-blue); }
+.p2-ab__fig--green { background: var(--p2-green); }
+.p2-ab__fig--red { background: var(--p2-red); }
+
+/* ---------- Partners: one still wall of white tiles on warm yellow ---------- */
+.p2-pw { padding: 70px 0; background: var(--p2-yellow); color: var(--p2-plum); }
+.p2-pw__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+.p2-pw__head .p2-section-title { max-width: 14em; text-wrap: balance; }
+.p2-pw__wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 40px; }
+.p2-pw__wall.reveal { transform: none; }
+.p2-pw__wall li {
+  display: grid; place-items: center; height: clamp(84px, 7.4vw, 108px); padding: 14px; background: #fff;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.7s var(--ease) var(--d, 0ms), transform 0.7s var(--ease) var(--d, 0ms), box-shadow 0.3s;
+}
+.p2-pw__wall.is-visible li { opacity: 1; transform: none; }
+.p2-pw__wall.is-visible li:hover { transform: translateY(-3px); transition-delay: 0ms; box-shadow: 0 14px 28px -18px rgba(29, 18, 48, 0.55); }
+.p2-pw__wall img { max-width: 100%; height: auto; }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 900px) {
+  .p2-ab__top { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .p2-ab__text { grid-row: auto; padding-top: 0; }
+  .p2-ab__figures { grid-column: auto; margin: -64px 16px 0; }
+  .p2-ab__fig { min-height: 0; padding: 22px 22px 24px; }
+  /* 30 logos fill every row in sixes, fives and threes */
+  .p2-pw__wall { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .p2-ab, .p2-pw { padding: 48px 0; }
+  .p2-ab__figures { grid-template-columns: minmax(0, 1fr); margin: -48px 12px 0; }
+  .p2-ab__fig { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 18px; padding: 18px 20px; }
+  .p2-ab__fig dd { min-width: 2.3em; font-size: 48px; }
+  .p2-pw__wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
+  .p2-pw__wall li { height: 66px; padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p2-pw__wall li { opacity: 1; transform: none; transition: none; }
+}

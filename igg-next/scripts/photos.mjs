@@ -20,6 +20,10 @@ const SETS = [
   { dir: 'src/assets/photos', match: /^service-/, widths: [480, 720, 960, 1280, 1640, 2000] },
   // the photos inside the giant letters on the homepage
   { dir: 'src/assets/photos', match: /^life-/, widths: [640, 960, 1280, 1640, 2200] },
+  // the first frames of the films that open /home-2
+  { dir: 'src/assets/photos', match: /^film-/, widths: [640, 960, 1440] },
+  // the tall industry cards on /home-2 (about 300px wide, twice that on sharp screens)
+  { dir: 'src/assets/photos', match: /^industry-/, widths: [400, 600, 800, 1200] },
   // the homepage's office photo and the two photos in the "why IGG" grid
   { dir: 'public/photos', match: /^(home-office-dubai|why-)/, widths: [480, 720, 960, 1280, 1600, 2000] },
   // the leadership and advisory portraits on the About page

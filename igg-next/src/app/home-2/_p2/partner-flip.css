@@ -1,0 +1,59 @@
+/* =========================================================
+   /home-2: the main homepage's partners section, in this page's own design (components/PartnerFlip.tsx).
+   A board of 15 white tiles on the main homepage's dark ground with its turning rings, each tile turning over
+   between two logos; the words on the right.
+   ========================================================= */
+
+.p2-pf { position: relative; overflow: hidden; padding: 70px 0; background: #0e0919; color: #fff; }
+.p2-pf__rings { position: absolute; right: -380px; bottom: -560px; width: 960px; height: 960px; opacity: 0.6; pointer-events: none; }
+.p2-pf__rings circle { animation: p2-pf-turn 46s linear infinite; }
+.p2-pf__rings circle:nth-child(even) { animation-direction: reverse; animation-duration: 62s; }
+@keyframes p2-pf-turn { to { transform: rotate(360deg); } }
+.p2-pf__grid {
+  position: relative; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-areas: 'board text';
+  column-gap: clamp(32px, 5vw, 80px); align-items: center;
+}
+
+.p2-pf__text { grid-area: text; }
+.p2-pf__text .p2-section-title { max-width: 11em; text-wrap: balance; }
+.p2-pf__text .p2-btn { margin-top: 28px; }
+
+.p2-pf__board { grid-area: board; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.p2-pf__board.reveal { transform: none; }
+.p2-pf__tile { height: clamp(96px, 8.6vw, 128px); perspective: 900px; }
+
+/* each tile turns over on its upright axis, one after another along the board */
+.p2-pf__card {
+  position: relative; height: 100%; transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1) var(--d, 0ms);
+}
+.p2-pf__board[data-turned='true'] .p2-pf__card { transform: rotateY(180deg); }
+.p2-pf__face {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 14px 12px; background: #fff;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.p2-pf__face--back { transform: rotateY(180deg); }
+.p2-pf__face img { max-width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  .p2-pf__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'board'; row-gap: 36px; }
+  .p2-pf__text .p2-section-title { max-width: 14em; }
+}
+
+@media (max-width: 600px) {
+  .p2-pf { padding: 48px 0; }
+  .p2-pf__grid { row-gap: 28px; }
+  .p2-pf__board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .p2-pf__tile { height: 76px; }
+  .p2-pf__face { padding: 10px; }
+}
+
+/* reduced motion: no turning; the tiles open out into one still wall of all 30 */
+@media (prefers-reduced-motion: reduce) {
+  .p2-pf__rings circle { animation: none; }
+  .p2-pf__board { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .p2-pf__tile, .p2-pf__card { display: contents; }
+  .p2-pf__face { position: static; height: clamp(84px, 7.4vw, 108px); transform: none; }
+  @media (max-width: 900px) { .p2-pf__board { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .p2-pf__board { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p2-pf__face { height: 66px; } }
+}

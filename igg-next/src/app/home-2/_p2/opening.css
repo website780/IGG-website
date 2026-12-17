@@ -1,0 +1,114 @@
+/* =========================================================
+   /home-2: the opening, four films that open one by one (components/Opening.tsx).
+   Flat blocks of colour carry the words, so the films keep their own colours with no dark wash over them.
+   ========================================================= */
+
+body:has(#story.p2-open) { background: #100a16; }
+.p2-open { position: relative; height: calc((var(--units) * 72 + 100) * 1vh); background: #100a16; color: #fff; }
+.p2-open__stage { --pad: 44px; container: stage / size; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.p2-open__panes, .p2-open__pane { position: absolute; inset: 0; }
+.p2-open__pane { overflow: hidden; }
+.p2-open__pane--all { visibility: hidden; }
+/* every film is laid out at one size and scaled into place, so opening one never lays the page out again */
+.p2-open__film { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; }
+.p2-open__film img, .p2-open__film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p2-open__film video { opacity: 0; transition: opacity 0.4s; }
+.p2-open__film video.p2-is-on { opacity: 1; }
+/* before the script runs: four equal films, as the opening starts */
+.p2-open:not(.p2-is-ready) .p2-open__pane:nth-child(1) { clip-path: inset(0 75% 0 0); }
+.p2-open:not(.p2-is-ready) .p2-open__pane:nth-child(2) { clip-path: inset(0 50% 0 25%); }
+.p2-open:not(.p2-is-ready) .p2-open__pane:nth-child(3) { clip-path: inset(0 25% 0 50%); }
+.p2-open:not(.p2-is-ready) .p2-open__pane:nth-child(4) { clip-path: inset(0 0 0 75%); }
+.p2-open:not(.p2-is-ready) .p2-open__film { width: 100%; height: 100%; }
+/* phones held sideways */
+@media (max-height: 520px) { .p2-open__stage { --pad: 24px; } }
+/* a neutral shade behind the menu only */
+.p2-open__top { position: absolute; inset: 0 0 auto; height: 170px; pointer-events: none; background: linear-gradient(180deg, rgba(8, 8, 10, 0.74), rgba(8, 8, 10, 0.46) 45%, rgba(8, 8, 10, 0)); }
+
+.p2-open__tab { isolation: isolate; position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+.p2-open:not(.p2-is-ready) .p2-open__tab { display: none; }
+.p2-open__tab.p2-is-off { pointer-events: none; visibility: hidden; }
+.p2-open__cap { position: absolute; left: 24px; top: 100px; opacity: var(--cap, 1); font-family: var(--f-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; text-shadow: 0 1px 14px rgba(8, 8, 10, 0.55); }
+.p2-open__tab:first-child .p2-open__cap { left: max(24px, var(--first, 0px)); }
+.p2-open__side { position: absolute; left: 50%; bottom: 34px; opacity: var(--side, 0); writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; font-size: 16px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 10px rgba(8, 8, 10, 0.7); }
+.p2-open__tab::before { content: ""; position: absolute; inset: 0; background: rgba(10, 10, 12, 0.34); opacity: var(--side, 0); transition: background 0.3s; }
+.p2-open__tab:hover::before { background: rgba(10, 10, 12, 0.08); }
+.p2-open__tab:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
+.p2-open__block { --see: 0.72; position: absolute; left: 0; bottom: 0; z-index: 3; width: min(clamp(500px, 30vw, 580px), 46vw); padding: 40px var(--pad) 46px; will-change: transform; }
+.p2-open__block[data-hidden] { visibility: hidden; }
+.p2-open:not(.p2-is-ready) .p2-open__block:not(.p2-open__block--hero) { visibility: hidden; }
+/* the opening headline is set like every service's heading, so the first block is no louder than the ones after it */
+.p2-open__block h2, .p2-open__block h1 { font-size: clamp(30px, 2.9vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; text-wrap: pretty; }
+.p2-open__block > p:not(.p2-open__service) { margin-top: 18px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.p2-open__service { margin-bottom: 14px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.p2-open__block .p2-line-link { margin-top: 24px; color: inherit; font-weight: 600; }
+.p2-open__block--hero { width: calc(min(clamp(500px, 30vw, 580px), 46vw) + var(--in, 0px)); background: rgb(50 22 68 / var(--see)); }
+.p2-open__block--hero h1 span, .p2-open__block--hero h1 em { display: block; }
+.p2-open__block--hero h1 em { font-style: normal; color: #c9a7f2; }
+.p2-open__block--hero > p:not(.p2-open__service) { max-width: 520px; margin-top: 20px; color: rgba(255, 255, 255, 0.86); }
+.p2-open__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.p2-open__main { background: #fff; color: var(--navy); }
+.p2-open__main:hover { background: var(--gold); color: #fff; }
+.p2-open__ghost { border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; }
+.p2-open__ghost:hover { border-color: #fff; background: #fff; color: var(--navy); }
+/* the blocks that stand at the left edge of the screen */
+.p2-open__block--hero, .p2-open__block--managed, .p2-open__block--all { padding-left: calc(var(--pad) + var(--in, 0px)); }
+/* the four colours of the services bento further down (the user, 17 Dec): the logo purple, the globe's blue, violet and pink */
+.p2-open__block--managed { width: calc(min(clamp(500px, 30vw, 580px), 46vw) + var(--in, 0px)); background: linear-gradient(150deg, rgb(160 101 220 / var(--see)), rgb(94 42 166 / var(--see))); }
+.p2-open__block--security { background: linear-gradient(150deg, rgb(111 152 246 / var(--see)), rgb(47 79 196 / var(--see))); }
+.p2-open__block--cloud { background: linear-gradient(150deg, rgb(122 98 238 / var(--see)), rgb(86 56 204 / var(--see))); }
+.p2-open__block--data { background: linear-gradient(150deg, rgb(224 98 159 / var(--see)), rgb(138 53 196 / var(--see))); }
+.p2-open__block--all { width: calc(min(580px, 52vw) + var(--in, 0px)); background: rgb(50 22 68 / var(--see)); }
+/* every block lets its film show through softly: its own colour over a blur of what is behind it */
+.p2-open__block { -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .p2-open__block, .p2-open__block--cloud { --see: 0.92; } }
+
+.p2-open__skip {
+  --right: 0px; position: absolute; right: calc(var(--gutter) + var(--right)); bottom: 24px; z-index: 4; display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 14px 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: var(--dark-text); font-size: 14px; font-weight: 500;
+}
+.p2-open__skip:hover { background: var(--navy); color: #fff; }
+.p2-open__skip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* upright tablets and phones: films in rows above, the block across the full width below */
+@container stage (max-aspect-ratio: 95/100) {
+  .p2-open__block, .p2-open__block--hero, .p2-open__block--managed, .p2-open__block--all { width: 100%; max-width: none; padding: 32px var(--gutter) 84px; }
+  /* here the films stop above the block, so there is nothing to see through it: it stays solid */
+  .p2-open__block, .p2-open__block--cloud { --see: 1; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .p2-open__block h2, .p2-open__block h1 { font-size: clamp(25px, 5vw, 42px); }
+  .p2-open__block > p:not(.p2-open__service) { margin-top: 12px; font-size: clamp(15.5px, 2.2vw, 18px); line-height: 1.5; }
+  .p2-open__service { margin-bottom: 8px; font-size: 15px; }
+  .p2-open__block .p2-line-link { margin-top: 16px; }
+  .p2-open__actions { margin-top: 22px; }
+  .p2-open__cap, .p2-open__tab:first-child .p2-open__cap { left: var(--gutter); top: auto; bottom: 10px; font-size: 17px; }
+  .p2-open__skip { bottom: 22px; }
+  /* just enough shade at the foot of each row for its name to read on pale film */
+  .p2-open__tab::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 64px; opacity: var(--cap, 1); background: linear-gradient(0deg, rgba(8, 8, 10, 0.6), rgba(8, 8, 10, 0)); }
+  .p2-open__top { height: 110px; }
+}
+/* short phones, and any phone while its address bar shows */
+@container stage (max-aspect-ratio: 95/100) and (max-height: 700px) {
+  .p2-open__block, .p2-open__block--hero, .p2-open__block--all { padding-top: 22px; padding-bottom: 66px; }
+  .p2-open__block > p:not(.p2-open__service), .p2-open__block--hero > p:not(.p2-open__service) { margin-top: 10px; font-size: 14.5px; line-height: 1.45; }
+  .p2-open__actions { gap: 8px; margin-top: 16px; }
+  .p2-open__actions .p2-btn { --h: 44px; padding: 0 18px; font-size: 14px; }
+  .p2-open__skip { bottom: 14px; padding: 8px 12px; font-size: 13px; }
+  .p2-open__cap { bottom: 6px; font-size: 15px; }
+}
+/* phones held sideways */
+@container stage (min-aspect-ratio: 95/100) and (max-height: 520px) {
+  .p2-open__block { width: 46vw; padding: 20px var(--pad) 22px; }
+  .p2-open__block--hero, .p2-open__block--managed, .p2-open__block--all { padding-left: calc(var(--pad) + var(--in, 0px)); }
+  .p2-open__block--hero, .p2-open__block--all { width: auto; max-width: 56vw; padding-top: 20px; }
+  .p2-open__block h2, .p2-open__block h1 { font-size: 23px; }
+  .p2-open__service { margin-bottom: 6px; font-size: 13.5px; }
+  .p2-open__block > p:not(.p2-open__service), .p2-open__block--hero > p:not(.p2-open__service) { margin-top: 8px; font-size: 13.5px; line-height: 1.42; }
+  .p2-open__block .p2-line-link { margin-top: 10px; font-size: 14px; }
+  .p2-open__actions { gap: 8px; margin-top: 12px; }
+  .p2-open__actions .p2-btn { --h: 38px; padding: 0 16px; font-size: 13.5px; }
+  .p2-open__cap { top: 78px; left: 14px; font-size: 15px; }
+  .p2-open__side { bottom: 16px; font-size: 13px; }
+  .p2-open__skip { bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .p2-open__film video { display: none; } }
