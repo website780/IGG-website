@@ -72,6 +72,14 @@ export default function Opening() {
     let W = 0, H = 0, tall = false, strip = 0, gap = 0;
     let heights: number[] = [];
     let u = 0, last = performance.now(), seen = true, dirty = true, loaded = false;
+    // while the page is being scrolled only the biggest film keeps playing and the others hold their frame: four or five
+    // films decoding at once on top of the scroll made it judder. They all play again a moment after the scroll stops
+    let scrolling = false, settle = 0;
+    const onScroll = () => {
+      scrolling = true;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => { scrolling = false; dirty = true; }, 200);
+    };
 
     const measure = () => {
       W = stage.clientWidth;
@@ -180,9 +188,10 @@ export default function Opening() {
       skip.style.setProperty('--right', `${front < 0 || tall ? 0 : (W - boxes[front][1]).toFixed(1)}px`);
 
       // films: fetched when first needed, played only while there is something to see
+      const lead = u > RISE - 0.05 ? N : boxes.reduce((m, [a, b], i) => (b - a > boxes[m][1] - boxes[m][0] ? i : m), 0);
       videos.forEach((v, i) => {
         const wide = i === N ? u > RISE - 0.05 : boxes[i][1] - boxes[i][0] > (tall ? 30 : strip * 1.6) && risen < 1;
-        const want = !still && loaded && seen && wide;
+        const want = !still && loaded && seen && wide && (!scrolling || i === lead);
         if (i === N && !still && loaded && u > FIRST + 2 * STEP && !v.src) { v.preload = 'auto'; v.src = FILMS[i].src; }
         if (want && !v.src) v.src = FILMS[i].src;
         // a refused play (a phone saving its battery) leaves the photo showing
@@ -230,6 +239,7 @@ export default function Opening() {
     const start = () => { loaded = true; dirty = true; };
     if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
     const stop = addTicker(tick, TICK.scene);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     const debug = new URLSearchParams(window.location.search).has('debug');
     // QA (?debug in the address): __igg.goto(1.7) jumps to a point in the opening, in units
@@ -238,6 +248,8 @@ export default function Opening() {
     return () => {
       go.current = () => {};
       stop();
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(settle);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener('load', start);

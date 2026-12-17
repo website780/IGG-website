@@ -9,7 +9,9 @@ import { HOME, PLACES } from '../about';
  * are, all in one colour, and a light runs out along each arc in turn while the globe turns slowly. Dragging sideways
  * spins it; it carries on turning a moment after it is let go. The wheel and a vertical swipe still scroll the page.
  *
- * amCharts is loaded only when the section comes near the screen, and everything moving pauses while it is off screen.
+ * amCharts is built only when the section comes near the screen, at a moment the page is not being scrolled, and everything
+ * moving pauses while it is off screen and while the page scrolls: a turning globe has to be drawn again on every frame,
+ * which on top of the scroll made it stutter (the user, 17 Dec). It picks up its turn a moment after the scroll stops.
  * With reduced motion the globe does not turn by itself and no lights run.
  * amCharts is free under its linkware licence, which needs its small logo to stay on the chart.
  */
@@ -122,13 +124,15 @@ export default function Globe() {
       const runs: Run[] = [];
       const timers: number[] = [];
       let on = true; // the globe is on screen
+      let scrolling = false; // the page is being scrolled
+      const moving = () => on && !scrolling;
       if (!still) {
         runners.data.setAll(PLACES.map((p) => ({ lineId: `to-${p.id}`, positionOnLine: 0 })));
         runners.dataItems.forEach((item, i) => {
           const p = PLACES[i];
           timers.push(window.setTimeout(() => {
             const run = item.animate({ key: 'positionOnLine', from: 0, to: 1, duration: 1800 + distance(HOME, p) * 0.18, loops: Infinity, easing: am5.ease.inOut(am5.ease.cubic) });
-            if (!on) run.pause();
+            if (!moving()) run.pause();
             runs.push(run);
           }, i * 420));
         });
@@ -142,36 +146,72 @@ export default function Globe() {
         if (still) return;
         const x = chart.get('rotationX') ?? 0;
         spin = chart.animate({ key: 'rotationX', from: x, to: x - 360, duration: TURN, loops: Infinity, easing: am5.ease.linear });
-        if (!on) spin.pause();
+        if (!moving()) spin.pause();
       };
       chart.chartContainer.events.on('pointerdown', () => { spin?.stop(); window.clearTimeout(resume); });
       chart.chartContainer.events.on('globalpointerup', () => { window.clearTimeout(resume); resume = window.setTimeout(turn, 1600); });
       turn();
 
-      // nothing moves while the globe is off screen
-      const io = new IntersectionObserver((c) => {
-        on = c[c.length - 1].isIntersecting;
-        [spin, ...runs].forEach((a) => (on ? a?.play() : a?.pause()));
-      });
+      // nothing moves while the globe is off screen or the page is scrolling
+      const sync = () => [spin, ...runs].forEach((a) => (moving() ? a?.play() : a?.pause()));
+      const io = new IntersectionObserver((c) => { on = c[c.length - 1].isIntersecting; sync(); });
       io.observe(el);
+      let settle = 0;
+      const onScroll = () => {
+        if (!scrolling) { scrolling = true; sync(); }
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => { scrolling = false; sync(); }, 220);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
 
       chart.appear(900, 100);
 
       cleanup = () => {
         io.disconnect();
+        window.removeEventListener('scroll', onScroll);
+        window.clearTimeout(settle);
         timers.forEach((t) => window.clearTimeout(t));
         window.clearTimeout(resume);
         root.dispose();
       };
     };
 
-    // load amCharts only when the globe is about to be seen
+    // build the globe when it comes within a few screens, at the first pause in the scroll, so the work of building it
+    // never lands in the middle of a scroll; if it reaches the screen first, it is built straight away
+    let started = false, wait = 0, idle = 0;
+    const start = () => {
+      if (started) return;
+      started = true;
+      window.clearTimeout(wait);
+      window.removeEventListener('scroll', later);
+      near.disconnect(); seen.disconnect();
+      build();
+    };
+    const later = () => {
+      window.clearTimeout(wait);
+      wait = window.setTimeout(() => {
+        const ric = window.requestIdleCallback;
+        if (ric) idle = ric(start, { timeout: 600 }); else start();
+      }, 250);
+    };
     const near = new IntersectionObserver((c) => {
-      if (c[c.length - 1].isIntersecting) { near.disconnect(); build(); }
-    }, { rootMargin: '600px 0px' });
+      if (!c[c.length - 1].isIntersecting) return;
+      near.disconnect();
+      window.addEventListener('scroll', later, { passive: true });
+      later();
+    }, { rootMargin: '1500px 0px' });
+    const seen = new IntersectionObserver((c) => { if (c[c.length - 1].isIntersecting) start(); });
     near.observe(el);
+    seen.observe(el);
 
-    return () => { disposed = true; near.disconnect(); cleanup(); };
+    return () => {
+      disposed = true;
+      near.disconnect(); seen.disconnect();
+      window.removeEventListener('scroll', later);
+      window.clearTimeout(wait);
+      if (idle) window.cancelIdleCallback?.(idle);
+      cleanup();
+    };
   }, []);
 
   return <div className="p2-globe" ref={ref} aria-hidden="true" />;
