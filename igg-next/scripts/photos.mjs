@@ -18,6 +18,8 @@ const SETS = [
   { dir: 'src/assets/photos', match: /^hero-/, widths: [640, 960, 1280, 1920, 2560, 2880], blur: true },
   // the four service cards on the homepage
   { dir: 'src/assets/photos', match: /^service-/, widths: [480, 720, 960, 1280, 1640, 2000] },
+  // the photos inside the giant letters on the homepage
+  { dir: 'src/assets/photos', match: /^life-/, widths: [640, 960, 1280, 1640, 2200] },
   // the homepage's office photo and the two photos in the "why IGG" grid
   { dir: 'public/photos', match: /^(home-office-dubai|why-)/, widths: [480, 720, 960, 1280, 1600, 2000] },
   // the leadership and advisory portraits on the About page

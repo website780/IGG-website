@@ -291,6 +291,53 @@ export const serviceSecurity: Photo = {
   ],
 };
 
+export const lifeCheer: Photo = {
+  width: 2200,
+  height: 1467,
+  srcs: [
+    [640, '/img/life-cheer-640.f9c563db35.webp'],
+    [960, '/img/life-cheer-960.704258354e.webp'],
+    [1280, '/img/life-cheer-1280.c1bc6b609d.webp'],
+    [1640, '/img/life-cheer-1640.aa44e20ef7.webp'],
+    [2200, '/img/life-cheer-2200.19719b3624.webp'],
+  ],
+};
+
+export const lifeDesk: Photo = {
+  width: 2200,
+  height: 1238,
+  srcs: [
+    [640, '/img/life-desk-640.1826488072.webp'],
+    [960, '/img/life-desk-960.a132349f40.webp'],
+    [1280, '/img/life-desk-1280.6c1efddceb.webp'],
+    [1640, '/img/life-desk-1640.61057212b0.webp'],
+    [2200, '/img/life-desk-2200.a4c92c64b9.webp'],
+  ],
+};
+
+export const lifeScreen: Photo = {
+  width: 2200,
+  height: 1238,
+  srcs: [
+    [640, '/img/life-screen-640.efeab4f1ee.webp'],
+    [960, '/img/life-screen-960.6ccb6d35fd.webp'],
+    [1280, '/img/life-screen-1280.9e6069c4ff.webp'],
+    [1640, '/img/life-screen-1640.16cfe96be7.webp'],
+    [2200, '/img/life-screen-2200.fdf658f500.webp'],
+  ],
+};
+
+export const lifeTeam: Photo = {
+  width: 1600,
+  height: 900,
+  srcs: [
+    [640, '/img/life-team-640.7e4611b834.webp'],
+    [960, '/img/life-team-960.aef548dd41.webp'],
+    [1280, '/img/life-team-1280.8a4de97a15.webp'],
+    [1600, '/img/life-team-1600.bd2b0c979c.webp'],
+  ],
+};
+
 export const homeOfficeDubai: Photo = {
   width: 2000,
   height: 1356,

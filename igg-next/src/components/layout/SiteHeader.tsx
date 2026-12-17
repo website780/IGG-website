@@ -37,7 +37,7 @@ export default function SiteHeader() {
   // every other page opens with a solid white bar above its hero photo; once it scrolls, the bar turns to the
   // homepage's see-through glass, dark over dark sections and light over light ones
   // (the other homepages the client is choosing from open the same way, so they get the homepage's header)
-  const whiteTop = !['/', '/home-purple', '/home-2', '/home-3'].includes(pathname) && !scrolled;
+  const whiteTop = !['/', '/home-1', '/home-purple', '/home-2', '/home-3'].includes(pathname) && !scrolled;
   const [hidden, setHidden] = useState(false);
 
   // desktop menus: which one is open, which one the panel last showed, and whether it is moving between two

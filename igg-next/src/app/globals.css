@@ -938,7 +938,7 @@ section { position: relative; }
   .nav.is-open .nav__logo-light { opacity: 0; }
   .nav.is-open .nav__logo-dark { opacity: 1; }
   /* never taller than the screen below the 72px bar, so a short phone (or one held sideways) can scroll to the last link */
-  .nav.is-open .nav__mobile { max-height: min(640px, calc(100dvh - 72px)); overflow-y: auto; overscroll-behavior: contain; padding: 10px var(--gutter) 28px; opacity: 1; visibility: visible; }
+  .nav.is-open .nav__mobile { max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 10px var(--gutter) 28px; opacity: 1; visibility: visible; }
   .nav.is-open .nav__burger span:first-child { top: 21px; transform: rotate(45deg); }
   .nav.is-open .nav__burger span:last-child { top: 21px; transform: rotate(-45deg); }
 
