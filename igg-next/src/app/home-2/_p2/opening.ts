@@ -24,7 +24,7 @@ export const SCENES: Scene[] = [
     heading: 'Your people work, we keep everything running',
     body: 'We watch your network around the clock, keep every device up to date and run the service desk your teams rely on.',
     link: { href: '/services#managed-it', label: 'Explore Managed IT' },
-    film: { src: '/video/film-desk.a02e7c179b.mp4', poster: filmDesk, focus: [0.4, 0.4], strip: [0.44, 0.1] },
+    film: { src: '/video/film-desk.a02e7c179b.mp4', poster: filmDesk, focus: [0.4, 0.4], strip: [0.16, 0.1] },
   },
   {
     id: 'security',
