@@ -13,7 +13,7 @@ export const OPENING = {
   secondary: { label: 'See what we do' },
 };
 
-export type Film = { src: string; poster: Photo; /** the part of the picture to keep in view, across and down, 0 to 1 */ focus: [number, number]; /** the same while the film is one of four narrow strips */ strip?: [number, number] };
+export type Film = { src: string; poster: Photo; /** the part of the picture to keep in view, across and down, 0 to 1 */ focus: [number, number]; /** the same while the film is one of four narrow strips */ strip?: [number, number]; /** the same while the four stand side by side at the start, if not the strip's */ start?: [number, number] };
 export type Scene = { id: string; service: string; short: string; heading: string; body: string; link: { href: string; label: string }; film: Film };
 
 export const SCENES: Scene[] = [
@@ -24,7 +24,7 @@ export const SCENES: Scene[] = [
     heading: 'Your people work, we keep everything running',
     body: 'We watch your network around the clock, keep every device up to date and run the service desk your teams rely on.',
     link: { href: '/services#managed-it', label: 'Explore Managed IT' },
-    film: { src: '/video/film-desk.a02e7c179b.mp4', poster: filmDesk, focus: [0.4, 0.4], strip: [0.16, 0.1] },
+    film: { src: '/video/film-desk.a02e7c179b.mp4', poster: filmDesk, focus: [0.4, 0.4], strip: [0.16, 0.1], start: [0.44, 0.1] },
   },
   {
     id: 'security',

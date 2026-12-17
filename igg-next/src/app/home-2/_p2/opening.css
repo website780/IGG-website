@@ -59,10 +59,11 @@ body:has(#story.p2-open) { background: #100a16; }
 .p2-open__block--managed { width: calc(min(clamp(500px, 30vw, 580px), 46vw) + var(--in, 0px)); }
 .p2-open__block--all { width: calc(min(580px, 52vw) + var(--in, 0px)); }
 /* no panel behind the words (the client, 17 Dec): they sit on the film itself, over a soft black shade that spreads
-   from the bottom-left corner and fades out well beyond them, so there is no edge anywhere */
+   from the bottom-left corner of its own film and fades out well beyond them, so there is no edge anywhere; it starts at
+   the film's edge, never over the narrow strips beside it */
 .p2-open__block { text-shadow: 0 1px 16px rgb(0 0 0 / 0.35); }
 .p2-open__block::before {
-  content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--in, 0px)); bottom: 0; width: 190%; height: 200%; pointer-events: none;
+  content: ''; position: absolute; z-index: -1; left: 0; bottom: 0; width: 190%; height: 200%; pointer-events: none;
   background: radial-gradient(100% 100% at 0% 100%, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.62) 32%, rgb(0 0 0 / 0.32) 62%, rgb(0 0 0 / 0.1) 82%, rgb(0 0 0 / 0) 100%);
 }
 .p2-open__block .p2-btn { text-shadow: none; }

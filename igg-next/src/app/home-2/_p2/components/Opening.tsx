@@ -38,7 +38,11 @@ const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /* where to look in a film as it opens from a strip to the full width */
-const between = ({ focus, strip = focus }: Film, t: number): [number, number] => [mix(strip[0], focus[0], t), mix(strip[1], focus[1], t)];
+const between = ({ focus, strip = focus, start = strip }: Film, t: number, equal: number): [number, number] => {
+  // while the four stand equal it looks at its start, as the film narrows to a strip it moves to its strip, and as it opens to its focus
+  const s: [number, number] = [mix(strip[0], start[0], equal), mix(strip[1], start[1], equal)];
+  return [mix(s[0], focus[0], t), mix(s[1], focus[1], t)];
+};
 
 function FilmLayer({ film, priority }: { film: Film; priority?: boolean }) {
   return (
@@ -142,7 +146,7 @@ export default function Opening() {
         panes[i].style.visibility = hidden ? 'hidden' : '';
         if (!hidden) {
           panes[i].style.clipPath = `inset(${y0.toFixed(1)}px ${(W - x1).toFixed(1)}px ${(H - y1).toFixed(1)}px ${x0.toFixed(1)}px)`;
-          place(films[i], FILMS[i], x0, y0, x1, y1, mix(1.1, 1, open[i]), tall ? undefined : between(FILMS[i], open[i]));
+          place(films[i], FILMS[i], x0, y0, x1, y1, mix(1.1, 1, open[i]), tall ? undefined : between(FILMS[i], open[i], equal));
         }
         // the button over each film: a caption while the four stand equal, a name up its side while it waits
         const t = tabs[i];
